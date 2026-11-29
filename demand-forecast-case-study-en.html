@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrical Distribution Demand Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analyst's case study, read by hiring managers and distribution executives
+   IDEA a sales-planning sheet from a distributor's budget binder: ruled tables, one forecast chart, verdict in the margin
+   PICTURE the monthly sales line of Quebec electrical/HVAC wholesalers with the 12-month forecast and its 80% band
+   COLOUR stone ground, black ink, brick for the forecast and the winning model, white panels; night #171513
+   TYPE Schibsted Grotesk 700 for titles and figures, Schibsted Grotesk 400 for text
+   LAYOUT title and three figures across the top, full-width chart beneath; then ruled sections, text beside tables; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--soft:light-dark(#5d5853,#a9a39b);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#c9c4bd,#3a3632);--brick:light-dark(#c8371e,#ff6a4d);--band:light-dark(rgba(200,55,30,.16),rgba(255,106,77,.2));--grid:light-dark(#d9d4cc,#2c2925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--soft);max-width:62ch}
+.by{font-size:14px;color:var(--soft);margin-top:8px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:12px 12px 6px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0;padding-left:12px}
+.figs div:nth-child(2){padding-left:12px}
+.big{font-size:clamp(26px,2.8vw,38px);font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.big.hot{color:var(--brick)}
+.lab{font-size:13px;color:var(--soft);margin-top:6px}
+.chartbox{background:var(--panel);border:1px solid var(--rule);margin-top:22px;padding:16px 16px 8px}
+.chartbox .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:14px;color:var(--soft)}
+.key{display:inline-flex;gap:14px;flex-wrap:wrap}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.key i.f{background:var(--brick)}.key i.b{height:10px;background:var(--band)}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Schibsted Grotesk",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;gap:6px 20px;overflow-x:auto;padding:12px max(5vw,16px);font-size:14px}
+.nav a{color:var(--ink);text-decoration:none;flex:none;padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--brick);outline:none}
+.sec{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3.5vw,56px);align-items:start}
+.then{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--rule)}
+.then>div{padding:18px 20px}
+.then>div+div{border-left:1px solid var(--rule)}
+.then h3{margin:0 0 8px;font-size:18px}
+.then ul{margin:0;padding-left:18px}.then li{margin-bottom:6px}
+.tag{font-size:13px;color:var(--brick);font-weight:700;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-size:13px;font-weight:500;color:var(--soft);vertical-align:bottom;white-space:normal}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+tr.win td{color:var(--brick);font-weight:700}
+tr.old td{color:var(--soft)}
+.scroll{overflow-x:auto}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:var(--grid)}
+.bar .t b{display:block;height:100%;background:var(--ink)}
+.bar.win .t b{background:var(--brick)}.bar.win{font-weight:700}
+.bar span:last-child{text-align:right;white-space:nowrap}
+.lags{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid var(--ink);margin-top:10px}
+.lags div{flex:1;background:var(--grid);position:relative}
+.lags div.hi{background:var(--brick)}
+.lagax{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+.note{font-size:14px;color:var(--soft)}
+.verdict{border-left:3px solid var(--brick);padding:4px 0 4px 14px;margin:14px 0;font-weight:500}
+code{font-size:14px;overflow-wrap:anywhere}
+.src li{margin-bottom:6px;font-size:15px}
+footer{font-size:14px;color:var(--soft)}
+a{color:var(--brick)}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.then{grid-template-columns:minmax(0,1fr)}.then>div+div{border-left:0;border-top:1px solid var(--rule)}.fig{min-height:300px}.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.6em;font-size:13px}table{font-size:13px}th,td{padding:7px 5px}.figs div{padding-right:6px}.figs div:nth-child(2),.figs div:last-child{padding-left:8px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Quebec's electrical and HVAC wholesalers should sell about 8% more by September 2027</h1>
+    <p class="lede">A demand forecasting case study: a problem I framed at Nedco in 2019, rebuilt in 2026 with public data, honest out-of-sample testing and current methods.</p>
+    <div class="by">Jerome Potvin (Jay) · Commercial strategy and applied AI · November 2026</div>
+   </div>
+   <div class="figs" id="figs"></div>
+  </div>
+  <div class="chartbox">
+   <div class="cap">
+    <span>Monthly sales, NAICS 4161 wholesalers, Quebec, $ millions (not seasonally adjusted)</span>
+    <span class="key"><span><i></i>Actual</span><span><i class="f"></i>Forecast</span><span><i class="b"></i>80% interval</span></span>
+   </div>
+   <div class="fig"><svg id="main" role="img" aria-label="Actual monthly sales from 2016 to September 2026 and forecast to September 2027"></svg></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+ <a href="#origine">Origin</a><a href="#methode">2026 method</a><a href="#resultats">Results</a><a href="#lecon">The 2020 lesson</a><a href="#prevision">Forecast detail</a><a href="#limites">Limits and next steps</a><a href="#sources">Sources and code</a>
+</div></nav>
+
+<section class="band sec" id="origine"><div class="wrap">
+ <h2>In 2019 the question was simple: how much will we sell, by product family?</h2>
+ <div class="two">
+  <div>
+   <p>At Nedco (Rexel Canada), Quebec division, several product families were losing market share and warehouse sales were declining. I framed the need: a model that anticipates demand from market drivers, starting with residential construction.</p>
+   <p>I brought this mandate to Université de Sherbrooke and supervised it as the company sponsor. A master's student in finance (M.Sc.) made it her applied master's project, submitted in December 2020.</p>
+   <p class="note">Nedco's data and results remain confidential and do not appear on this page.</p>
+  </div>
+  <div class="then">
+   <div><div class="tag">2020 · applied master's project</div><h3>Regression and ARIMA</h3>
+    <ul><li>Internal data 2014-2019</li><li>Multiple regression on 7 indicators (mortgage rate, construction unemployment, population...)</li><li>Regression + ARIMA on the 7 families making 80% of revenue</li><li>In-sample fit: R² ≈ 0.77</li><li>SPSS and EViews</li></ul></div>
+   <div><div class="tag">2026 · this study</div><h3>Out-of-sample validation</h3>
+    <ul><li>Public data 2010-2026, reproducible</li><li>Only indicators known at forecast time</li><li>7 methods compared over 37 successive forecasts</li><li>Measures forecast error, not fit</li><li>Python, open code</li></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="methode"><div class="wrap">
+ <h2>We step back to each past month and forecast without peeking</h2>
+ <div class="two">
+  <div>
+   <p><b>Target.</b> Sales of Quebec's electrical, plumbing, heating and air-conditioning equipment merchant wholesalers (NAICS 4161), the market where Nedco, Lumen, Guillevin and HVAC distributors operate.</p>
+   <p><b>Leading indicators.</b> Quebec housing starts (CMHC), Quebec construction employment, 5-year mortgage rate.</p>
+   <p><b>Validation.</b> For each of the 37 months from September 2022 to September 2025, every model sees only the past, forecasts the next 12 months, and is then compared with published actuals. That is the question a sales leader really asks: how wrong would I have been?</p>
+  </div>
+  <div>
+   <table>
+    <thead><tr><th>Method</th><th>What it does</th></tr></thead>
+    <tbody id="meth"></tbody>
+   </table>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="resultats"><div class="wrap">
+ <h2 id="rtitle"></h2>
+ <div class="two">
+  <div>
+   <p>Mean absolute percentage error (MAPE) across 1- to 12-month forecasts. Shorter is better.</p>
+   <div class="bars" id="bars"></div>
+   <p class="verdict" id="verdict"></p>
+  </div>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Method</th><th>1 month</th><th>3 months</th><th>6 months</th><th>12 months</th><th>12-month total</th><th>Bias</th></tr></thead>
+    <tbody id="res"></tbody>
+   </table>
+   <p class="note" style="margin-top:8px">“12-month total”: error on the sum of the next 12 months, the horizon of an annual budget. Negative bias: the method under-forecasts sales.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="lecon"><div class="wrap">
+ <h2>The 2020 lesson: a good R² is not a good forecast</h2>
+ <div class="two">
+  <div>
+   <p>The 2020 model explained the past well, but it used indicators from the <i>same month</i> as sales. To forecast March you already needed March housing starts and unemployment, which you don't know when building the budget.</p>
+   <p id="lecon1"></p>
+   <p>The fix: use only indicators already published, shifted in time. The chart shows the correlation between year-over-year growth in sales and in housing starts, by how many months housing starts lead.</p>
+  </div>
+  <div style="background:var(--panel);border:1px solid var(--rule);padding:16px">
+   <div class="note">Correlation of sales growth vs housing-start growth, lead of 0 to 18 months</div>
+   <div class="lags" id="lags" role="img" aria-label="Correlation by housing-start lead"></div>
+   <div class="lagax"><span>0 months</span><span>6</span><span>12</span><span>18 months lead</span></div>
+   <p class="note" id="lagtxt" style="margin-top:10px"></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="prevision"><div class="wrap">
+ <h2 id="ptitle"></h2>
+ <div class="two">
+  <div>
+   <p id="ptxt"></p>
+   <p>The 80% interval comes from errors actually observed during validation, horizon by horizon: 8 times out of 10 the outcome should fall inside it.</p>
+   <p class="note">Amounts in current dollars, so growth includes price inflation on electrical and HVAC products.</p>
+  </div>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Month</th><th>Forecast ($M)</th><th>80% low</th><th>80% high</th></tr></thead>
+    <tbody id="prev"></tbody>
+   </table>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="limites"><div class="wrap">
+ <h2>What this model doesn't say, and what comes next</h2>
+ <div class="two">
+  <div>
+   <p><b>A market, not a company.</b> The target is all NAICS 4161 wholesalers in Quebec. For a distributor, the same method applies to its own sales by family, with the market as a share benchmark.</p>
+   <p><b>A signal to watch.</b> Quebec construction employment declined in 2026. The forecast extends the recent trend (+7.8% over the last 12 months) and could be too optimistic if that slowdown holds.</p>
+   <p><b>Modest but real gain.</b> Leading indicators improve monthly accuracy a little and the annual total clearly. Most of the gain comes from rigorous validation.</p>
+  </div>
+  <div>
+   <p><b>Next steps, toward prescriptive analytics:</b></p>
+   <ul>
+    <li>Forecasts by product family and region, with a distributor's own data</li>
+    <li>Move from “how much will we sell” to “what to stock, where, at what price”: reorder points, margin by family</li>
+    <li>A generative-AI layer that explains each month's forecast-vs-actual gap in business language</li>
+    <li>Automatic refresh with each Statistics Canada release</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="sources"><div class="wrap">
+ <h2>Sources and code</h2>
+ <div class="two">
+  <ul class="src">
+   <li>Statistics Canada, table 20-10-0074-01, Wholesale trade, sales: NAICS 4161, Quebec, unadjusted (v52368021)</li>
+   <li>CMHC via Statistics Canada, table 34-10-0158-01, Housing starts, Quebec, SAAR (v52300163)</li>
+   <li>Statistics Canada, table 14-10-0355-01, Construction employment, Quebec, seasonally adjusted (v2057703)</li>
+   <li>Bank of Canada, 5-year conventional mortgage rate (V80691335), monthly average</li>
+   <li>Data retrieved November 29, 2026, under the Statistics Canada Open Licence</li>
+  </ul>
+  <div>
+   <p>Code: <code>modele_prevision.py</code> (Python, statsmodels, scikit-learn) and <code>donnees_publiques.csv</code>. April 2020: CMHC did not survey Quebec; the value is interpolated.</p>
+   <p class="note">Original project: applied master's project, M.Sc. Finance, Université de Sherbrooke (2020). Company mandate and supervision: Jerome Potvin.</p>
+  </div>
+ </div>
+</div></section>
+
+<footer class="band sec"><div class="wrap">Jerome Potvin (Jay) · La Prairie, Quebec · <a href="https://www.linkedin.com/in/jeromepotvin/">linkedin.com/in/jeromepotvin</a></div></footer>
+
+<script>
+{
+const D={"historique": {"mois": ["2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12", "2011-01", "2011-02", "2011-03", "2011-04", "2011-05", "2011-06", "2011-07", "2011-08", "2011-09", "2011-10", "2011-11", "2011-12", "2012-01", "2012-02", "2012-03", "2012-04", "2012-05", "2012-06", "2012-07", "2012-08", "2012-09", "2012-10", "2012-11", "2012-12", "2013-01", "2013-02", "2013-03", "2013-04", "2013-05", "2013-06", "2013-07", "2013-08", "2013-09", "2013-10", "2013-11", "2013-12", "2014-01", "2014-02", "2014-03", "2014-04", "2014-05", "2014-06", "2014-07", "2014-08", "2014-09", "2014-10", "2014-11", "2014-12", "2015-01", "2015-02", "2015-03", "2015-04", "2015-05", "2015-06", "2015-07", "2015-08", "2015-09", "2015-10", "2015-11", "2015-12", "2016-01", "2016-02", "2016-03", "2016-04", "2016-05", "2016-06", "2016-07", "2016-08", "2016-09", "2016-10", "2016-11", "2016-12", "2017-01", "2017-02", "2017-03", "2017-04", "2017-05", "2017-06", "2017-07", "2017-08", "2017-09", "2017-10", "2017-11", "2017-12", "2018-01", "2018-02", "2018-03", "2018-04", "2018-05", "2018-06", "2018-07", "2018-08", "2018-09", "2018-10", "2018-11", "2018-12", "2019-01", "2019-02", "2019-03", "2019-04", "2019-05", "2019-06", "2019-07", "2019-08", "2019-09", "2019-10", "2019-11", "2019-12", "2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06", "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12", "2021-01", "2021-02", "2021-03", "2021-04", "2021-05", "2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09"], "ventes": [270.8, 273.3, 332.6, 329.8, 359.0, 376.7, 315.6, 361.6, 388.1, 379.9, 408.7, 297.2, 283.8, 288.5, 331.4, 318.8, 363.5, 392.5, 322.2, 369.9, 389.9, 387.4, 373.5, 290.9, 274.1, 297.9, 351.3, 334.4, 393.3, 371.9, 313.8, 369.9, 358.8, 400.7, 379.0, 279.4, 292.1, 289.8, 316.5, 357.2, 405.8, 328.8, 352.4, 376.1, 392.8, 399.3, 381.7, 276.8, 290.2, 289.4, 326.9, 350.6, 381.4, 376.3, 340.2, 365.4, 411.1, 408.1, 372.8, 288.1, 293.2, 281.2, 333.4, 356.8, 366.6, 404.9, 334.6, 377.4, 399.7, 417.8, 394.2, 322.1, 321.2, 320.0, 383.8, 369.8, 414.3, 445.3, 370.5, 401.9, 455.4, 462.8, 481.0, 387.4, 369.4, 345.7, 400.4, 377.2, 455.0, 485.3, 406.4, 439.8, 459.7, 445.0, 457.6, 370.9, 377.8, 371.6, 414.9, 427.0, 491.7, 497.6, 419.1, 495.4, 462.4, 556.7, 525.3, 377.1, 407.2, 393.8, 464.1, 489.5, 572.3, 545.5, 478.2, 500.7, 544.1, 573.9, 536.0, 483.6, 398.0, 476.5, 479.5, 290.4, 503.8, 701.1, 466.1, 577.4, 634.1, 582.5, 557.1, 427.6, 424.3, 448.4, 575.3, 663.6, 716.5, 814.8, 460.7, 667.5, 757.7, 614.5, 674.5, 511.1, 642.6, 587.2, 748.5, 733.7, 769.2, 757.1, 614.2, 753.5, 751.0, 702.0, 681.8, 541.7, 567.5, 635.3, 750.1, 650.6, 764.5, 753.3, 602.9, 689.1, 694.8, 736.6, 804.6, 536.6, 564.9, 674.7, 622.5, 663.1, 820.2, 718.8, 689.0, 707.1, 696.8, 798.8, 792.2, 583.8, 645.8, 670.0, 749.9, 724.9, 834.1, 826.5, 704.6, 825.5, 826.6, 921.9, 792.9, 587.4, 733.7, 729.1, 858.1, 822.4, 837.9, 899.2, 734.2, 890.1, 877.4]}, "chantiers": [57.6, 48.6, 54.8, 53.9, 51.3, 55.0, 53.9, 50.3, 49.4, 51.1, 42.6, 45.9, 51.4, 43.5, 51.1, 42.2, 53.0, 48.8, 45.4, 44.4, 57.9, 46.2, 45.5, 49.7, 38.6, 48.9, 43.4, 61.5, 42.7, 50.7, 52.8, 48.7, 47.2, 42.6, 46.1, 42.9, 34.9, 41.6, 37.0, 41.8, 37.6, 36.1, 37.0, 36.0, 36.0, 37.9, 37.7, 39.0, 35.9, 52.2, 38.2, 40.8, 41.2, 35.4, 35.5, 34.9, 36.1, 39.0, 46.1, 34.1, 31.8, 24.2, 32.1, 30.9, 36.0, 42.5, 44.0, 40.2, 46.0, 36.0, 35.7, 41.1, 42.1, 42.2, 37.5, 32.1, 41.9, 37.6, 34.3, 38.3, 48.1, 36.7, 37.2, 39.1, 39.0, 44.7, 55.6, 41.4, 37.5, 40.3, 44.8, 45.0, 50.2, 52.7, 49.0, 52.9, 42.8, 51.1, 50.1, 54.5, 42.4, 53.7, 35.6, 30.1, 41.3, 51.1, 51.5, 55.0, 41.3, 36.0, 63.6, 49.8, 47.8, 51.6, 51.3, 53.6, 44.8, 53.0, 43.3, 39.9, 62.5, 50.4, 45.9, 53.8, 61.7, 60.3, 61.9, 63.9, 56.4, 53.4, 64.4, 65.3, 95.6, 82.8, 77.5, 68.8, 66.4, 71.1, 68.1, 54.9, 62.9, 59.1, 66.8, 58.6, 77.8, 59.6, 73.4, 65.6, 67.7, 53.8, 61.8, 55.5, 47.3, 55.3, 46.9, 36.9, 36.2, 51.3, 33.9, 39.1, 24.4, 35.8, 38.8, 54.0, 54.3, 41.6, 27.5, 47.0, 50.2, 50.6, 46.5, 38.6, 49.9, 60.4, 35.9, 43.8, 44.1, 53.5, 60.8, 51.2, 62.7, 51.7, 58.2, 57.1, 63.4, 59.2, 62.3, 55.8, 60.6, 58.7, 59.3, 63.7, 42.2, 57.2, 88.0, 59.0, 49.5, 53.6, 71.5, 67.0, 53.7], "resume": [{"modele": "SARIMAX + indicateurs avancés", "MAPE 1 mois": 6.06, "MAPE 3 mois": 6.12, "MAPE 6 mois": 6.07, "MAPE 12 mois": 7.22, "MAPE moyen 1-12": 6.43, "Biais moyen": -2.11, "Erreur total 12 mois": 3.38}, {"modele": "Ensemble (SARIMA + Holt-Winters + boosting)", "MAPE 1 mois": 5.98, "MAPE 3 mois": 6.0, "MAPE 6 mois": 6.63, "MAPE 12 mois": 6.51, "MAPE moyen 1-12": 6.55, "Biais moyen": 1.27, "Erreur total 12 mois": 3.43}, {"modele": "SARIMA", "MAPE 1 mois": 6.25, "MAPE 3 mois": 6.26, "MAPE 6 mois": 6.78, "MAPE 12 mois": 6.57, "MAPE moyen 1-12": 6.81, "Biais moyen": 1.88, "Erreur total 12 mois": 3.96}, {"modele": "Naïf saisonnier (même mois l'an dernier)", "MAPE 1 mois": 7.2, "MAPE 3 mois": 6.85, "MAPE 6 mois": 7.02, "MAPE 12 mois": 7.35, "MAPE moyen 1-12": 7.13, "Biais moyen": -3.89, "Erreur total 12 mois": 4.68}, {"modele": "Lissage exponentiel (Holt-Winters)", "MAPE 1 mois": 6.5, "MAPE 3 mois": 6.48, "MAPE 6 mois": 6.93, "MAPE 12 mois": 7.17, "MAPE moyen 1-12": 7.14, "Biais moyen": 1.54, "Erreur total 12 mois": 4.21}, {"modele": "Gradient boosting + indicateurs", "MAPE 1 mois": 6.99, "MAPE 3 mois": 7.08, "MAPE 6 mois": 11.03, "MAPE 12 mois": 7.34, "MAPE moyen 1-12": 8.54, "Biais moyen": 0.79, "Erreur total 12 mois": 3.87}, {"modele": "Approche 2020 (régression sur indicateurs)", "MAPE 1 mois": 10.67, "MAPE 3 mois": 11.05, "MAPE 6 mois": 11.78, "MAPE 12 mois": 12.95, "MAPE moyen 1-12": 11.33, "Biais moyen": -9.86, "Erreur total 12 mois": 10.3}], "mape_par_h": {"Approche 2020 (régression sur indicateurs)": [10.67, 9.74, 11.05, 10.87, 10.8, 11.78, 11.36, 10.95, 11.46, 11.88, 12.38, 12.95], "Ensemble (SARIMA + Holt-Winters + boosting)": [5.98, 6.08, 6.0, 6.33, 5.6, 6.63, 7.69, 7.58, 7.06, 6.75, 6.32, 6.51], "Gradient boosting + indicateurs": [6.99, 6.61, 7.08, 7.64, 7.68, 11.03, 12.15, 10.8, 9.22, 8.07, 7.83, 7.34], "Lissage exponentiel (Holt-Winters)": [6.5, 6.62, 6.48, 6.92, 6.54, 6.93, 7.78, 7.66, 7.84, 7.87, 7.3, 7.17], "Naïf saisonnier (même mois l'an dernier)": [7.2, 6.87, 6.85, 7.02, 6.89, 7.02, 7.34, 7.0, 7.21, 7.3, 7.45, 7.35], "SARIMA": [6.25, 6.48, 6.26, 6.89, 6.68, 6.78, 7.34, 7.2, 7.27, 7.21, 6.8, 6.57], "SARIMAX + indicateurs avancés": [6.06, 5.86, 6.12, 6.39, 5.88, 6.07, 6.19, 6.46, 6.67, 7.13, 7.11, 7.22]}, "avance": [{"decalage": 0, "chantiers": 0.193, "emploi": 0.401, "taux": -0.075}, {"decalage": 1, "chantiers": 0.205, "emploi": 0.121, "taux": -0.088}, {"decalage": 2, "chantiers": 0.255, "emploi": -0.073, "taux": -0.122}, {"decalage": 3, "chantiers": 0.286, "emploi": -0.065, "taux": -0.143}, {"decalage": 4, "chantiers": 0.3, "emploi": -0.109, "taux": -0.149}, {"decalage": 5, "chantiers": 0.242, "emploi": -0.096, "taux": -0.149}, {"decalage": 6, "chantiers": 0.184, "emploi": -0.049, "taux": -0.142}, {"decalage": 7, "chantiers": 0.211, "emploi": 0.038, "taux": -0.144}, {"decalage": 8, "chantiers": 0.245, "emploi": 0.076, "taux": -0.141}, {"decalage": 9, "chantiers": 0.3, "emploi": 0.055, "taux": -0.151}, {"decalage": 10, "chantiers": 0.305, "emploi": 0.047, "taux": -0.172}, {"decalage": 11, "chantiers": 0.258, "emploi": -0.049, "taux": -0.163}, {"decalage": 12, "chantiers": 0.242, "emploi": -0.273, "taux": -0.161}, {"decalage": 13, "chantiers": 0.279, "emploi": -0.132, "taux": -0.157}, {"decalage": 14, "chantiers": 0.278, "emploi": -0.053, "taux": -0.136}, {"decalage": 15, "chantiers": 0.234, "emploi": 0.081, "taux": -0.127}, {"decalage": 16, "chantiers": 0.135, "emploi": 0.001, "taux": -0.125}, {"decalage": 17, "chantiers": 0.143, "emploi": 0.01, "taux": -0.127}, {"decalage": 18, "chantiers": 0.198, "emploi": 0.046, "taux": -0.122}], "prevision": [{"mois": "2026-10", "prevision": 932.8, "bas_80": 864.7, "haut_80": 1038.2}, {"mois": "2026-11", "prevision": 914.0, "bas_80": 850.0, "haut_80": 1004.6}, {"mois": "2026-12", "prevision": 695.3, "bas_80": 644.9, "haut_80": 780.1}, {"mois": "2027-01", "prevision": 725.3, "bas_80": 672.3, "haut_80": 831.9}, {"mois": "2027-02", "prevision": 750.2, "bas_80": 703.2, "haut_80": 843.8}, {"mois": "2027-03", "prevision": 869.8, "bas_80": 810.6, "haut_80": 1010.2}, {"mois": "2027-04", "prevision": 854.5, "bas_80": 792.9, "haut_80": 997.4}, {"mois": "2027-05", "prevision": 983.6, "bas_80": 905.4, "haut_80": 1137.5}, {"mois": "2027-06", "prevision": 982.0, "bas_80": 902.4, "haut_80": 1133.8}, {"mois": "2027-07", "prevision": 821.9, "bas_80": 757.0, "haut_80": 955.4}, {"mois": "2027-08", "prevision": 960.2, "bas_80": 889.2, "haut_80": 1096.8}, {"mois": "2027-09", "prevision": 992.2, "bas_80": 917.1, "haut_80": 1126.4}], "modele_retenu": "SARIMAX + indicateurs avancés", "total_12_derniers_M": 9684.4, "total_12_prevus_M": 10481.7, "n_origines": 37, "periode_test": "2022-10 à 2026-09"};
+const fr=(v,d=1)=>v.toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MOIS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const lab=m=>{const [y,mm]=m.split('-');return MOIS[+mm-1]+' '+y};
+const NAME={
+ "Naïf saisonnier (même mois l'an dernier)":["Seasonal naive (same month last year)","Baseline: repeat the same month from last year"],
+ "Approche 2020 (régression sur indicateurs)":["2020 approach (regression on indicators)","2020 logic: regression on same-month indicators, frozen at their last known value"],
+ "Lissage exponentiel (Holt-Winters)":["Exponential smoothing (Holt-Winters)","Damped trend and seasonality"],
+ "SARIMA":["SARIMA","Seasonal time-series statistical model"],
+ "SARIMAX + indicateurs avancés":["SARIMAX + leading indicators","SARIMA + housing starts, employment and rates, lagged 12 months"],
+ "Gradient boosting + indicateurs":["Gradient boosting + indicators","Machine learning, one model per horizon"],
+ "Ensemble (SARIMA + Holt-Winters + boosting)":["Ensemble (SARIMA + Holt-Winters + boosting)","Average of three methods"]};
+const nm=k=>(NAME[k]||[k])[0];
+const R=D.resume, best=R[0], old=R.find(r=>r.modele.startsWith('Approche 2020')), naive=R.find(r=>r.modele.startsWith('Naïf'));
+const croiss=(D.total_12_prevus_M/D.total_12_derniers_M-1)*100;
+const pc=v=>fr(v)+'%';
+
+document.getElementById('figs').innerHTML=[
+ ['$'+fr(D.total_12_prevus_M/1000,1)+'B','Forecast sales, Oct 2026 to Sep 2027',true],
+ [(croiss>0?'+':'')+pc(croiss),'Versus the last 12 months',false],
+ [pc(best['Erreur total 12 mois']),'Average error on the annual total in validation',false]
+].map(([v,l,h])=>`<div><div class="big${h?' hot':''}">${esc(v)}</div><div class="lab">${esc(l)}</div></div>`).join('');
+
+document.getElementById('meth').innerHTML=R.map(r=>`<tr><td><b>${esc(nm(r.modele))}</b></td><td style="white-space:normal;text-align:left">${esc((NAME[r.modele]||['',''])[1])}</td></tr>`).join('');
+
+const mx=Math.max(...R.map(r=>r['MAPE moyen 1-12']));
+document.getElementById('bars').innerHTML=R.map((r,i)=>`<div class="bar${i===0?' win':''}"><span>${esc(nm(r.modele))}</span><span class="t"><b style="width:${(r['MAPE moyen 1-12']/mx*100).toFixed(1)}%"></b></span><span>${pc(r['MAPE moyen 1-12'])}</span></div>`).join('');
+document.getElementById('rtitle').textContent=`The best model is off by ${pc(best['MAPE moyen 1-12'])} a month and ${pc(best['Erreur total 12 mois'])} on the year; the 2020 method, by ${pc(old['MAPE moyen 1-12'])}`;
+document.getElementById('verdict').textContent=`Selected: ${nm(best.modele)}. On the annual total, error drops from ${pc(naive['Erreur total 12 mois'])} (same month last year) and ${pc(old['Erreur total 12 mois'])} (2020 logic) to ${pc(best['Erreur total 12 mois'])}.`;
+document.getElementById('res').innerHTML=R.map((r,i)=>`<tr class="${i===0?'win':r===old?'old':''}"><td>${esc(nm(r.modele))}</td>${['MAPE 1 mois','MAPE 3 mois','MAPE 6 mois','MAPE 12 mois','Erreur total 12 mois'].map(k=>`<td>${pc(r[k])}</td>`).join('')}<td>${r['Biais moyen']>0?'+':''}${pc(r['Biais moyen'])}</td></tr>`).join('');
+
+document.getElementById('lecon1').textContent=`Replicated honestly, with indicators frozen at their last known value, this logic averages ${pc(old['MAPE moyen 1-12'])} monthly error, ${fr(old['MAPE moyen 1-12']-best['MAPE moyen 1-12'])} points worse than the best model, and under-forecasts sales by ${pc(-old['Biais moyen'])} on average.`;
+
+const A=D.avance, cm=Math.max(...A.map(a=>a.chantiers));
+const top=A.filter(a=>a.chantiers>=cm-0.005).map(a=>a.decalage);
+document.getElementById('lags').innerHTML=A.map(a=>`<div class="${a.chantiers>=0.28?'hi':''}" style="height:${Math.max(0,a.chantiers)/cm*100}%" title="${a.decalage} months: ${fr(a.chantiers,2)}"></div>`).join('');
+document.getElementById('lagtxt').textContent=`The link is strongest when housing starts lead sales by ${top.join(' or ')} months (correlation ${fr(cm,2)}). Modest, but known in advance, which is what forecasting needs.`;
+
+const P=D.prevision, tot=P.reduce((s,p)=>s+p.prevision,0);
+document.getElementById('ptitle').textContent=`Forecast, October 2026 to September 2027: $${fr(tot/1000,2)}B`;
+document.getElementById('ptxt').textContent=`Selected model: ${nm(D.modele_retenu)}. The last 12 known months (October 2025 to September 2026) total $${fr(D.total_12_derniers_M/1000,2)}B. Seasonality is clear: a December-February trough, peaks in May-June and late summer.`;
+document.getElementById('prev').innerHTML=P.map(p=>`<tr><td>${esc(lab(p.mois))}</td><td><b>${fr(p.prevision,0)}</b></td><td>${fr(p.bas_80,0)}</td><td>${fr(p.haut_80,0)}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td><b>${fr(tot,0)}</b></td><td></td><td></td></tr>`;
+const H=D.historique, start=H.mois.indexOf('2016-01');
+const hm=H.mois.slice(start), hv=H.ventes.slice(start);
+const all=hm.concat(P.map(p=>p.mois));
+const s=document.getElementById('main');
+const draw=()=>{
+ const W=s.clientWidth,Hh=s.clientHeight; if(!W||!Hh)return;
+ const m={l:W<520?34:44,r:W<520?8:16,t:14,b:28};
+ const vmax=Math.max(...hv,...P.map(p=>p.haut_80))*1.05, vmin=0;
+ const x=i=>m.l+i/(all.length-1)*(W-m.l-m.r), y=v=>m.t+(1-(v-vmin)/(vmax-vmin))*(Hh-m.t-m.b);
+ let g='';
+ const step=vmax>900?250:200;
+ for(let v=0;v<=vmax;v+=step){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ all.forEach((mo,i)=>{if(mo.endsWith('-01')){const yr=+mo.slice(0,4);if(W>=520||yr%2===0)g+=`<text x="${x(i)}" y="${Hh-8}" text-anchor="middle">${yr}</text><line x1="${x(i)}" x2="${x(i)}" y1="${Hh-m.b}" y2="${Hh-m.b+4}" stroke="var(--soft)"/>`}});
+ const o=hm.length-1;
+ const band=P.map((p,i)=>`${x(o+1+i)},${y(p.haut_80)}`).join(' ')+' '+P.map((p,i)=>`${x(o+1+i)},${y(p.bas_80)}`).reverse().join(' ');
+ g+=`<rect x="${x(o)}" y="${m.t}" width="${x(all.length-1)-x(o)}" height="${Hh-m.t-m.b}" fill="var(--band)" opacity=".35"/>`;
+ g+=`<polygon points="${x(o)},${y(hv[o])} ${band}" fill="var(--band)"/>`;
+ g+=`<polyline fill="none" stroke="var(--ink)" stroke-width="1.6" points="${hv.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ g+=`<polyline fill="none" stroke="var(--brick)" stroke-width="2.4" points="${x(o)},${y(hv[o])} ${P.map((p,i)=>x(o+1+i)+','+y(p.prevision)).join(' ')}"/>`;
+ const iC=hm.indexOf('2020-04');
+ if(iC>0&&W>=420)g+=`<text x="${x(iC)+6}" y="${y(hv[iC])+16}">pandemic</text>`;
+ g+=`<text x="${x(o)-6}" y="${m.t+14}" text-anchor="end">last published month: ${lab(hm[o])}</text>`;
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw); ro.observe(s); draw();
+}
+</script>
+</body>
+</html>
