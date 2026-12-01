@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The aluminum smelters of the 21st century</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  une tribune qui secoue, écrite par un praticien, lue sur LinkedIn
+   IDEA   la page se comporte comme un éditeur de code : onglets de fichiers, terminal, commit signé
+   PICTURE le terminal d'ouverture qui « exécute » la comparaison Virginie / Québec en barres
+   COLOUR fond d'éditeur nuit, encre claire, corail pour l'alerte, bleu pour le Québec, gris pour le reste
+   TYPE   Inter Tight pour les titres, Inter pour le texte, JetBrains Mono pour la mécanique du code
+   LAYOUT barre d'onglets, terminal pleine largeur sous le titre, puis colonne de lecture de 720 px */
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#11161d;--line:#222a33;--ink:#e6edf3;--mute:#8b949e;--dim:#3a434e;--alert:#ff7b72;--qc:#58a6ff;--str:#a5d6ff;--fn:#d2a8ff;--ok:#7ee787}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--str)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.tab{flex:none;font:14px "JetBrains Mono",monospace;color:var(--mute);background:none;border:0;border-right:1px solid var(--line);padding:0 18px;min-height:46px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);background:var(--bg);box-shadow:inset 0 2px 0 var(--alert)}
+.tab:focus-visible,.copy:focus-visible{outline:2px solid var(--qc);outline-offset:-2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{padding:clamp(28px,5vw,56px) 0 12px}
+.path{font:13px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}
+.path b{color:var(--fn);font-weight:400}
+h1{font:800 clamp(32px,5.2vw,54px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance;max-width:20ch}
+.dek{font-size:clamp(17px,2vw,20px);color:#c9d1d9;max-width:62ch;margin:0 0 26px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font:14px/1.6 "JetBrains Mono",monospace}
+.term .bar{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px;align-items:center}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:var(--dim);display:inline-block}
+.term .body{padding:18px clamp(14px,3vw,26px) 22px}
+.cmd{color:var(--ok);margin:0 0 10px}
+.cmd span{color:var(--ink)}
+.out{color:var(--mute);margin:6px 0 16px}
+.rows{display:grid;gap:9px;margin:0 0 18px}
+.row{display:grid;grid-template-columns:minmax(7.5em,11em) minmax(0,1fr) 5.2em;gap:12px;align-items:center}
+.row .lab{color:#c9d1d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .trk{height:16px;position:relative}
+.row .fill{position:absolute;inset:0 auto 0 0;background:var(--dim);border-radius:2px;min-width:3px}
+.row.hot .fill{background:var(--alert)}
+.row.qc .fill{background:var(--qc)}
+.row.qc .lab,.row.qc .val{color:var(--qc);font-weight:600}
+.row.hot .lab,.row.hot .val{color:var(--alert);font-weight:600}
+.row .val{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ref{position:absolute;top:-6px;bottom:-6px;border-left:1px dashed var(--mute)}
+.big{font:800 clamp(40px,7vw,72px)/1 "Inter Tight",sans-serif;color:var(--alert);margin:4px 0 0}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--ok);vertical-align:-3px;animation:b 1.1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+article{max-width:720px;margin:0 auto;padding:8px max(4vw,16px) 40px}
+h2{font:800 clamp(24px,3.2vw,30px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.015em;margin:48px 0 12px;text-wrap:balance}
+h2::before{content:"## ";font:600 .7em "JetBrains Mono",monospace;color:var(--dim);vertical-align:.12em}
+article p{margin:0 0 16px}
+article strong{color:#fff}
+.hl{color:var(--alert);font-weight:600}
+.q{color:var(--qc);font-weight:600}
+.src{font:13px/1.5 "JetBrains Mono",monospace;color:var(--mute);margin:-4px 0 22px}
+.src::before{content:"// "}
+.fig{margin:22px 0 10px}
+ol.props{counter-reset:p;list-style:none;padding:0;margin:0 0 16px}
+ol.props li{counter-increment:p;position:relative;padding:12px 0 12px 3.2em;border-top:1px solid var(--line)}
+ol.props li::before{content:"fn " counter(p) "()";position:absolute;left:0;top:13px;font:13px "JetBrains Mono",monospace;color:var(--fn)}
+.commit{margin:40px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;font:14px/1.7 "JetBrains Mono",monospace}
+.commit .h{color:var(--alert)}
+.commit .n{font:800 22px/1.2 "Inter Tight",sans-serif;color:var(--ink);margin:6px 0 2px}
+.commit .ct{display:flex;flex-wrap:wrap;gap:4px 12px;color:#c9d1d9}.commit .sep{color:var(--dim)}.commit .tag{margin-top:8px;color:var(--ok)}.commit .tag::before{content:"> "}
+.commit .r{color:#c9d1d9;font-family:Inter,sans-serif;font-size:15px}
+.ask{margin:28px 0 0;padding:18px 20px;border-left:3px solid var(--alert);background:color-mix(in srgb,var(--alert) 8%,var(--bg));font-size:18px}
+details{margin:30px 0 0;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font:14px "JetBrains Mono",monospace;color:var(--mute);min-height:44px;display:flex;align-items:center}
+details ul{font-size:14px;line-height:1.55;padding-left:1.2em;color:#c9d1d9}
+details li{margin-bottom:6px;overflow-wrap:anywhere}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:0 0 26px;overflow:hidden}
+.post .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);font:13px "JetBrains Mono",monospace;color:var(--mute)}
+.post pre{margin:0;padding:18px 20px;white-space:pre-wrap;font:15px/1.6 Inter,sans-serif;color:var(--ink)}
+.copy{font:13px "JetBrains Mono",monospace;background:var(--bg);color:var(--ink);border:1px solid var(--dim);border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer}
+.copy:hover{border-color:var(--mute)}
+.diff,.yaml{overflow-x:auto;font-size:13.5px;line-height:1.75}
+.diff>div,.yaml>div{white-space:pre}
+.diff .dm{color:var(--alert)}.diff .dp{color:var(--ok)}.diff .d0{color:var(--mute)}
+.yaml .k{color:var(--fn)}.yaml .s{color:var(--str)}.yaml .c{color:var(--mute)}
+article em{color:#fff}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);color:var(--mute);font:13px "JetBrains Mono",monospace;padding:18px max(4vw,16px);text-align:center}
+@media(max-width:600px){body{font-size:16px}.row{grid-template-columns:minmax(6em,8.5em) minmax(0,1fr) 4.6em;gap:8px;font-size:12.5px}.term .body{font-size:13px}h2::before{content:""}ol.props li{padding-left:0;padding-top:30px}ol.props li::before{top:8px}}
+</style>
+</head>
+<body>
+<nav class="top" role="tablist" aria-label="Langue / Language">
+  <button class="tab" role="tab" id="t-fr" data-v="fr" aria-selected="true">article.fr.md</button>
+  <button class="tab" role="tab" id="t-en" data-v="en" aria-selected="false">article.en.md</button>
+  <button class="tab" role="tab" id="t-post" data-v="post" aria-selected="false">post-linkedin.txt</button>
+</nav>
+
+<!-- ===================== FRANÇAIS ===================== -->
+<section id="v-fr" data-view="fr">
+  <header class="wrap hero">
+    <p class="path">~/jay/articles/<b>datacenters-quebec</b> · main</p>
+    <h1>Les centres de données sont les alumineries du 21e siècle. Allons-nous refaire les mêmes erreurs?</h1>
+    <p class="dek">On a déjà vendu de l'électricité à bas prix contre des promesses d'emplois. Ça s'appelait l'aluminium. Le film recommence, avec l'IA dans le rôle principal.</p>
+    <div class="term" aria-label="Part de l'électricité consommée par les centres de données">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; terminal · energy-check</div>
+      <div class="body">
+        <p class="cmd">$ <span>energy --share centres_de_donnees --annee 2023</span></p>
+        <div class="rows" data-chart="share" data-lang="fr"></div>
+        <p class="cmd">$ <span>forecast --etat virginie --annee 2030</span></p>
+        <p class="big">41 % à 59 %</p>
+        <p class="out">de toute l'électricité de la Virginie pourrait aller aux centres de données (EPRI)<br>$ <span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </header>
+
+  <article>
+    <p>En Virginie, un kilowattheure sur quatre s'en va déjà dans un centre de données. En 2030, ce pourrait être plus d'un sur deux. Au Québec, on est à moins de 1 %. <strong>Pour l'instant.</strong></p>
+    <p>J'ai plus de 25 ans de vente derrière moi, dont mes dernières années en distribution électrique et en chauffage. Quand je regarde la ruée vers les centres de données, j'ai une impression de déjà-vu. Le Québec a déjà offert son électricité à une industrie qui en avalait des quantités énormes, en échange d'investissements et d'emplois. Cette industrie, c'est l'aluminium. On en débat encore aujourd'hui.</p>
+    <p>En 2026, Amazon, Microsoft, Alphabet et Meta prévoient investir jusqu'à <span class="hl">725 G$ US</span>, surtout dans des centres de données. Cet argent cherche exactement ce qui a attiré les alumineries ici : de l'électricité propre, stable et pas chère. La question n'est pas de savoir s'ils vont frapper à la porte. C'est ce qu'on va leur demander quand ils vont le faire.</p>
+
+    <h2>Le film qu'on a déjà vu</h2>
+    <p>Le Québec est le quatrième producteur mondial d'aluminium primaire. Nos alumineries produisent près de 2,9 millions de tonnes par année, soit 90 % de l'aluminium canadien. Ce n'est pas un hasard : l'électricité représente environ 35 % des coûts d'exploitation d'une aluminerie, et la nôtre est parmi les moins chères du continent.</p>
+    <p>En 2008, l'industrie utilisait environ <span class="hl">50 TWh, le quart de toute l'électricité consommée au Québec</span>. Pour attirer et garder ces usines, on a signé des contrats spéciaux, dont des « contrats à partage de risques » qui lient le prix de l'électricité au cours de l'aluminium. Le dernier en date, celui d'Aluminerie Alouette à Sept-Îles, a été renouvelé en 2025 pour 20 ans.</p>
+    <p>Ces ententes ont bâti des régions entières. Elles ont aussi un prix. En 2008, des économistes estimaient dans Options politiques que chaque emploi créé par une nouvelle aluminerie coûterait à la société québécoise entre <span class="hl">255 000 $ et 730 000 $ par année</span>, selon la source d'électricité utilisée. On peut discuter du chiffre. On ne peut pas dire qu'on n'avait pas été prévenus.</p>
+    <p><strong>La leçon de l'aluminium, ce n'est pas qu'il fallait dire non. C'est que le contrat compte plus que l'annonce.</strong></p>
+
+    <h2>Même électricité, autre bête</h2>
+    <p>L'Agence internationale de l'énergie le dit sans détour : un centre de données axé sur l'IA peut consommer autant d'électricité qu'une aluminerie, mais ces centres sont beaucoup plus concentrés géographiquement. Même appétit. Le reste, par contre, change.</p>
+    <div class="term fig" aria-label="Comparaison aluminerie et centre de données"><div class="bar"><i></i><i></i><i></i>&nbsp; diff aluminerie.txt centre_de_donnees.txt</div><div class="body diff">
+<div class="d0">  ressource  : électricité propre et bon marché</div>
+<div class="d0">  argument   : investissements, emplois, rayonnement</div>
+<div class="dm">- produit    : un métal qu'on exporte</div>
+<div class="dp">+ produit    : du calcul, des données, de l'IA</div>
+<div class="dm">- emplois    : masse salariale ≈ 1,1 G$/an (2005)</div>
+<div class="dp">+ emplois    : ≈ 14 par MW, directs et indirects (projection 2017)</div>
+<div class="dp">+ chaleur    : récupérable pour serres et bâtiments</div>
+<div class="dm">- pointe     : délestage prévu au contrat</div>
+<div class="dp">+ pointe     : à négocier</div>
+<div class="dm">- contrat    : prix lié au cours de l'aluminium</div>
+<div class="dp">+ contrat    : à écrire maintenant<span class="cursor" aria-hidden="true"></span></div>
+    </div></div>
+    <p class="src">AAC 2005 (masse salariale, délestage) · Hydro-Québec / KPMG 2017 (emplois) · AIE, Energy and AI</p>
+    <p>Trois différences devraient nous faire réfléchir.</p>
+    <p><strong>Les emplois.</strong> En 2017, une étude de KPMG pour Hydro-Québec projetait jusqu'à 14 000 emplois directs et indirects pour 1 000 MW de centres de données installés d'ici 2025. En 2026, Hydro-Québec évalue la pointe moyenne de ses 80 clients centres de données à environ 200 MW. Pour les mines de cryptomonnaie, Hydro-Québec parlait de 0,4 à 1,2 emploi direct par mégawatt. Un centre de données, une fois construit, emploie peu de monde pour l'énergie qu'il consomme.</p>
+    <p><strong>La valeur.</strong> L'aluminium, on le coule ici et on le vend. Le calcul, lui, est vendu par des entreprises dont les profits et les décisions se prennent ailleurs. Si l'IA qui roule sur notre électricité n'est pas accessible à nos entreprises, on exporte de l'énergie déguisée en service.</p>
+    <p><strong>La pointe.</strong> Les alumineries acceptent par contrat de réduire temporairement leur consommation quand le réseau en a besoin. C'est inscrit noir sur blanc depuis des années. Pour les centres de données, rien de tel n'est encore acquis.</p>
+
+    <h2>Le prix : la première vraie leçon apprise</h2>
+    <p>Un client industriel de 50 MW paie <span class="q">5,52 ¢/kWh</span> à Montréal. Seul Winnipeg fait mieux. À Boston, c'est <span class="hl">24,58 ¢</span>. Quatre fois et demie plus.</p>
+    <div class="fig term"><div class="bar"><i></i><i></i><i></i>&nbsp; prix_grande_puissance_2025.csv · ¢/kWh, 50 MW, avant taxes, $ CA</div><div class="body"><div class="rows" data-chart="price" data-lang="fr"></div></div></div>
+    <p class="src">Hydro-Québec, Comparaison des prix de l'électricité 2025 · ligne pointillée : tarif CD proposé ≈ 13 ¢</p>
+    <p>C'est ici que je vois un vrai changement. Pour l'aluminium, on a négocié des rabais. Pour les centres de données de 5 MW et plus, Hydro-Québec propose plutôt un tarif d'environ 13 ¢/kWh, fixé au coût de ses <em>nouveaux</em> approvisionnements, pour ne pas refiler la facture aux autres clients. Le dossier a été déposé à la Régie de l'énergie en février 2026. Google a demandé de le rejeter tel que proposé. Un consultant mandaté par Hydro-Québec estime pour sa part que cette hausse ne devrait pas freiner les projets.</p>
+    <p>Même à 13 ¢, un centre ici paierait à peu près ce que paie un industriel à Toronto ou à Houston. On reste attirants. Pour une fois, on commence la négociation par le prix réel. C'est exactement la leçon de l'aluminium.</p>
+
+    <h2>Ce que j'entends sur le terrain</h2>
+    <p>Dans mes rencontres avec des clients, des entrepreneurs et des collègues d'un bout à l'autre du pays, la même idée revient : au Québec, l'électricité, c'est une richesse. Mais on la consomme comme si elle était infinie.</p>
+    <p>La vraie question n'est plus combien on en a. C'est comment on la canalise. Comment on amène les ménages, les commerces et les industriels à consommer plus intelligemment, surtout les matins de grand froid. Les outils existent : thermostats intelligents, thermopompes, gestion de la pointe. Ce qui manque, c'est la mobilisation. Tant que l'utilisateur ne voit pas la valeur de son kilowattheure, il ne change rien.</p>
+    <p>Ailleurs au pays, la conversation est différente. Dans l'Ouest et en Ontario, le gaz naturel reste la première source de chauffage. Eux parlent de transition. Nous, on parle de partage : tout le monde veut la même énergie propre, en même temps.</p>
+    <p>Pourtant, partout, on s'entend sur trois choses. Il faut miser sur l'énergie propre. Il faut récupérer les surplus qu'on laisse filer. Et ces surplus peuvent aider à financer les centres de données eux-mêmes.</p>
+
+    <h2>La Virginie, c'est notre futur si on ne choisit pas</h2>
+    <p>En 2023, les centres de données ont consommé <span class="hl">25,6 %</span> de l'électricité de la Virginie, près de 34 millions de MWh. Aux États-Unis, la part passerait d'environ 4,5 % aujourd'hui à 9 à 17 % en 2030.</p>
+    <p>Dans les marchés où les centres ont explosé, des clients ont vu leur facture grimper jusqu'à <span class="hl">267 % en cinq ans</span>, selon une preuve déposée à la Régie de l'énergie du Québec. C'est précisément ce qu'Hydro-Québec dit vouloir éviter ici.</p>
+    <p>La Virginie n'a jamais décidé de devenir la prise électrique d'Internet. C'est arrivé un projet à la fois. Exactement comme nos grands contrats industriels : un à la fois, chacun défendable, jusqu'à ce qu'ils pèsent le quart de la consommation.</p>
+
+    <h2>Notre or bleu a des limites</h2>
+    <p>La marge de manœuvre n'est plus la même. Les régions où se trouvent les barrages d'Hydro-Québec traversent leurs quatre années les plus sèches depuis le début des relevés, dans les années 1940. En 2024, la production hydroélectrique du Québec a baissé de 6,1 %, et le Québec a importé <span class="hl">3,9 millions de MWh</span> des États-Unis, la plus forte hausse au pays.</p>
+    <p>Hydro-Québec prévoit de 155 à 185 G$ d'investissements d'ici 2035 pour ajouter de 8 000 à 9 000 MW. Chaque mégawatt donné à un centre de données, c'est un mégawatt de moins pour décarboner une usine ou chauffer une maison. On n'est plus dans l'abondance. On arbitre une rareté.</p>
+    <p>La Colombie-Britannique l'a compris : elle rationne déjà, avec 400 MW au total sur deux ans pour l'IA et les centres de données, et 145 MW maximum par projet.</p>
+
+    <h2>On chauffe le ciel</h2>
+    <p>Un centre de données, c'est une chaudière qui fait aussi des calculs. Presque toute l'électricité qui y entre ressort en chaleur. Dans un pays qui chauffe une bonne partie de l'année, la jeter dehors n'a aucun sens.</p>
+    <p>Ça se fait déjà ici. À Lévis, QScale prévoit chauffer des serres capables de produire plus de 80 000 tonnes de fruits et légumes par année. À l'ÉTS, à Montréal, la chaleur des serveurs de Calcul Québec chauffe des bâtiments du campus grâce à des thermopompes.</p>
+    <p>C'est un problème de CVAC et de planification, pas d'informatique. Et c'est la grande différence avec l'aluminium : cette fois, le sous-produit peut devenir un deuxième revenu.</p>
+
+    <h2>Le maillon que personne ne regarde</h2>
+    <p>On parle d'Hydro-Québec, de Google, de Microsoft. Presque jamais du distributeur qui livre le câble, l'appareillage et les transformateurs. C'est pourtant là que la vague se voit en premier.</p>
+    <p>Wesco, numéro 1 du classement MDM des distributeurs électriques, a vendu pour <span class="hl">1,4 G$ US</span> aux centres de données au premier trimestre 2026. Une hausse d'environ 70 %. Le quart de ses ventes.</p>
+    <p>De l'autre côté : plus de 160 semaines d'attente pour certains transformateurs, 125 semaines pour des disjoncteurs haute tension. Un projet qui obtient ses mégawatts mais pas son appareillage perd une année.</p>
+    <p>Les distributeurs qui vont gagner ne seront pas ceux qui prennent des commandes. Ce seront ceux qui planifient l'approvisionnement de leurs clients et qui lisent leurs propres données pour voir venir la vague.</p>
+
+    <h2>Le contrat que je signerais</h2>
+    <p>Si j'étais assis à la table, voici le contrat que je mettrais sur la table. Pas un rabais contre des promesses. Des mégawatts contre des engagements mesurables.</p>
+    <div class="term fig" aria-label="Conditions proposées"><div class="bar"><i></i><i></i><i></i>&nbsp; contrat_centre_de_donnees.yaml</div><div class="body yaml">
+<div><span class="k">prix</span>: <span class="s">coût des nouveaux approvisionnements</span>  <span class="c"># fini les rabais</span></div>
+<div><span class="k">partage_benefices</span>: <span class="s">oui</span>  <span class="c"># comme pour l'aluminium, quand le marché va bien</span></div>
+<div><span class="k">pointe_hivernale</span>: <span class="s">délestage obligatoire</span>  <span class="c"># les alumineries le font déjà</span></div>
+<div><span class="k">chaleur_recuperee</span>: <span class="s">condition d'accès</span>  <span class="c"># serres, réseaux de chaleur, campus</span></div>
+<div><span class="k">calcul_accessible</span>: <span class="s">entreprises et chercheurs d'ici</span></div>
+<div><span class="k">achats_locaux</span>: <span class="s">distributeurs et entrepreneurs québécois</span></div>
+<div><span class="k">transparence</span>: <span class="s">MW, emplois et retombées publiés chaque année</span></div>
+    </div></div>
+    <p>Rien de tout ça n'est radical. La moitié existe déjà, dans les contrats d'aluminium ou dans la proposition d'Hydro-Québec. Il suffit de l'assembler, avant la vague plutôt qu'après.</p>
+    <p>Le Québec peut encore choisir. Avec l'aluminium, on a appris en cours de route. Cette fois, écrivons le contrat avant.</p>
+
+    <p class="ask">Et vous : les centres de données sont-ils nos nouvelles alumineries, une chance ou un piège? Je veux vous lire en commentaire.</p>
+
+    <div class="commit">
+      <div class="n">Jerome Potvin (Jay)</div>
+      <div class="r">Stratégie commerciale, données &amp; IA | Commercial strategy, data &amp; AI</div>
+      <div class="ct"><span>C&nbsp; <a href="tel:+15145168461">514-516-8461</a></span><span class="sep">|</span><span>@&nbsp; <a href="mailto:j_potvin@videotron.ca">j_potvin@videotron.ca</a></span></div>
+      <div class="ct"><a href="https://www.linkedin.com/in/jeromepotvin/">LinkedIn</a><span class="sep">|</span><a href="https://einsteindata.github.io/jeromepotvin/">Portfolio</a></div>
+      <div class="tag">Turn data into action.</div>
+    </div>
+
+    <details>
+      <summary>$ cat sources.txt</summary>
+      <ul data-src></ul>
+    </details>
+  </article>
+</section>
+
+<section id="v-en" data-view="en" hidden lang="en">
+  <header class="wrap hero">
+    <p class="path">~/jay/articles/<b>datacenters-quebec</b> · main</p>
+    <h1>Data centres are the aluminum smelters of the 21st century. Are we about to repeat the same mistakes?</h1>
+    <p class="dek">Québec has already traded cheap electricity for promises of jobs. It was called aluminum. The movie is starting again, with AI in the lead role.</p>
+    <div class="term" aria-label="Share of electricity used by data centres">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; terminal · energy-check</div>
+      <div class="body">
+        <p class="cmd">$ <span>energy --share data_centres --year 2023</span></p>
+        <div class="rows" data-chart="share" data-lang="en"></div>
+        <p class="cmd">$ <span>forecast --state virginia --year 2030</span></p>
+        <p class="big">41% to 59%</p>
+        <p class="out">of all Virginia's electricity could go to data centres (EPRI)<br>$ <span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </header>
+
+  <article>
+    <p>In Virginia, one kilowatt-hour in four already goes to a data centre. By 2030, it could be more than one in two. In Québec, we're under 1%. <strong>For now.</strong></p>
+    <p>I have more than 25 years in sales behind me, the last few in electrical distribution and heating. When I look at the rush toward data centres, I get a sense of déjà vu. Québec has already offered its electricity to an industry that swallowed enormous amounts of it, in exchange for investment and jobs. That industry is aluminum. We are still debating it today.</p>
+    <p>In 2026, Amazon, Microsoft, Alphabet and Meta plan to invest up to <span class="hl">US$725 billion</span>, mostly in data centres. That money is looking for exactly what brought the smelters here: clean, stable, cheap electricity. The question isn't whether they'll knock on the door. It's what we'll ask of them when they do.</p>
+
+    <h2>A movie we've already seen</h2>
+    <p>Québec is the world's fourth-largest producer of primary aluminum. Our smelters produce nearly 2.9 million tonnes a year, 90% of Canada's aluminum. That's no accident: electricity makes up about 35% of a smelter's operating costs, and ours is among the cheapest on the continent.</p>
+    <p>In 2008, the industry used about <span class="hl">50 TWh, a quarter of all the electricity consumed in Québec</span>. To attract and keep these plants, the province signed special contracts, including "risk-sharing" contracts that tie the price of electricity to the price of aluminum. The most recent, Aluminerie Alouette's in Sept-Îles, was renewed in 2025 for 20 years.</p>
+    <p>These deals built entire regions. They also came at a price. In 2008, economists writing in Policy Options estimated that each job created by a new smelter would cost Québec society between <span class="hl">$255,000 and $730,000 a year</span>, depending on the source of electricity. You can argue about the number. You can't say we weren't warned.</p>
+    <p><strong>The lesson of aluminum isn't that we should have said no. It's that the contract matters more than the announcement.</strong></p>
+
+    <h2>Same electricity, different beast</h2>
+    <p>The International Energy Agency puts it plainly: an AI-focused data centre can draw as much electricity as an aluminum smelter, but data centres are far more geographically concentrated. Same appetite. Almost everything else changes.</p>
+    <div class="term fig" aria-label="Comparison of a smelter and a data centre"><div class="bar"><i></i><i></i><i></i>&nbsp; diff smelter.txt data_centre.txt</div><div class="body diff">
+<div class="d0">  resource   : clean, cheap electricity</div>
+<div class="d0">  pitch      : investment, jobs, prestige</div>
+<div class="dm">- product    : a metal we export</div>
+<div class="dp">+ product    : compute, data, AI</div>
+<div class="dm">- jobs       : payroll ≈ C$1.1B/yr (2005)</div>
+<div class="dp">+ jobs       : ≈ 14 per MW, direct and indirect (2017 projection)</div>
+<div class="dp">+ heat       : recoverable for greenhouses and buildings</div>
+<div class="dm">- peak       : load shedding written into the contract</div>
+<div class="dp">+ peak       : still to be negotiated</div>
+<div class="dm">- contract   : price tied to aluminum markets</div>
+<div class="dp">+ contract   : to be written now<span class="cursor" aria-hidden="true"></span></div>
+    </div></div>
+    <p class="src">AAC 2005 (payroll, load shedding) · Hydro-Québec / KPMG 2017 (jobs) · IEA, Energy and AI</p>
+    <p>Three differences should make us think.</p>
+    <p><strong>Jobs.</strong> In 2017, a KPMG study for Hydro-Québec projected up to 14,000 direct and indirect jobs for 1,000 MW of data centres installed by 2025. In 2026, Hydro-Québec puts the average peak of its 80 data-centre customers at about 200 MW. For crypto mining, Hydro-Québec cited 0.4 to 1.2 direct jobs per megawatt. Once built, a data centre employs few people for the energy it uses.</p>
+    <p><strong>Value.</strong> Aluminum is cast here and sold. Compute is sold by companies whose profits and decisions sit elsewhere. If the AI running on our electricity isn't accessible to our own businesses, we're exporting energy disguised as a service.</p>
+    <p><strong>Peak.</strong> Smelters agree by contract to temporarily cut consumption when the grid needs it. It's been written down for years. For data centres, nothing like it is guaranteed yet.</p>
+
+    <h2>Price: the first real lesson learned</h2>
+    <p>A 50 MW industrial customer pays <span class="q">5.52¢/kWh</span> in Montréal. Only Winnipeg does better. In Boston, it's <span class="hl">24.58¢</span>. Four and a half times more.</p>
+    <div class="fig term"><div class="bar"><i></i><i></i><i></i>&nbsp; large_power_prices_2025.csv · ¢/kWh, 50 MW, before tax, CAD</div><div class="body"><div class="rows" data-chart="price" data-lang="en"></div></div></div>
+    <p class="src">Hydro-Québec, Comparison of Electricity Prices 2025 · dashed line: proposed data-centre rate ≈ 13¢</p>
+    <p>This is where I see real change. For aluminum, we negotiated discounts. For data centres of 5 MW and up, Hydro-Québec is instead proposing a rate of about 13¢/kWh, set at the cost of its <em>new</em> supply, so other customers don't pick up the bill. The case was filed with Québec's energy board (Régie de l'énergie) in February 2026. Google asked the board to reject it as proposed. A consultant retained by Hydro-Québec, for his part, says the increase shouldn't slow projects down.</p>
+    <p>Even at 13¢, a data centre here would pay roughly what an industrial customer pays in Toronto or Houston. We stay attractive. For once, the negotiation starts with the real price. That is exactly the lesson of aluminum.</p>
+
+    <h2>What I hear in the field</h2>
+    <p>In my meetings with customers, contractors and colleagues across the country, the same idea keeps coming back: in Québec, electricity is a form of wealth. But we use it as if it were infinite.</p>
+    <p>The real question is no longer how much we have. It's how we channel it. How do we get households, businesses and industry to use it more intelligently, especially on the coldest winter mornings? The tools exist: smart thermostats, heat pumps, peak management. What's missing is mobilization. Until users see the value of their kilowatt-hour, nothing changes.</p>
+    <p>Elsewhere in Canada, it's a different conversation. In the West and in Ontario, natural gas is still the main heating source. They talk about transition. We talk about sharing: everyone wants the same clean energy, at the same time.</p>
+    <p>Still, everywhere, people agree on three things. We need to bet on clean energy. We need to recover the surpluses we let slip away. And those surpluses can help finance the data centres themselves.</p>
+
+    <h2>Virginia is our future if we don't choose</h2>
+    <p>In 2023, data centres used <span class="hl">25.6%</span> of Virginia's electricity, close to 34 million MWh. Across the US, the share could rise from about 4.5% today to 9 to 17% by 2030.</p>
+    <p>In markets where data centres exploded, some customers saw their bills climb by up to <span class="hl">267% in five years</span>, according to evidence filed with Québec's energy board. That is precisely what Hydro-Québec says it wants to avoid here.</p>
+    <p>Virginia never decided to become the Internet's power outlet. It happened one project at a time. Just like our big industrial contracts: one at a time, each defensible, until they added up to a quarter of consumption.</p>
+
+    <h2>Our blue gold has limits</h2>
+    <p>Our room to manoeuvre isn't what it was. The regions where Hydro-Québec's dams sit are going through their driest four-year stretch since records began in the 1940s. In 2024, Québec's hydro output fell 6.1%, and Québec imported <span class="hl">3.9 million MWh</span> from the United States, the largest increase in the country.</p>
+    <p>Hydro-Québec plans C$155 to 185 billion in investments by 2035 to add 8,000 to 9,000 MW. Every megawatt given to a data centre is one less megawatt to decarbonize a plant or heat a home. We're no longer dealing with abundance. We're managing scarcity.</p>
+    <p>British Columbia gets it: it's already rationing, with 400 MW in total over two years for AI and data centres, and a 145 MW cap per project.</p>
+
+    <h2>We're heating the sky</h2>
+    <p>A data centre is a boiler that also does math. Almost all the electricity that goes in comes out as heat. In a country that heats for much of the year, throwing it outside makes no sense.</p>
+    <p>It's already happening here. In Lévis, QScale plans to heat greenhouses able to grow more than 80,000 tonnes of produce a year. At ÉTS in Montréal, heat from Calcul Québec's servers warms campus buildings through heat pumps.</p>
+    <p>This is an HVAC and planning problem, not an IT problem. And it's the big difference from aluminum: this time, the by-product can become a second revenue stream.</p>
+
+    <h2>The link nobody watches</h2>
+    <p>We talk about Hydro-Québec, Google, Microsoft. Almost never about the distributor delivering the cable, the switchgear and the transformers. Yet that's where the wave shows up first.</p>
+    <p>Wesco, number one on MDM's ranking of electrical distributors, sold <span class="hl">US$1.4 billion</span> to data centres in Q1 2026. Up about 70%. A quarter of its sales.</p>
+    <p>On the other side: more than 160 weeks of lead time for some transformers, 125 weeks for high-voltage breakers. A project that gets its megawatts but not its equipment loses a year.</p>
+    <p>The distributors who win won't be the ones taking orders. They'll be the ones planning their customers' supply and reading their own data to see the wave coming.</p>
+
+    <h2>The contract I would sign</h2>
+    <p>If I had a seat at the table, here's the contract I'd put down. Not a discount for promises. Megawatts for measurable commitments.</p>
+    <div class="term fig" aria-label="Proposed terms"><div class="bar"><i></i><i></i><i></i>&nbsp; data_centre_contract.yaml</div><div class="body yaml">
+<div><span class="k">price</span>: <span class="s">cost of new supply</span>  <span class="c"># no more discounts</span></div>
+<div><span class="k">profit_sharing</span>: <span class="s">yes</span>  <span class="c"># like aluminum, when markets are strong</span></div>
+<div><span class="k">winter_peak</span>: <span class="s">mandatory load shedding</span>  <span class="c"># smelters already do it</span></div>
+<div><span class="k">heat_recovery</span>: <span class="s">condition of access</span>  <span class="c"># greenhouses, district heating, campuses</span></div>
+<div><span class="k">compute_access</span>: <span class="s">local businesses and researchers</span></div>
+<div><span class="k">local_purchasing</span>: <span class="s">Québec distributors and contractors</span></div>
+<div><span class="k">transparency</span>: <span class="s">MW, jobs and spinoffs published yearly</span></div>
+    </div></div>
+    <p>None of this is radical. Half of it already exists, in the aluminum contracts or in Hydro-Québec's proposal. It just has to be assembled, before the wave rather than after.</p>
+    <p>Québec can still choose. With aluminum, we learned as we went. This time, let's write the contract first.</p>
+
+    <p class="ask">Your turn: are data centres our new smelters, an opportunity or a trap? I want to read you in the comments.</p>
+
+    <div class="commit">
+      <div class="n">Jerome Potvin (Jay)</div>
+      <div class="r">Stratégie commerciale, données &amp; IA | Commercial strategy, data &amp; AI</div>
+      <div class="ct"><span>C&nbsp; <a href="tel:+15145168461">514-516-8461</a></span><span class="sep">|</span><span>@&nbsp; <a href="mailto:j_potvin@videotron.ca">j_potvin@videotron.ca</a></span></div>
+      <div class="ct"><a href="https://www.linkedin.com/in/jeromepotvin/">LinkedIn</a><span class="sep">|</span><a href="https://einsteindata.github.io/jeromepotvin/">Portfolio</a></div>
+      <div class="tag">Turn data into action.</div>
+    </div>
+
+    <details>
+      <summary>$ cat sources.txt</summary>
+      <ul data-src></ul>
+    </details>
+  </article>
+</section>
+
+<section id="v-post" data-view="post" hidden>
+  <article>
+    <h2>Post LinkedIn · français</h2>
+    <div class="post"><div class="bar"><span>post.fr.txt</span><button class="copy" data-copy="p-fr">Copier</button></div><pre id="p-fr">Les centres de données sont les alumineries du 21e siècle.
+Allons-nous refaire les mêmes erreurs?
+
+Le Québec a déjà vendu son électricité bon marché contre des promesses d'emplois. En 2008, l'aluminium consommait le quart de toute notre électricité.
+
+Aujourd'hui, l'IA frappe à la même porte :
+→ Montréal : 5,52 ¢/kWh pour un client de 50 MW. Boston : 24,58 ¢.
+→ En Virginie, 1 kWh sur 4 part déjà dans un centre de données.
+→ En 2024, le Québec a importé 3,9 millions de MWh des États-Unis.
+
+Différence majeure : un centre de données emploie peu de monde pour l'énergie qu'il consomme. Et la valeur du calcul se capte souvent ailleurs.
+
+La leçon de l'aluminium, ce n'est pas qu'il fallait dire non. C'est que le contrat compte plus que l'annonce.
+
+Dans mon article, j'écris le contrat que je signerais : prix réel, délestage à la pointe, chaleur récupérée, calcul accessible aux entreprises d'ici.
+
+Chance ou piège? Je veux vous lire.
+
+#IA #CentresDeDonnées #HydroQuébec #Énergie</pre></div>
+
+    <h2>LinkedIn post · English</h2>
+    <div class="post"><div class="bar"><span>post.en.txt</span><button class="copy" data-copy="p-en">Copy</button></div><pre id="p-en">Data centres are the aluminum smelters of the 21st century.
+Are we about to repeat the same mistakes?
+
+Québec has already traded cheap electricity for promises of jobs. In 2008, aluminum used a quarter of all our electricity.
+
+Now AI is knocking on the same door:
+→ Montréal: 5.52¢/kWh for a 50 MW customer. Boston: 24.58¢.
+→ In Virginia, 1 kWh in 4 already goes to a data centre.
+→ In 2024, Québec imported 3.9 million MWh from the US.
+
+Key difference: a data centre employs few people for the energy it uses. And the value of compute is often captured elsewhere.
+
+The lesson of aluminum isn't that we should have said no. It's that the contract matters more than the announcement.
+
+In my article, I write the contract I would sign: real price, load shedding at peak, recovered heat, compute accessible to local businesses.
+
+Opportunity or trap? I want to hear from you.
+
+#AI #DataCenters #HydroQuebec #Energy</pre></div>
+    <p class="src">Astuce : publie l'article en français et en anglais comme deux articles LinkedIn distincts, et mets le lien dans le premier commentaire.</p>
+  </article>
+</section>
+
+<footer>Jerome Potvin (Jay) · 2026 · données sourcées, aucun chiffre inventé</footer>
+
+<script>
+{
+const share=[{k:'va',fr:'Virginie',en:'Virginia',v:25.6,c:'hot'},{k:'nd',fr:'Dakota du Nord',en:'North Dakota',v:15.4},{k:'nv',fr:'Nevada',en:'Nevada',v:8.7},{k:'tx',fr:'Texas',en:'Texas',v:4.6},{k:'us',fr:'États-Unis (moy.)',en:'US (average)',v:4.5},{k:'qc',fr:'Québec (estim.)',en:'Québec (est.)',v:0.4,c:'qc'}];
+const price=[['Winnipeg',5.09],['Montréal',5.52,'qc'],['Vancouver',6.72],['St. John’s',7.66],['Calgary',7.99],['Edmonton',8.05],['Regina',8.05],['Miami',8.68],['Detroit',9.22],['Chicago',9.25],['Nashville',10.04],['Moncton',10.63],['Charlottetown',11.27],['Seattle',12.16],['Ottawa',12.31],['Portland',12.35],['Toronto',12.66],['Houston',12.90],['Halifax',13.43],['New York',22.88],['San Francisco',23.88],['Boston',24.58,'hot']];
+const fmt=(v,l,d)=>(l==='fr'?v.toFixed(d).replace('.',','):v.toFixed(d));
+const row=(lab,v,max,cls,val,ref)=>`<div class="row ${cls||''}"><span class="lab">${lab}</span><span class="trk"><span class="fill" style="width:${(v/max*100).toFixed(2)}%"></span>${ref!=null?`<span class="ref" style="left:${(ref/max*100).toFixed(2)}%"></span>`:''}</span><span class="val">${val}</span></div>`;
+document.querySelectorAll('[data-chart=share]').forEach(el=>{const l=el.dataset.lang;el.innerHTML=share.map(r=>row(r[l],r.v,26,r.c,(r.k==='qc'?'≈ ':'')+fmt(r.v,l,1)+(l==='fr'?' %':'%'))).join('')});
+document.querySelectorAll('[data-chart=price]').forEach(el=>{const l=el.dataset.lang;el.innerHTML=price.map(r=>row(r[0],r[1],25,r[2],fmt(r[1],l,2),13)).join('')});
+const src=[['Gouvernement du Québec, portrait de l\'industrie de l\'aluminium','https://www.quebec.ca/gouvernement/ministeres-organismes/economie/publications/portraits-industries/aluminium'],['Association de l\'aluminium du Canada, mémoire à la Régie (2005) : 35 % des coûts, délestage, masse salariale','https://www.regie-energie.qc.ca/fr/participants/dossiers/R-3563-2005/doc/AAC_Aluminium-Elec-F1_3563_18avr05.pdf'],['Options politiques (IRPP), coût économique de l\'électricité vendue aux nouvelles alumineries (2008)','https://policyoptions.irpp.org/fr/2008/04/cout-economique-de-lelectricite-vendue-aux-nouvelles-alumineries/'],['Gouvernement du Québec, entente Hydro-Québec et Aluminerie Alouette (2025)','https://www.quebec.ca/nouvelles/actualites/details/entente-entre-hydro-quebec-et-aluminerie-alouette-secteur-de-laluminium-une-entente-gagnante-pour-leconomie-du-quebec-64090'],['AIE, Energy and AI : centres d\'IA comparés aux alumineries','https://www.iea.org/reports/energy-and-ai/executive-summary'],['Hydro-Québec / KPMG 2017, emplois des centres de données (via AREQ, Régie)','https://www.regie-energie.qc.ca/fr/participants/dossiers/R-4045-2018/doc/R-4045-2018-C-AREQ-0011-DemInterv-Dec-2018_06_26.pdf'],['Hydro-Québec, retombées limitées des mines de cryptomonnaie (2018)','https://news.hydroquebec.com/en/news/204/cryptocurrency-mines-limited-economic-impact/'],['Hydro-Québec, réponse d\'accès DAI-2026-0245 (80 centres, ~200 MW)','https://pannes.hydroquebec.com/data/loi-sur-acces/pdf/DAI-2026-0245-lettre-reponse.pdf'],['CTV News, sécheresse record et importations d\'Hydro-Québec','https://www.ctvnews.ca/montreal/article/record-drought-forces-hydro-quebec-to-buy-more-electricity-cutting-profit/'],['Le Soleil, la hausse des tarifs ne devrait pas dissuader les centres de données (oct. 2026)','https://www.lesoleil.com/affaires/2026/10/10/la-hausse-des-tarifs-d-electricite-ne-devrait-pas-dissuader-les-centres-de-donnees-JB7EPV73T5EEJBFA3PKKNNM3BM/'],['Hydro-Québec, Comparaison des prix de l\'électricité dans les grandes villes nord-américaines 2025','https://pannes.hydroquebec.com/data/documents-donnees/pdf/comparaison-prix-electricite-2025.pdf'],['E&E News, projection EPRI 2030 (Virginie, États-Unis)','https://eenews.net/articles/data-centers-share-of-us-electricity-seen-doubling-by-2030'],['Latitude Media, données EPRI par État (2023)','https://www.latitudemedia.com/news/mapping-the-data-center-power-demand-problem-in-three-charts/'],['Statista, capex des hyperscalers 2026','https://www.statista.com/chart/35046/'],['Régie de l\'énergie, dossier R-4333-2026, tarif CD','https://www.regie-energie.qc.ca/fr/participants/dossiers/R-4333-2026/doc/R-4333-2026-C-RNCREQ-0009-DDR-DDR-2026_05_22.pdf'],['Régie de l\'énergie, mémoire de Google','https://www.regie-energie.qc.ca/fr/participants/dossiers/R-4333-2026/doc/R-4333-2026-C-Google-0018-Preuve-Memoire-2026_08_11.pdf'],['Régie de l\'énergie, mémoire AQCIE-CIFQ (hausses jusqu\'à 267 %)','https://www.regie-energie.qc.ca/fr/participants/dossiers/R-4333-2026/doc/R-4333-2026-C-AQCIE-CIFQ-0016-Preuve-Memoire-2026_08_11.pdf'],['Statistique Canada, hydroélectricité 2024','https://www150.statcan.gc.ca/n1/daily-quotidien/251022/dq251022c-eng.htm'],['Statistique Canada, offre et utilisation d\'électricité 2024','https://www.statcan.gc.ca/o1/en/app/8631-electricity-supply-and-disposition-2024-preliminary'],['Energy Central, Plan d\'action 2035 d\'Hydro-Québec','https://www.energycentral.com/home/post/185b-investment-8-9-gw-new-capacity-hydro-quebec-unveils-2035-plan-TNNzn1Wy0kTjMLi'],['BLG, réglementation des centres de données en C.-B.','https://www.blg.com/en/insights/2026/07/data-centre-regulation-in-british-columbia-competing-for-a-limited-supply'],['Régie de l\'énergie du Canada, chauffage au gaz naturel par province','https://cer-rec.gc.ca/fr/donnees-analyse/produits-base-energetiques/gaz-naturel/rapport/facture-gaz-secteur-residentiel-canada/index.html'],['Corporate Knights, QScale Lévis','https://corporateknights.com/?p=37299'],['ÉTS, récupération de chaleur de Calcul Québec','https://espace.etsmtl.ca/id/eprint/3578/1/ST_PIERRE_Catherine.pdf'],['MDM, Wesco T1 2026','https://www.mdm.com/?p=381357'],['AJOT / Reuters, délais des transformateurs et disjoncteurs','https://www.ajot.com/news/us-power-companies-scramble-to-secure-equipment-as-surging-data-center-demand-strains-supplies'],['Assemblée nationale, centres de données au Québec (663 GWh) — base de l\'estimation de 0,4 %','https://www.bibliotheque.assnat.qc.ca//fr/document/349']];
+document.querySelectorAll('[data-src]').forEach(ul=>{ul.innerHTML=src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')});
+const tabs=[...document.querySelectorAll('.tab')],views=[...document.querySelectorAll('[data-view]')];
+const show=v=>{if(!['fr','en','post'].includes(v))v='en';tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));views.forEach(s=>s.hidden=s.dataset.view!==v);document.documentElement.lang=v==='en'?'en':'fr'};
+tabs.forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.v;show(t.dataset.v);scrollTo(0,0)}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'en');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const t=document.getElementById(b.dataset.copy).textContent;const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='✓'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'}setTimeout(()=>b.textContent=o,1800)}));
+}
+</script>
+</body>
+</html>
