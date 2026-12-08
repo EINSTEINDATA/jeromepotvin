@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>28 case studies — Jerome Potvin (Jay)</title>
+<meta name="description" content="28 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="28 case studies — Jerome Potvin (Jay)">
+<meta property="og:description" content="28 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
+<meta property="og:url" content="https://einsteindata.github.io/jeromepotvin/work.html">
+<link rel="canonical" href="https://einsteindata.github.io/jeromepotvin/work.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2238; --navy-2:#16314F; --teal:#0E8C8C; --teal-soft:#E3F3F2;
+  --amber:#E89B2D; --amber-soft:#FDF1DE; --ink:#1B2430; --muted:#5B6776;
+  --line:#E3E7EC; --bg:#F7F8FA; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html[data-lang="en"] [lang="fr"]{display:none!important}
+html[data-lang="fr"] [lang="en"]{display:none!important}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(15,34,56,.96);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{color:#fff;font-weight:700;letter-spacing:.2px}
+.brand span{color:var(--amber)}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a{color:#C9D3DF;font-size:14px;font-weight:500}
+.navlinks a:hover{color:#fff;text-decoration:none}
+.langbtn{background:transparent;border:1px solid #3A5272;color:#fff;border-radius:999px;padding:5px 12px;font:600 12px Inter;cursor:pointer}
+.langbtn:hover{border-color:var(--amber)}
+
+/* Hero */
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#1B4A5C 100%);color:#fff;padding:72px 0 64px}
+.eyebrow{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(34px,5vw,52px);line-height:1.1;margin:14px 0 18px;max-width:820px}
+.lead{font-size:18px;color:#C9D3DF;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.stat{border-left:3px solid var(--amber);padding:4px 0 4px 14px}
+.stat b{display:block;font-size:30px;font-weight:800}
+.stat small{color:#AEBACA;font-size:13px}
+
+/* Sections */
+section{padding:64px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-family:"Source Serif 4",Georgia,serif;font-size:32px;color:var(--navy)}
+.sec-sub{color:var(--muted);max-width:640px;margin-top:6px}
+
+/* Filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 13px Inter;color:var(--muted);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Featured */
+.featured{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:28px}
+.featured .vis{background:linear-gradient(160deg,var(--navy),#1B4A5C);padding:32px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:320px}
+.mock{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
+.mock-row{display:flex;gap:10px;margin-bottom:10px}
+.kpi{flex:1;background:rgba(255,255,255,.08);border-radius:8px;padding:10px}
+.kpi i{display:block;font-style:normal;font-size:11px;color:#AEBACA}
+.kpi b{font-size:18px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px}
+.bars div{flex:1;background:var(--teal);border-radius:3px 3px 0 0;opacity:.9}
+.bars div:nth-child(5),.bars div:nth-child(6){background:var(--amber)}
+.featured .txt{padding:32px}
+.tag-feat{display:inline-block;background:var(--amber-soft);color:#9A5B07;font:700 11px Inter;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+.featured h3{font-size:24px;color:var(--navy);margin:12px 0 10px}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,34,56,.08);border-color:#CFD8E2}
+.card .cat{font:700 11px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.card h3{font-size:18px;color:var(--navy);margin:8px 0 10px;line-height:1.3}
+.card p{font-size:14.5px;color:#3B4654}
+.card dl{margin-top:12px;font-size:13.5px}
+.card dt{font-weight:700;color:var(--navy);margin-top:8px}
+.card dd{color:#3B4654}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}
+.tags span{background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:12px;border-radius:6px;padding:3px 8px}
+.card .more{margin-top:12px;font-weight:600;font-size:14px}
+.hide{display:none!important}
+
+/* Method */
+.method{background:var(--navy);color:#fff}
+.method h2{color:#fff}
+.method .sec-sub{color:#AEBACA}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.step h4{font-size:16px;margin-bottom:6px}
+.step p{font-size:14px;color:#C9D3DF}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.pr{border-top:2px solid var(--teal);padding-top:12px;font-size:14px;color:#C9D3DF}
+.pr b{color:#fff;display:block;margin-bottom:4px}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.sk h4{color:var(--navy);font-size:15px;margin-bottom:10px}
+.sk ul{list-style:none;font-size:14px;color:#3B4654}
+.sk li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.sk li:last-child{border:none}
+
+/* Pubs */
+.pubs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pub{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:16px 18px}
+.pub small{color:var(--muted);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.pub b{display:block;color:var(--navy);margin-top:4px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--teal),#0B6F7A);color:#fff;border-radius:18px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{color:#fff}
+.btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;padding:12px 22px;border-radius:10px}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;margin-left:8px}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+footer{padding:30px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+.note{font-size:13px;color:var(--muted);margin-top:18px;font-style:italic}
+
+
+/* Screenshots */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:-22px -22px 16px;padding:0 12px}
+.shots img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;cursor:zoom-in;border-radius:6px;border:1px solid var(--line);background:#0F2238;transition:.15s}
+.shots img:hover{filter:brightness(1.05);border-color:var(--teal)}
+.shots img:first-child{grid-column:1/-1;width:calc(100% + 24px);margin:0 -12px 4px;border-radius:14px 14px 0 0;border:none;border-bottom:1px solid var(--line)}
+.featured .vis{padding:0;background:#0F2238;min-height:0;justify-content:flex-start}
+.featured .shots{margin:0;grid-template-columns:repeat(4,1fr);padding:0 10px 10px}
+.featured .shots img:first-child{border-radius:0;margin:0 -10px 4px;width:calc(100% + 20px)}
+.featured .shots img:not(:first-child){border-color:rgba(255,255,255,.15)}
+.featured dl{margin-top:12px;font-size:14.5px}.featured dt{font-weight:700;color:var(--navy);margin-top:6px}.featured dd{color:#3B4654}
+.shot-count{font:600 12px Inter;color:var(--muted);margin:-8px 0 10px}
+.anon{display:inline-flex;gap:8px;align-items:center;background:var(--teal-soft);color:#0B5F60;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:22px}
+/* Lightbox */
+#lb{position:fixed;inset:0;background:rgba(8,16,28,.92);display:none;z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+#lb.on{display:flex}
+#lb img{max-width:min(1500px,94vw);max-height:82vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+#lb .cap{color:#C9D3DF;margin-top:14px;font-size:14px;text-align:center}
+#lb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.2)}
+#lb .x{top:20px;right:20px}#lb .pv{left:20px;top:50%}#lb .nx{right:20px;top:50%}
+
+@media(max-width:960px){
+  .grid,.skills{grid-template-columns:repeat(2,1fr)}
+  .steps,.principles{grid-template-columns:repeat(2,1fr)}
+  .featured{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .navlinks a{display:none}
+}
+@media(max-width:620px){
+  .grid,.skills,.steps,.principles,.pubs{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+
+/* ======== v2 premium layer ======== */
+:root{--amber:#F5A524;--amber-d:#D9860B;--grad:linear-gradient(135deg,#0B1B30 0%,#12304F 55%,#0E4A55 100%)}
+html{scroll-behavior:smooth}
+body{background:#F6F7F9}
+nav{background:rgba(11,27,48,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{text-decoration:none}.brand:hover{text-decoration:none}
+.navcta{background:var(--amber);color:#0B1B30!important;font-weight:700!important;padding:8px 16px;border-radius:999px;transition:.15s}
+.navcta:hover{background:#FFB940;transform:translateY(-1px)}
+header{position:relative;overflow:hidden;background:var(--grad);padding:84px 0 56px}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 30%,#000 30%,transparent 75%)}
+header:after{content:"";position:absolute;width:620px;height:620px;right:-160px;top:-200px;background:radial-gradient(circle,rgba(245,165,36,.22),transparent 65%);pointer-events:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#D7E1EC;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 4px rgba(61,220,151,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(61,220,151,0)}}
+header h1{font-size:clamp(32px,4.4vw,54px);line-height:1.08;margin:20px 0 18px;letter-spacing:-.5px}
+header h1 em{font-style:normal;background:linear-gradient(90deg,#FFC35A,#F5A524);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#0B1B30;font-weight:700;padding:14px 24px;border-radius:12px;box-shadow:0 10px 30px rgba(245,165,36,.25);transition:.18s;text-decoration:none!important}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(245,165,36,.35);filter:none}
+.btn.ghost{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.35);color:#fff;box-shadow:none;margin-left:0}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.trust{margin-top:26px;font-size:13px;color:#9FB0C3}.trust b{color:#E6EDF5;font-weight:600}
+.hero-visual{position:relative;height:420px}
+.hero-visual img{position:absolute;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);width:78%;transition:transform .6s}
+.hv1{right:0;top:0;transform:rotate(2deg)}
+.hv2{left:0;top:110px;transform:rotate(-3deg);z-index:2}
+.hv3{right:6%;top:230px;width:62%!important;transform:rotate(1.5deg);z-index:3}
+.hero-visual:hover .hv1{transform:rotate(3deg) translateY(-6px)}.hero-visual:hover .hv2{transform:rotate(-4deg) translateX(-6px)}
+.stats{margin-top:52px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px 26px;backdrop-filter:blur(6px)}
+.stat{border-left:3px solid var(--amber)}
+.eyebrow2{color:var(--teal);font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:8px}
+h2{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.4px;font-size:clamp(26px,3vw,36px)}
+/* live demos */
+.live{background:#fff;border-bottom:1px solid var(--line)}
+.demos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.demo{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none!important;transition:.2s}
+.demo:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(11,27,48,.12);border-color:var(--teal)}
+.demo-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0B1B30}
+.demo-img img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .5s}
+.demo:hover .demo-img img{transform:scale(1.05)}
+.live-badge{position:absolute;top:10px;left:10px;background:#0B1B30;color:#3DDC97;font:800 10.5px Inter;letter-spacing:1px;padding:4px 9px;border-radius:999px}
+.demo-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.demo-body h3{font-size:16.5px;color:var(--navy);margin:6px 0 6px}
+.demo-body p{font-size:13.5px;color:#4A5563;flex:1}
+.demo .cat{font:700 10.5px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.go{margin-top:12px;font-weight:700;color:var(--amber-d);font-size:14px}
+/* proof + demo buttons */
+.proof{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.proof>span{background:linear-gradient(135deg,#FFF6E6,#FDECCB);color:#8A5300;border:1px solid #F6D89C;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.demo-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;align-self:flex-start;background:#0B1B30;color:#fff!important;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:10px;text-decoration:none!important;transition:.15s}
+.demo-btn:hover{background:var(--teal);transform:translateY(-1px)}
+.card{border-radius:16px}
+.card:hover{box-shadow:0 16px 36px rgba(11,27,48,.10)}
+.featured{border-radius:18px;box-shadow:0 14px 40px rgba(11,27,48,.08)}
+/* services */
+.services{background:#fff;border-top:1px solid var(--line)}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.offer{position:relative;background:#F8FAFC;border:1px solid var(--line);border-radius:18px;padding:28px}
+.offer.hot{background:var(--grad);color:#fff;border:none;box-shadow:0 20px 50px rgba(11,27,48,.25)}
+.offer .num{font:800 13px Inter;color:var(--amber-d);letter-spacing:1px}
+.offer.hot .num{color:var(--amber)}
+.offer h3{font-size:21px;margin:8px 0 10px;color:var(--navy)}.offer.hot h3{color:#fff}
+.offer p{font-size:14.5px;color:#4A5563}.offer.hot p{color:#C9D6E3}
+.offer ul{list-style:none;margin-top:14px;font-size:14px}
+.offer li{padding:6px 0 6px 24px;position:relative;border-top:1px dashed var(--line)}
+.offer.hot li{border-color:rgba(255,255,255,.12);color:#E6EDF5}
+.offer li:before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}.offer.hot li:before{color:#3DDC97}
+.ribbon{position:absolute;top:18px;right:18px;background:var(--amber);color:#0B1B30;font:800 11px Inter;padding:4px 10px;border-radius:999px}
+.offer .price{font:800 26px Inter;color:var(--navy);margin:6px 0 10px}.offer.hot .price{color:#fff}.offer .price small{font:600 13px Inter;color:#6B7280;margin-left:6px}.offer.hot .price small{color:#C9D6E3}
+.offer-note{margin-top:22px;font-size:14px;color:#4A5563;text-align:center}
+/* contact */
+.cta{background:var(--grad);border-radius:22px;padding:44px;position:relative;overflow:hidden}
+.cta:after{content:"";position:absolute;width:400px;height:400px;right:-120px;bottom:-200px;background:radial-gradient(circle,rgba(245,165,36,.25),transparent 65%)}
+.cta>div{position:relative;z-index:1;max-width:620px}
+.cta p{color:#C9D6E3;margin-top:8px}
+.cta-btns{display:flex;flex-direction:column;gap:10px;max-width:none!important}
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:1060px){.demos{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr}.hero-visual{height:320px;max-width:620px}}
+@media(max-width:760px){.offers{grid-template-columns:1fr}.hero-visual{display:none}}
+@media(max-width:960px){.navlinks a.navcta{display:inline-flex}}
+header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
+@media(max-width:560px){.demos{grid-template-columns:1fr}.cta{padding:28px}}
+
+.pubsec{background:#fff;border-top:1px solid var(--line)}
+.pubgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pubcard{background:#F8FAFC;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.pubcard .pv{font:700 11px Inter;letter-spacing:.8px;text-transform:uppercase;color:var(--teal)}
+.pubcard h3{font-size:16.5px;color:var(--navy);margin:8px 0;line-height:1.3}
+.pubcard p{font-size:14px;color:#4A5563;flex:1}
+.plinks{display:flex;gap:8px;margin-top:14px}
+.plinks a{font:700 12.5px Inter;border:1.5px solid var(--amber);color:var(--amber-d);padding:5px 12px;border-radius:999px;text-decoration:none}
+.plinks a:hover{background:var(--amber);color:#0B1B30}
+@media(max-width:960px){.pubgrid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.pubgrid{grid-template-columns:1fr}}
+
+/* ======== v3 consulting layer ======== */
+[id]{scroll-margin-top:76px}
+.card:target,.featured:target{outline:3px solid var(--amber);outline-offset:4px}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.door{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#D7E1EC;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;text-decoration:none!important;transition:.15s}
+.door b{color:#fff;font-weight:600}
+.door:hover{border-color:var(--amber);background:rgba(255,255,255,.1)}
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.pain .q{font:800 17px/1.3 Inter;color:var(--navy);margin-bottom:10px}
+.pain .q:before{content:"“";color:var(--amber);font-size:26px;line-height:0;margin-right:2px;vertical-align:-6px}
+.pain p{font-size:14px;color:#4A5563;flex:1}
+.pain .ans{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--navy)}
+.pain .ans b{color:var(--teal)}
+.pain a.lk{margin-top:12px;font-weight:700;font-size:13.5px;color:var(--amber-d)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.res{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.res:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,27,48,.10)}
+.res .top{position:relative;aspect-ratio:16/9;background:var(--grad);overflow:hidden}
+.res .top img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.res .top .big{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:22px;color:#fff}
+.res .top .big b{font:800 38px/1 Inter;color:var(--amber)}
+.res .top .big span{font-size:14px;color:#C9D6E3;margin-top:8px}
+.res .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.res .cat{font:700 10.5px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.res h3{font-size:17px;color:var(--navy);margin:6px 0 8px;line-height:1.3}
+.res p{font-size:14px;color:#4A5563;flex:1}
+.res .win{margin-top:10px;font-size:13.5px;color:var(--navy);background:var(--teal-soft);border-radius:10px;padding:8px 12px}
+.res .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-weight:700;font-size:13.5px}
+.res .acts a{color:var(--amber-d)}
+.center{text-align:center;margin-top:28px}
+.btn.dark{background:var(--navy);color:#fff;box-shadow:none}
+.btn.dark:hover{background:var(--teal)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+.about p{font-size:16px;color:#3B4654;margin-bottom:12px}
+.about .facts{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.about .facts h4{color:var(--navy);font-size:15px;margin:0 0 8px}
+.about .facts ul{list-style:none;font-size:14px;color:#3B4654;margin-bottom:14px}
+.about .facts li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.about .facts li:last-child{border:none}
+.pagehead{background:var(--grad);color:#fff;padding:56px 0 40px}
+.pagehead h1{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);margin:10px 0 12px;letter-spacing:-.4px}
+.pagehead p{color:#C9D6E3;max-width:760px;font-size:17px}
+.crumb{color:#9FB0C3;font-size:13.5px}.crumb a{color:#FFD08A}
+@media(max-width:1060px){.pains{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+@media(max-width:620px){.pains,.results{grid-template-columns:1fr}.brand,.navcta{white-space:nowrap}.brand{font-size:15px}.navcta{padding:7px 12px;font-size:13px}.navlinks{gap:10px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Jerome Potvin <span>·</span> Jay</a>
+    <div class="navlinks">
+      <a href="index.html#services"><span lang="en">Services</span><span lang="fr">Services</span></a>
+      <a href="work.html"><span lang="en">Results</span><span lang="fr">Résultats</span></a>
+      <a href="index.html#live"><span lang="en">Live demos</span><span lang="fr">Démos</span></a>
+      <a href="articles.html"><span lang="en">Articles</span><span lang="fr">Articles</span></a>
+      <a href="index.html#about"><span lang="en">About</span><span lang="fr">À propos</span></a>
+      <button class="langbtn" id="langbtn" aria-label="Switch language">FR</button>
+      <a class="navcta" href="index.html#contact"><span lang="en">Book a free call</span><span lang="fr">Appel gratuit</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="pagehead" id="top">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">← <span lang="en">Home</span><span lang="fr">Accueil</span></a></div>
+    <h1><span lang="en">28 case studies: what I built, and what it changed</span><span lang="fr">28 études de cas : ce que j’ai bâti, et ce que ça a changé</span></h1>
+    <p><span lang="en">Use the filters to jump to your topic. Each case shows the business problem, what I delivered and the result.</span><span lang="fr">Utilisez les filtres pour aller à votre sujet. Chaque cas présente le problème d’affaires, ce que j’ai livré et le résultat.</span></p>
+  </div>
+</header>
+
+<section id="work" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow2"><span lang="en">28 case studies</span><span lang="fr">28 études de cas</span></div>
+        <h2><span lang="en">What I built — and what it changed</span><span lang="fr">Ce que j’ai bâti — et ce que ça a changé</span></h2>
+        <p class="sec-sub"><span lang="en">Each case: the business problem, what I built, and the result. Client data and company names are withheld — the method and the outcome are what matter.</span><span lang="fr">Pour chaque cas : le problème d’affaires, ce que j’ai bâti et le résultat. Les données clients et les noms d’entreprise sont omis — c’est la méthode et le résultat qui comptent.</span></p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip on" data-f="all"><span lang="en">All</span><span lang="fr">Tout</span></button>
+        <button class="chip" data-f="tools"><span lang="en">AI tools &amp; apps</span><span lang="fr">Outils et apps IA</span></button>
+        <button class="chip" data-f="analytics"><span lang="en">Analytics &amp; BI</span><span lang="fr">Analytique et BI</span></button>
+        <button class="chip" data-f="pricing"><span lang="en">Pricing &amp; strategy</span><span lang="fr">Prix et stratégie</span></button>
+        <button class="chip" data-f="ai"><span lang="en">AI governance &amp; training</span><span lang="fr">Gouvernance et formation IA</span></button>
+      </div>
+    </div>
+
+    <div class="anon">🔒 <span lang="en">Real screens from tools I built, shown in English or French with the page. Organizations and distributors are replaced by letters (Organization A, Distributor B…); click any image to enlarge.</span><span lang="fr">Écrans réels des outils que j’ai bâtis, affichés en français ou en anglais selon la page. Organisations et distributeurs remplacés par des lettres (Organisation A, Distributeur B…) ; cliquez sur une image pour l’agrandir.</span></div>
+    <!-- FEATURED -->
+    <div class="featured" id="market-intelligence" data-cat="tools analytics">
+      <div class="vis"><div class="shots" data-g="mi"><img src="img/mi-radar-en.jpg" data-src-en="img/mi-radar-en.jpg" data-src-fr="img/mi-radar-fr.jpg" alt="Market IQ — opportunity radar by branch" data-alt-en="Market IQ — opportunity radar by branch" data-alt-fr="Market IQ — radar d’opportunités par succursale" loading="lazy"><img src="img/mi-indicators-en.jpg" data-src-en="img/mi-indicators-en.jpg" data-src-fr="img/mi-indicators-fr.jpg" alt="Market indicators: housing starts, energy prices, rates" data-alt-en="Market indicators: housing starts, energy prices, rates" data-alt-fr="Indicateurs de marché : mises en chantier, prix de l’énergie, taux" loading="lazy"><img src="img/mi-competitive-en.jpg" data-src-en="img/mi-competitive-en.jpg" data-src-fr="img/mi-competitive-fr.jpg" alt="Competitive intelligence: share by brand" data-alt-en="Competitive intelligence: share by brand" data-alt-fr="Intelligence concurrentielle : parts par marque" loading="lazy"><img src="img/mi-accounts-en.jpg" data-src-en="img/mi-accounts-en.jpg" data-src-fr="img/mi-accounts-fr.jpg" alt="Key-account penetration and wallet share" data-alt-en="Key-account penetration and wallet share" data-alt-fr="Pénétration des comptes clés et part du portefeuille" loading="lazy"><img src="img/mi-market-en.jpg" data-src-en="img/mi-market-en.jpg" data-src-fr="img/mi-market-fr.jpg" alt="Market sizing by province" data-alt-en="Market sizing by province" data-alt-fr="Taille du marché par province" loading="lazy"></div></div>
+      <div class="txt">
+        <span class="tag-feat"><span lang="en">Featured · live demo</span><span lang="fr">En vedette · démo en direct</span></span>
+        <h3><span lang="en">A market-intelligence app for HVAC sales, built with AI in one working session</span><span lang="fr">Une app d’intelligence de marché pour les ventes CVAC, bâtie avec l’IA en une séance de travail</span></h3>
+        <p><span lang="en">Sales teams had no single view of the market. I designed and built a 7-module app (macro indicators, market sizing, HVAC, opportunities, competition, key accounts, methodology) anchored on public Canadian data (CMHC, StatCan, HRAI, NRCan), with year-by-year projections to 2030 and a 60-second PDF opportunity report from a phone.</span><span lang="fr">Les ventes n’avaient aucune vue unifiée du marché. J’ai conçu et bâti une app à 7 modules (indicateurs macro, taille du marché, CVAC, opportunités, concurrence, comptes clés, méthodologie), ancrée sur des données publiques canadiennes (SCHL, StatCan, HRAI, RNCan), avec projections jusqu’en 2030 et un rapport PDF d’opportunités généré en 60 secondes depuis un téléphone.</span></p>
+        <dl>
+          <dt lang="en">Outcome</dt><dt lang="fr">Résultat</dt>
+          <dd lang="en">Working prototype with zero budget, no server, no subscription — the basis for a phase 2 roadmap presented to the executive committee.</dd>
+          <dd lang="fr">Prototype fonctionnel sans budget, sans serveur ni abonnement — base d’une feuille de route phase 2 présentée au comité de direction.</dd>
+        </dl>
+        <div class="tags"><span>React</span><span>Generative AI</span><span>Market sizing</span><span>Public data</span><span>PWA</span></div>
+        <div class="proof"><span><span lang="en">7 modules</span><span lang="fr">7 modules</span></span><span><span lang="en">8 macro indicators</span><span lang="fr">8 indicateurs macro</span></span><span><span lang="en">PDF report in 60 s</span><span lang="fr">Rapport PDF en 60 s</span></span></div>
+        <a class="demo-btn" href="market-intelligence-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- 22 Discord AI agent (MIT course project) -->
+      <article class="card" data-cat="tools ai">
+        <div class="shots" data-g="discord"><img src="img/discord-agent-ask.jpg" data-src-en="img/discord-agent-ask.jpg" data-src-fr="img/discord-agent-ask.jpg" alt="!ask: product question answered with list prices and hand-off to a sales rep" data-alt-en="!ask: product question answered with list prices and hand-off to a sales rep" data-alt-fr="!ask : question produit avec prix de liste et renvoi à un représentant" loading="lazy"><img src="img/discord-agent-market.jpg" data-src-en="img/discord-agent-market.jpg" data-src-fr="img/discord-agent-market.jpg" alt="!market: request and start of the market analysis" data-alt-en="!market: request and start of the market analysis" data-alt-fr="!market : demande et début de l’analyse de marché" loading="lazy"><img src="img/discord-agent-sources.jpg" data-src-en="img/discord-agent-sources.jpg" data-src-fr="img/discord-agent-sources.jpg" alt="!market: key facts with source links" data-alt-en="!market: key facts with source links" data-alt-fr="!market : faits clés avec liens vers les sources" loading="lazy"><img src="img/discord-agent-errors.jpg" data-src-en="img/discord-agent-errors.jpg" data-src-fr="img/discord-agent-errors.jpg" alt="Test log: error messages from the free AI service before a successful answer" data-alt-en="Test log: error messages from the free AI service before a successful answer" data-alt-fr="Tests : messages d’erreur du service IA gratuit avant une réponse réussie" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI agents · Prototype · MIT course project</span><span lang="fr">Agents IA · Prototype · Projet de cours MIT</span></div>
+        <h3><span lang="en">A Discord AI agent that answers product questions and drafts market briefs</span><span lang="fr">Un agent IA sur Discord qui répond aux questions produits et prépare des analyses de marché</span></h3>
+        <p><span lang="en">Sales teams answer the same product and price questions every day, and managers rarely have time to put together a market brief. As a project for my MIT Professional Education program, I built Jay AI agent, a Discord bot with two commands. <b>!ask</b> answers product and list-price questions and refers discounts, contract pricing, safety and compatibility questions to a sales rep. <b>!market</b> returns a market analysis in a fixed format: summary, key facts with sources, opportunities, risks and points to verify.</span><span lang="fr">Les équipes de ventes répondent chaque jour aux mêmes questions sur les produits et les prix, et les gestionnaires ont rarement le temps de préparer une analyse de marché. Dans le cadre de mon programme MIT Professional Education, j’ai bâti Jay AI agent, un bot Discord avec deux commandes. <b>!ask</b> répond aux questions sur les produits et les prix de liste, et renvoie les questions d’escompte, de prix contractuels, de sécurité et de compatibilité à un représentant. <b>!market</b> produit une analyse de marché selon un format fixe : sommaire, faits clés avec sources, opportunités, risques et points à vérifier.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">A Python bot using the OpenAI library connected to OpenRouter free models, with no paid AI subscription. Tested in two channels: product questions in one, management analysis in the other.</dd>
+          <dd lang="fr">Un bot Python qui utilise la librairie OpenAI branchée sur les modèles gratuits d’OpenRouter, sans abonnement IA payant. Testé dans deux canaux : questions produits dans l’un, analyse pour la direction dans l’autre.</dd>
+          <dt lang="en">What testing showed</dt><dt lang="fr">Ce que les tests ont montré</dt>
+          <dd lang="en">The bot answered 2 of 6 requests; three ended with an error message and one got no reply. For real use, it needs a reliable paid model, and a person must still check prices and sources.</dd>
+          <dd lang="fr">Le bot a répondu à 2 demandes sur 6 ; trois se sont terminées par un message d’erreur et une est restée sans réponse. Pour un usage réel, il faut un modèle payant fiable, et une personne doit encore valider les prix et les sources.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">2 agents in 1 bot</span><span lang="fr">2 agents dans 1 bot</span></span><span><span lang="en">Free AI models</span><span lang="fr">Modèles IA gratuits</span></span><span><span lang="en">Hand-off to a sales rep</span><span lang="fr">Renvoi à un représentant</span></span></div>
+        <div class="tags"><span>Python</span><span>Discord</span><span>OpenRouter</span><span>Agentic AI</span><span>Prompt design</span></div>
+      </article>
+
+      <!-- 23 AI agent cost simulator -->
+      <article class="card" id="ai-cost" data-cat="ai tools">
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI agents · Budgeting tool</span><span lang="fr">Agents IA · Outil budgétaire</span></div>
+        <h3><span lang="en">What will an AI agent really cost? A simulator from idea to payback</span><span lang="fr">Combien coûtera vraiment un agent IA ? Un simulateur, de l’idée à la rentabilité</span></h3>
+        <p><span lang="en">The first question every executive asks about a chatbot or an AI agent is “how much?” — and most answers stop at the subscription price. I built a simulator that adds up the whole picture: model usage by token, platform fees, web search, hosting, consulting hours, internal time, training and contingency, then sets it against the time the tool gives back.</span><span lang="fr">La première question d’un dirigeant devant un chatbot ou un agent IA, c’est « combien ? » — et la plupart des réponses s’arrêtent au prix de l’abonnement. J’ai bâti un simulateur qui additionne tout : l’usage du modèle au jeton, les frais de plateforme, la recherche web, l’hébergement, les heures de consultant, le temps interne, la formation et la contingence, puis compare le tout au temps que l’outil fait gagner.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Excel simulator with four side-by-side scenarios (free prototype, small business, mid-size, large enterprise), drop-down lists of AI models and platforms (code, n8n, Botpress, Copilot Studio…), a price sheet with dated sources, and results for one-time cost, monthly cost, cost per question, payback period and 3-year ROI.</dd>
+          <dd lang="fr">Simulateur Excel à quatre scénarios côte à côte (prototype gratuit, PME, moyenne et grande entreprise), listes déroulantes de modèles d’IA et de plateformes (code, n8n, Botpress, Copilot Studio…), onglet de prix avec sources datées, et résultats : coût initial, coût mensuel, coût par question, délai de récupération et ROI sur 3 ans.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">4 scenarios</span><span lang="fr">4 scénarios</span></span><span><span lang="en">Cost per question</span><span lang="fr">Coût par question</span></span><span><span lang="en">Payback &amp; 3-year ROI</span><span lang="fr">Récupération et ROI 3 ans</span></span></div>
+        <div class="tags"><span>Excel</span><span>Agentic AI</span><span>TCO</span><span>Business case</span></div>
+      </article>
+
+      <!-- 15 AI use-case prioritization toolkit (downloadable) -->
+      <article class="card" data-cat="ai tools">
+        <div class="shots" data-g="aitoolkit"><img src="img/tool-ai-priority-dashboard.jpg" data-src-en="img/tool-ai-priority-dashboard.jpg" data-src-fr="img/tool-ai-priority-dashboard-fr.jpg" alt="Priority dashboard: top 10 AI use cases, scores by horizon, value-vs-effort matrix" data-alt-en="Priority dashboard: top 10 AI use cases, scores by horizon, value-vs-effort matrix" data-alt-fr="Tableau de bord : 10 cas IA prioritaires, scores par horizon, matrice valeur-effort" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI strategy · Downloadable tool · EN / FR</span><span lang="fr">Stratégie IA · Outil téléchargeable · FR / EN</span></div>
+        <h3><span lang="en">Which AI use cases first? A scoring toolkit for B2B sales teams</span><span lang="fr">Par quels cas IA commencer ? Une grille de priorisation pour les équipes de ventes B2B</span></h3>
+        <p><span lang="en">Sales leaders are flooded with AI tools but have no way to decide what to deploy first, for which role, and with which controls. I built a catalog of 34 AI use cases for field reps and sales leadership, rated on five weighted criteria (impact, feasibility, data readiness, adoption, risk control) with an automatic ranking.</span><span lang="fr">Les directions des ventes sont submergées d’outils IA sans méthode pour décider quoi déployer d’abord, pour quel rôle et avec quels contrôles. J’ai bâti un catalogue de 34 cas d’usage IA (représentants terrain et direction), notés sur cinq critères pondérés (impact, faisabilité, données, adoption, maîtrise du risque), avec un classement automatique.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Excel toolkit: priority dashboard with charts and a value-vs-effort matrix, editable weights, rep-vs-manager time savings, 18-month roadmap with pass criteria, KPI framework and human-in-the-loop governance.</dd>
+          <dd lang="fr">Boîte à outils Excel : tableau de bord avec graphiques et matrice valeur-effort, pondérations modifiables, temps libéré représentant vs directeur, feuille de route de 18 mois avec critères de passage, cadre de KPI et gouvernance avec contrôle humain.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">34 use cases</span><span lang="fr">34 cas d’usage</span></span><span><span lang="en">5 weighted criteria</span><span lang="fr">5 critères pondérés</span></span><span><span lang="en">18-month roadmap</span><span lang="fr">Feuille de route 18 mois</span></span></div>
+        <div class="tags"><span>Excel</span><span>Scoring model</span><span>AI strategy</span><span>Governance</span></div>
+        <a class="demo-btn" lang="en" href="downloads/AI_Sales_UseCase_Prioritization_Toolkit_DEMO.xlsx" download>⬇ Download the toolkit (English)</a>
+        <a class="demo-btn" lang="fr" href="downloads/AI_Sales_UseCase_Prioritization_Toolkit_DEMO_FR.xlsx" download>⬇ Télécharger l’outil (français)</a>
+      </article>
+
+      <!-- 16 Sales execution & profit management playbook (downloadable) -->
+      <article class="card" data-cat="pricing tools">
+        <div class="shots" data-g="pev"><img src="img/tool-sales-execution-plan.jpg" data-src-en="img/tool-sales-execution-plan.jpg" data-src-fr="img/tool-sales-execution-plan-fr.jpg" alt="Sales execution plan with live attainment and status" data-alt-en="Sales execution plan with live attainment and status" data-alt-fr="Plan d’exécution des ventes avec atteinte et statut en temps réel" loading="lazy"><img src="img/tool-account-segmentation.jpg" data-src-en="img/tool-account-segmentation.jpg" data-src-fr="img/tool-account-segmentation-fr.jpg" alt="Account segmentation: Maintain, Grow, Investigate, Divest" data-alt-en="Account segmentation: Maintain, Grow, Investigate, Divest" data-alt-fr="Segmentation des comptes : Maintenir, Croître, Investiguer, Désinvestir" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Sales execution · Downloadable tool · EN / FR</span><span lang="fr">Exécution des ventes · Outil téléchargeable · FR / EN</span></div>
+        <h3><span lang="en">From sales strategy to weekly execution — and protected margin</span><span lang="fr">De la stratégie commerciale à l’exécution hebdomadaire — en protégeant la marge</span></h3>
+        <p><span lang="en">Sales plans live in a deck; reps don’t know what to do this week, and discounts are granted without checking whether they pay back. This playbook turns strategy into a one-page execution plan and a margin discipline — generalized from the framework I used leading B2B distribution sales teams.</span><span lang="fr">Le plan de ventes reste dans une présentation ; les représentants ne savent pas quoi faire cette semaine et les rabais sont accordés sans vérifier qu’ils rapportent. Ce playbook transforme la stratégie en plan d’exécution d’une page et en discipline de marge — généralisé à partir du cadre que j’utilisais à la tête d’équipes de ventes en distribution B2B.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Execution plan (what / who / how / when / KPI) with live status and chart; account segmentation by formula with visit cadence; return-on-customer-investment calculator; three-lever profit framework; call-planning checklist.</dd>
+          <dd lang="fr">Plan d’exécution (quoi / qui / comment / quand / KPI) avec statut et graphique en temps réel ; segmentation des comptes par formule avec cadence de visites ; calculateur de rendement des investissements clients ; cadre de profit en trois leviers ; liste de préparation de visite.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">5 tools in 1</span><span lang="fr">5 outils en 1</span></span><span><span lang="en">4 account segments</span><span lang="fr">4 segments de comptes</span></span><span><span lang="en">ROI per rebate</span><span lang="fr">Rendement par rabais</span></span></div>
+        <div class="tags"><span>Excel</span><span>Sales ops</span><span>Segmentation</span><span>Margin</span></div>
+        <a class="demo-btn" lang="en" href="downloads/Sales_Execution_Profit_Management_Playbook_DEMO.xlsx" download>⬇ Download the playbook (English)</a>
+        <a class="demo-btn" lang="fr" href="downloads/Sales_Execution_Profit_Management_Playbook_DEMO_FR.xlsx" download>⬇ Télécharger le guide (français)</a>
+      </article>
+
+      <!-- 17 Seasonal forecast model (downloadable) -->
+      <article class="card" data-cat="analytics tools">
+        <div class="shots" data-g="seasonal"><img src="img/tool-forecast-summary.jpg" data-src-en="img/tool-forecast-summary.jpg" data-src-fr="img/tool-forecast-summary-fr.jpg" alt="Forecast summary: KPI tiles, history, fitted model and next-year forecast" data-alt-en="Forecast summary: KPI tiles, history, fitted model and next-year forecast" data-alt-fr="Sommaire de prévision : indicateurs, historique, modèle ajusté et prévision de l’an prochain" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Forecasting · Downloadable tool · EN / FR</span><span lang="fr">Prévision · Outil téléchargeable · FR / EN</span></div>
+        <h3><span lang="en">A seasonal forecast finance can audit — no black box</span><span lang="fr">Une prévision saisonnière que la finance peut auditer — sans boîte noire</span></h3>
+        <p><span lang="en">Budgets for seasonal product families are often “last year + X%”, ignoring seasonality and trend — and nobody can explain the number. This model decomposes the history step by step in plain Excel formulas, so a sales director can defend every figure in front of finance.</span><span lang="fr">Les budgets des familles de produits saisonnières se font souvent à « l’an dernier + X % », sans saisonnalité ni tendance — et personne ne peut expliquer le chiffre. Ce modèle décompose l’historique étape par étape en formules Excel transparentes, pour qu’un directeur des ventes puisse défendre chaque chiffre devant la finance.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Centered moving averages, seasonal indices, trend regression, forecast = trend × seasonality, accuracy by MAPE, market-driver scenario lever, forecast bands and a summary dashboard. Complements the driver-based budget model in this portfolio.</dd>
+          <dd lang="fr">Moyennes mobiles centrées, indices saisonniers, régression de tendance, prévision = tendance × saisonnalité, précision par MAPE, levier de scénario de marché, bandes de prévision et tableau de bord. Complète le modèle budgétaire par facteurs de ce portfolio.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">24-quarter history</span><span lang="fr">Historique de 24 trimestres</span></span><span><span lang="en">97% in-sample accuracy (synthetic data)</span><span lang="fr">97 % de précision (données synthétiques)</span></span></div>
+        <div class="tags"><span>Excel</span><span>Time series</span><span>Regression</span><span>Budget</span></div>
+        <a class="demo-btn" lang="en" href="downloads/Seasonal_Sales_Forecast_Model_DEMO.xlsx" download>⬇ Download the model (English)</a>
+        <a class="demo-btn" lang="fr" href="downloads/Seasonal_Sales_Forecast_Model_DEMO_FR.xlsx" download>⬇ Télécharger le modèle (français)</a>
+      </article>
+
+      <!-- 24 Python SARIMA forecast (2023) -->
+      <article class="card" data-cat="analytics">
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Machine learning · Python · 2023</span><span lang="fr">Apprentissage automatique · Python · 2023</span></div>
+        <h3><span lang="en">Machine-learning sales forecast by product family — coded in 2023</span><span lang="fr">Prévision des ventes par famille de produits en apprentissage automatique — codée en 2023</span></h3>
+        <p><span lang="en">Before generative AI made it easy, I wanted to know whether a statistical model could beat “last year + X%” for seasonal heating products. I wrote a Python forecasting pipeline that, for any product family, tests every seasonal ARIMA combination, keeps the best one and projects the coming months with a confidence band.</span><span lang="fr">Avant que l’IA générative rende la chose facile, je voulais savoir si un modèle statistique pouvait battre « l’an dernier + X % » pour des produits de chauffage saisonniers. J’ai écrit en Python une chaîne de prévision qui, pour n’importe quelle famille de produits, teste toutes les combinaisons ARIMA saisonnières, garde la meilleure et projette les mois à venir avec une fourchette de confiance.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Notebook and script (pandas, statsmodels): monthly sales by product family, seasonal decomposition, SARIMA grid search by AIC, one-step-ahead back-test with RMSE, forecast with confidence interval exported to Excel for the budget team.</dd>
+          <dd lang="fr">Carnet et script (pandas, statsmodels) : ventes mensuelles par famille, décomposition saisonnière, recherche SARIMA par AIC, test rétrospectif avec RMSE, prévision avec intervalle de confiance exportée dans Excel pour l’équipe budgétaire.</dd>
+          <dt lang="en">Why it matters</dt><dt lang="fr">Pourquoi c’est important</dt>
+          <dd lang="en">It is the starting point of the seasonal and driver-based models in this portfolio: same question, now answered in tools a sales director can audit.</dd>
+          <dd lang="fr">C’est le point de départ des modèles saisonniers et par facteurs de ce portfolio : la même question, maintenant traitée dans des outils qu’un directeur des ventes peut auditer.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">SARIMA + AIC search</span><span lang="fr">SARIMA + recherche AIC</span></span><span><span lang="en">Any product family</span><span lang="fr">Toute famille de produits</span></span><span><span lang="en">Confidence band</span><span lang="fr">Fourchette de confiance</span></span></div>
+        <div class="tags"><span>Python</span><span>statsmodels</span><span>Time series</span><span>Machine learning</span></div>
+      </article>
+      <!-- 18 Sales talent development toolkit (downloadable, EN/FR) -->
+      <article class="card" data-cat="tools">
+        <div class="shots" data-g="talent"><img src="img/tool-talent-competency-en.jpg" data-src-en="img/tool-talent-competency-en.jpg" data-src-fr="img/tool-talent-competency-fr.jpg" alt="Competency tracker with team radar, Q1 vs Q3" data-alt-en="Competency tracker with team radar, Q1 vs Q3" data-alt-fr="Suivi des compétences avec radar d’équipe, T1 vs T3" loading="lazy"><img src="img/tool-talent-coaching-en.jpg" data-src-en="img/tool-talent-coaching-en.jpg" data-src-fr="img/tool-talent-coaching-fr.jpg" alt="Coaching plan generated from the latest ratings" data-alt-en="Coaching plan generated from the latest ratings" data-alt-fr="Plan de coaching généré à partir des dernières notes" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Sales coaching · Downloadable tool · EN / FR</span><span lang="fr">Coaching des ventes · Outil téléchargeable · FR / EN</span></div>
+        <h3><span lang="en">Coaching reps on facts, not impressions</span><span lang="fr">Coacher les représentants sur des faits, pas des impressions</span></h3>
+        <p><span lang="en">Rep coaching is often a quick chat after a visit, with nothing written down and no follow-up. This toolkit turns each joint visit into a scored observation, tracks eight selling competencies quarter by quarter, and generates each rep’s three coaching priorities — then builds a leader’s development plan with the 70-20-10 rule.</span><span lang="fr">Le coaching des représentants se résume souvent à une discussion après une visite, sans trace ni suivi. Cette trousse transforme chaque visite conjointe en observation notée, suit huit compétences de vente trimestre après trimestre et génère les trois priorités de coaching de chaque représentant — puis bâtit le plan de développement d’un gestionnaire selon la règle 70-20-10.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Call scorecard by phase with chart; competency tracker with team radar; automatic coaching plan (three weakest competencies + actions); IDP with Stop / Start / Continue matrix and 70-20-10 mix check. Rebuilt from the tools I used as a sales director.</dd>
+          <dd lang="fr">Grille d’observation par phase avec graphique; suivi des compétences avec radar d’équipe; plan de coaching automatique (trois compétences les plus faibles + actions); PDI avec matrice Cesser / Commencer / Continuer et contrôle de la répartition 70-20-10. Reconstruit à partir des outils que j’utilisais comme directeur des ventes.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">8 competencies</span><span lang="fr">8 compétences</span></span><span><span lang="en">Auto coaching plan</span><span lang="fr">Plan de coaching auto</span></span><span>70-20-10</span></div>
+        <div class="tags"><span>Excel</span><span>Coaching</span><span>Sales enablement</span><span>Leadership</span></div>
+        <a class="demo-btn" lang="en" href="downloads/Sales_Talent_Development_Toolkit_DEMO_EN.xlsx" download>⬇ Download the toolkit (English)</a>
+        <a class="demo-btn" lang="fr" href="downloads/Sales_Talent_Development_Toolkit_DEMO_FR.xlsx" download>⬇ Télécharger l’outil (français)</a>
+      </article>
+
+      <!-- 19 Commercial KPI cockpit (downloadable, EN/FR) -->
+      <article class="card" data-cat="analytics tools">
+        <div class="shots" data-g="kpi"><img src="img/tool-kpi-cockpit-en.jpg" data-src-en="img/tool-kpi-cockpit-en.jpg" data-src-fr="img/tool-kpi-cockpit-fr.jpg" alt="Commercial KPI dashboard: tiles, channel alerts, monthly sales vs last year, margin vs target" data-alt-en="Commercial KPI dashboard: tiles, channel alerts, monthly sales vs last year, margin vs target" data-alt-fr="Tableau de bord commercial : tuiles, alertes par canal, ventes mensuelles vs an dernier, marge vs cible" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Sales KPIs · Downloadable tool · EN / FR</span><span lang="fr">KPI de ventes · Outil téléchargeable · FR / EN</span></div>
+        <h3><span lang="en">One monthly page for the sales leadership team</span><span lang="fr">Une page mensuelle pour la direction des ventes</span></h3>
+        <p><span lang="en">Monthly sales meetings drown in exports. This cockpit answers four questions on one page: are we growing vs last year, where, are we protecting margin, and is the cost of selling under control — plus whether lost customers are coming back.</span><span lang="fr">Les réunions de ventes mensuelles se noient dans les exports. Ce tableau de bord répond à quatre questions sur une page : croissons-nous par rapport à l’an dernier, où, protégeons-nous la marge, et le coût de vente est-il maîtrisé — en plus de suivre le retour des clients perdus.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">KPI tiles with status vs targets, channel table with automatic alerts, three charts (monthly sales TY vs LY, YTD by channel, margin vs target), win-back tracker with recovery status. Change one cell to move the period. Rebuilt from the monthly KPI file I ran as national sales director.</dd>
+          <dd lang="fr">Tuiles d’indicateurs avec statut vs cibles, tableau par canal avec alertes automatiques, trois graphiques (ventes mensuelles AC vs AP, cumul par canal, marge vs cible), suivi de reconquête avec statut de récupération. Une seule cellule change la période. Reconstruit à partir du fichier de KPI mensuel que je pilotais comme directeur national des ventes.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">6 KPI tiles</span><span lang="fr">6 tuiles d’indicateurs</span></span><span><span lang="en">Channel alerts</span><span lang="fr">Alertes par canal</span></span><span><span lang="en">Win-back tracker</span><span lang="fr">Suivi de reconquête</span></span></div>
+        <div class="tags"><span>Excel</span><span>KPI</span><span>Dashboard</span><span>Sales ops</span></div>
+        <a class="demo-btn" lang="en" href="downloads/Commercial_KPI_Cockpit_DEMO_EN.xlsx" download>⬇ Download the cockpit (English)</a>
+        <a class="demo-btn" lang="fr" href="downloads/Commercial_KPI_Cockpit_DEMO_FR.xlsx" download>⬇ Télécharger le tableau de bord (français)</a>
+      </article>
+
+
+
+      <!-- 1 Price crawler -->
+      <article class="card" id="price-monitoring" data-cat="tools pricing">
+        <div class="shots" data-g="price"><img src="img/price-monitor-exec-en.jpg" data-src-en="img/price-monitor-exec-en.jpg" data-src-fr="img/price-monitor-exec-fr.jpg" alt="Executive view: KPIs and retailer ranking vs MAP" data-alt-en="Executive view: KPIs and retailer ranking vs MAP" data-alt-fr="Vue Direction : indicateurs et classement des bannières vs MAP" loading="lazy"><img src="img/price-monitor-actions-en.jpg" data-src-en="img/price-monitor-actions-en.jpg" data-src-fr="img/price-monitor-actions-fr.jpg" alt="Action list: prices below MAP, with proof link" data-alt-en="Action list: prices below MAP, with proof link" data-alt-fr="Liste d’action : prix sous le MAP, avec lien de preuve" loading="lazy"><img src="img/price-monitor-field-en.jpg" data-src-en="img/price-monitor-field-en.jpg" data-src-fr="img/price-monitor-field-fr.jpg" alt="Field view: price by SKU and retailer, with proof" data-alt-en="Field view: price by SKU and retailer, with proof" data-alt-fr="Vue Terrain : prix par SKU et par bannière, avec preuve" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">AI tool · Pricing</span><span lang="fr">Outil IA · Prix</span></div>
+        <h3><span lang="en">Retail price-monitoring app with proof for every price</span><span lang="fr">App de veille des prix en ligne, avec preuve pour chaque prix</span></h3>
+        <p><span lang="en">Manually checking retailer prices against minimum advertised price (MAP) was slow and disputed. I built a web app that reads prices on retailer sites, keeps the URL, timestamp and page extract as evidence, and flags violations.</span><span lang="fr">Vérifier à la main les prix des détaillants face au prix minimum annoncé (MAP) était lent et contesté. J’ai bâti une app web qui lit les prix sur les sites des détaillants, conserve l’URL, l’heure et un extrait de page comme preuve, et signale les écarts.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Field view + executive view (6 KPIs, retailer ranking, below-MAP action list), double-read rules for outliers, polite crawling, Excel export, automated tests; deployable on ~15 workstations or in the cloud (Docker).</dd>
+          <dd lang="fr">Vue terrain + vue direction (6 indicateurs, classement des bannières, liste d’action sous le MAP), double lecture des valeurs aberrantes, collecte respectueuse des sites, export Excel, tests automatisés ; déployable sur ~15 postes ou en nuage (Docker).</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">1,060 prices tracked</span><span lang="fr">1 060 prix suivis</span></span><span><span lang="en">12 retailers</span><span lang="fr">12 détaillants</span></span><span><span lang="en">90 below-MAP alerts</span><span lang="fr">90 alertes sous le MAP</span></span></div>
+        <div class="tags"><span>Python</span><span>Flask</span><span>Docker</span><span>Web scraping</span><span>MAP</span></div>
+        <a class="demo-btn" href="comparateur-prix-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
+      </article>
+
+      <!-- 2 Prescriptive -->
+      <article class="card" id="prescriptive" data-cat="analytics tools">
+        <div class="shots" data-g="rx"><img src="img/rx-overview-en.jpg" data-src-en="img/rx-overview-en.jpg" data-src-fr="img/rx-overview-fr.jpg" alt="Pilot dashboard: alerts, risks, attachment, forecast" data-alt-en="Pilot dashboard: alerts, risks, attachment, forecast" data-alt-fr="Tableau de bord pilote : alertes, risques, attachement, prévision" loading="lazy"><img src="img/rx-score-en.jpg" data-src-en="img/rx-score-en.jpg" data-src-fr="img/rx-score-fr.jpg" alt="Predictive score: probability an account drops" data-alt-en="Predictive score: probability an account drops" data-alt-fr="Score prédictif : probabilité qu’un compte décroche" loading="lazy"><img src="img/rx-recommendations-en.jpg" data-src-en="img/rx-recommendations-en.jpg" data-src-fr="img/rx-recommendations-fr.jpg" alt="Role-based recommendations with confidence" data-alt-en="Role-based recommendations with confidence" data-alt-fr="Recommandations par rôle, avec niveau de confiance" loading="lazy"><img src="img/rx-forecast-en.jpg" data-src-en="img/rx-forecast-en.jpg" data-src-fr="img/rx-forecast-fr.jpg" alt="Winter forecast with 80% range" data-alt-en="Winter forecast with 80% range" data-alt-fr="Prévision d’hiver avec fourchette à 80 %" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">Analytics · Prescriptive</span><span lang="fr">Analytique · Prescriptive</span></div>
+        <h3><span lang="en">Prescriptive analytics engine: from sales history to next best action</span><span lang="fr">Moteur d’analytique prescriptive : de l’historique de ventes à la prochaine action</span></h3>
+        <p><span lang="en">Reports described the past; nobody told reps, buyers or category managers what to do next. I designed a single engine combining descriptive, predictive and prescriptive layers with market signals (degree-days, housing starts, incentives, competitor prices).</span><span lang="fr">Les rapports décrivaient le passé ; personne ne disait aux représentants, acheteurs ou gestionnaires de catégorie quoi faire ensuite. J’ai conçu un moteur unique qui combine descriptif, prédictif et prescriptif avec des signaux de marché (degrés-jours, mises en chantier, subventions, prix concurrents).</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Python engine (v0.1 → v0.2), retrospective back-test, churn-risk module, role-based recommendations, pilot dashboards for 3 user profiles and a closed-loop decision log (accepted / refused / measured).</dd>
+          <dd lang="fr">Moteur Python (v0.1 → v0.2), test rétrospectif, module de risque d’attrition, recommandations par rôle, tableaux de bord pilotes pour 3 profils et journal de décisions en boucle fermée (acceptée / refusée / mesurée).</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">44 predictive alerts</span><span lang="fr">44 alertes prédictives</span></span><span><span lang="en">88 recommendations</span><span lang="fr">88 recommandations</span></span><span><span lang="en">12.5% forecast error</span><span lang="fr">12,5 % d’erreur de prévision</span></span></div>
+        <div class="tags"><span>Python</span><span>Forecasting</span><span>Churn</span><span>Decision log</span></div>
+      </article>
+
+      <!-- 3 Power BI governance -->
+      <article class="card" id="powerbi" data-cat="analytics">
+        <div class="cat"><span lang="en">BI · Data governance</span><span lang="fr">BI · Gouvernance des données</span></div>
+        <h3><span lang="en">Power BI turnaround plan for a group growing by acquisitions</span><span lang="fr">Plan de redressement Power BI pour un groupe en croissance par acquisitions</span></h3>
+        <p><span lang="en">Each acquired site reported its own numbers; committees spent time reconciling instead of deciding. I audited the reporting landscape and proposed one central data model with a single definition per KPI, deployed in waves alongside existing reports.</span><span lang="fr">Chaque site acquis produisait ses propres chiffres ; les comités réconciliaient au lieu de décider. J’ai audité l’environnement de rapports et proposé un modèle central avec une définition unique par KPI, déployé par vagues en parallèle des rapports actuels.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Architecture diagnostic, A3 project charter, customer master-data cleansing (impact report vs ERP), unassigned-active-accounts analysis, 20-slide executive deck.</dd>
+          <dd lang="fr">Diagnostic d’architecture, charte A3, nettoyage des données maîtres clients (rapport d’impact vs ERP), analyse des clients actifs non assignés, présentation de 20 diapos à la direction.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">1 KPI dictionary</span><span lang="fr">1 dictionnaire de KPI</span></span><span><span lang="en">A3 charter</span><span lang="fr">Charte A3</span></span><span><span lang="en">Exec plan</span><span lang="fr">Plan à la direction</span></span></div>
+        <div class="tags"><span>Power BI</span><span>Master data</span><span>KPI dictionary</span><span>A3</span></div>
+      </article>
+
+      <!-- 4 Rebate harmonization -->
+      <article class="card" id="rebates" data-cat="pricing analytics">
+        <div class="cat"><span lang="en">Commercial strategy · M&amp;A</span><span lang="fr">Stratégie commerciale · Fusion</span></div>
+        <h3><span lang="en">Harmonizing two brands’ distributor rebate programs after a merger</span><span lang="fr">Harmoniser les programmes de rabais distributeurs de deux marques après une fusion</span></h3>
+        <p><span lang="en">Two merged brands ran different rebate programs with the same national buying group. I modeled a single combined grid, weighted by actual purchase volume so neither side is favoured, and reproducing past rebates to the dollar at the merge date.</span><span lang="fr">Deux marques fusionnées offraient des programmes de rabais différents au même regroupement d’achat national. J’ai modélisé une grille unique, pondérée par le volume réel d’achats pour n’avantager aucune partie, et reproduisant au dollar près les rabais au moment de la fusion.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Parametric Excel model and simulator, two viable options (immediate vs progressive), before/after terms, draft agreement, executive summary and VP deck.</dd>
+          <dd lang="fr">Modèle Excel paramétrable et simulateur, deux options viables (immédiate vs progressive), conditions avant/après, ébauche d’entente, sommaire exécutif et présentation VP.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">1 combined grid</span><span lang="fr">1 grille combinée</span></span><span><span lang="en">2 viable options</span><span lang="fr">2 options viables</span></span><span><span lang="en">Reproduces past rebates to the $</span><span lang="fr">Reproduit les rabais au $ près</span></span></div>
+        <div class="tags"><span>Excel modeling</span><span>Rebates</span><span>Negotiation</span><span>Post-merger</span></div>
+      </article>
+
+      <!-- 25 Co-op fund analysis and 2027 simulator -->
+      <article class="card" data-cat="pricing analytics">
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Trade marketing · Simulator</span><span lang="fr">Marketing de canal · Simulateur</span></div>
+        <h3><span lang="en">Co-op funds: from habit to a rule — analysis and allocation simulator</span><span lang="fr">Fonds coop : de l’habitude à une règle — analyse et simulateur de répartition</span></h3>
+        <p><span lang="en">Co-op money for distributors was granted by habit: some large accounts received nothing while smaller ones got far more than their share of sales, and the tracking file did not match what accounting had paid. I reconciled the general ledger with the tracking file and sales, then built a rule-based allocation for the next year.</span><span lang="fr">Les fonds coop versés aux distributeurs étaient accordés par habitude : de gros comptes ne recevaient rien pendant que de plus petits obtenaient bien plus que leur part des ventes, et le fichier de suivi ne concordait pas avec ce que la comptabilité avait payé. J’ai réconcilié le grand livre, le suivi et les ventes, puis bâti une répartition fondée sur une règle pour l’année suivante.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Five years of ledger history by account, co-op as a % of sales by distributor, three forecast scenarios (status quo, harmonized rule, rule + growth bonus with a cap), and a simulator that starts from a target % of sales and splits the envelope by volume tier, growth and strategic weight, with a discretionary fund and a reduce / keep / increase action per account.</dd>
+          <dd lang="fr">Cinq ans d’historique du grand livre par compte, coop en % des ventes par distributeur, trois scénarios de prévision (maintien, règle harmonisée, règle + bonus de croissance avec plafond), et un simulateur qui part d’une cible en % des ventes et répartit l’enveloppe selon le palier de volume, la croissance et le poids stratégique, avec un fonds discrétionnaire et une action réduire / maintenir / augmenter par compte.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">5 years reconciled</span><span lang="fr">5 ans réconciliés</span></span><span><span lang="en">3 scenarios</span><span lang="fr">3 scénarios</span></span><span><span lang="en">Target-% simulator</span><span lang="fr">Simulateur à cible %</span></span></div>
+        <div class="tags"><span>Excel</span><span>Trade funds</span><span>Scenario modeling</span><span>Channel strategy</span></div>
+      </article>
+
+      <!-- 5 Pricing -->
+      <article class="card" id="pricing" data-cat="pricing analytics">
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">Pricing · Lean</span><span lang="fr">Prix · Lean</span></div>
+        <h3><span lang="en">Unified pricing architecture and price-increase impact analysis</span><span lang="fr">Architecture de prix unifiée et analyse d’impact des hausses de prix</span></h3>
+        <p><span lang="en">Overlapping price lists, project discounts and contractor rebates across two brands created leakage. I mapped the full pricing chain, aligned project-discount charts and quantified the real gain of a price increase on actual volumes.</span><span lang="fr">Des listes de prix, escomptes de projets et rabais installateurs qui se chevauchaient entre deux marques créaient de la fuite de marge. J’ai cartographié toute la chaîne de prix, aligné les grilles d’escompte de projets et chiffré le gain réel d’une hausse sur les volumes réels.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">Swim-lane process map (Lean Six Sigma), price-variation analysis tool by product family (Excel/VBA), common project-discount chart, test-market pricing strategy.</dd>
+          <dd lang="fr">Cartographie en couloirs (Lean Six Sigma), outil d’analyse des variations de prix par famille (Excel/VBA), grille d’escompte de projets commune, stratégie de prix en marché test.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">End-to-end pricing map</span><span lang="fr">Chaîne de prix cartographiée</span></span><span><span lang="en">Excel/VBA tool</span><span lang="fr">Outil Excel/VBA</span></span><span><span lang="en">Test-market strategy</span><span lang="fr">Stratégie marché test</span></span></div>
+        <div class="tags"><span>Pricing</span><span>Swim lanes</span><span>VBA</span><span>Margin</span></div>
+      </article>
+
+      <!-- 6 Heat map -->
+      <article class="card" data-cat="analytics tools">
+        <div class="shots" data-g="heat"><img src="img/heatmap-map-en.jpg" data-src-en="img/heatmap-map-en.jpg" data-src-fr="img/heatmap-map-fr.jpg" alt="Regional drill-down: banners and branches" data-alt-en="Regional drill-down: banners and branches" data-alt-fr="Zoom régional : bannières et succursales" loading="lazy"><img src="img/heatmap-top-en.jpg" data-src-en="img/heatmap-top-en.jpg" data-src-fr="img/heatmap-top-fr.jpg" alt="Banner search, rebate ROI and performance" data-alt-en="Banner search, rebate ROI and performance" data-alt-fr="Recherche par bannière, ROI des rabais et performance" loading="lazy"></div>
+        <div class="cat"><span lang="en">Market intelligence · Geo</span><span lang="fr">Intelligence de marché · Géo</span></div>
+        <h3><span lang="en">Canada-wide distributor branch heat map and coverage database</span><span lang="fr">Carte de chaleur et base de couverture des succursales de distribution au Canada</span></h3>
+        <p><span lang="en">Three separate BI extracts gave three different answers on market coverage. With an account manager, we reconciled them into one master file and an interactive heat map showing coverage and white space by branch and province.</span><span lang="fr">Trois extraits BI donnaient trois réponses différentes sur la couverture du marché. Avec un chargé de compte, nous les avons réconciliés dans un fichier maître et une carte de chaleur interactive montrant la couverture et les zones à développer par succursale et province.</span></p>
+        <dl>
+          <dt lang="en">Outcome</dt><dt lang="fr">Résultat</dt>
+          <dd lang="en">For the first time, sales could state accessible-market coverage and prioritize branches with data.</dd>
+          <dd lang="fr">Pour la première fois, les ventes pouvaient chiffrer leur couverture du marché accessible et prioriser les succursales avec des données.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">773 branches</span><span lang="fr">773 succursales</span></span><span><span lang="en">100 banners</span><span lang="fr">100 bannières</span></span><span><span lang="en">Rebate ROI by banner</span><span lang="fr">ROI des rabais par bannière</span></span></div>
+        <div class="tags"><span>Data reconciliation</span><span>Heat map</span><span>JavaScript</span></div>
+      </article>
+
+      <!-- 7 Cross-reference -->
+      <article class="card" data-cat="tools">
+        <div class="shots" data-g="xref"><img src="img/crossref-en.jpg" data-src-en="img/crossref-en.jpg" data-src-fr="img/crossref-fr.jpg" alt="Find the equivalent: guided, direct and advanced search" data-alt-en="Find the equivalent: guided, direct and advanced search" data-alt-fr="Trouver l’équivalent : recherche guidée, directe et avancée" loading="lazy"></div>
+        <div class="cat"><span lang="en">Sales enablement</span><span lang="fr">Habilitation des ventes</span></div>
+        <h3><span lang="en">Competitive cross-reference tool and technical sales training</span><span lang="fr">Outil d’équivalences concurrentielles et formation de vente technique</span></h3>
+        <p><span lang="en">Agents struggled to quote a technical product line (heat-tracing cable) against competitors. I built a bilingual interactive equivalence tool, pocket field cards and a 22-slide training built around customer outcomes, not part numbers.</span><span lang="fr">Les agents peinaient à soumissionner une gamme technique (câble chauffant) face à la concurrence. J’ai bâti un outil d’équivalences interactif bilingue, des aide-mémoire terrain et une formation de 22 diapos axée sur les résultats client, pas sur les numéros de pièce.</span></p>
+        <div class="proof"><span><span lang="en">Guided · direct · advanced search</span><span lang="fr">Recherche guidée · directe · avancée</span></span><span><span lang="en">Bilingual</span><span lang="fr">Bilingue</span></span></div>
+        <div class="tags"><span>HTML tool</span><span>Bilingual</span><span>Training</span><span>Competitive intel</span></div>
+        <a class="demo-btn" href="cross-reference-cables-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
+      </article>
+
+      <!-- 8 Governance -->
+      <article class="card" data-cat="ai">
+        <div class="cat"><span lang="en">AI governance</span><span lang="fr">Gouvernance IA</span></div>
+        <h3><span lang="en">Generative-AI governance policy for an industrial group</span><span lang="fr">Politique de gouvernance de l’IA générative pour un groupe industriel</span></h3>
+        <p><span lang="en">Two competing AI policy drafts existed. I ran a comparative analysis, built a non-redundancy filter and a target document architecture, and structured proposals by audience (executives, managers, reps) for an executive decision.</span><span lang="fr">Deux ébauches de politique IA coexistaient. J’ai mené une analyse comparative, bâti un filtre de non-redondance et une architecture documentaire cible, et structuré les propositions par palier (direction, gestionnaires, représentants) pour décision du comité de direction.</span></p>
+        <div class="proof"><span><span lang="en">2 drafts reconciled</span><span lang="fr">2 ébauches réconciliées</span></span><span><span lang="en">Tiered by audience</span><span lang="fr">Par palier d’audience</span></span></div>
+        <div class="tags"><span>AI policy</span><span>Risk</span><span>Change management</span></div>
+      </article>
+
+      <!-- 8b Governance framework + CODIR deck -->
+      <article class="card" id="ai-governance" data-cat="ai">
+        <div class="shots" data-g="govframework"><img src="img/ai-governance-deck-title.jpg" alt="AI governance deck title slide" loading="lazy"><img src="img/ai-governance-policy-doc.jpg" alt="Risk classification table from the policy document" loading="lazy"><img src="img/ai-governance-deck-risk.jpg" alt="Risk classification slide from the CODIR deck" loading="lazy"></div>
+        <div class="cat"><span lang="en">AI governance · Template</span><span lang="fr">Gouvernance IA · Gabarit</span></div>
+        <h3><span lang="en">AI governance framework: policy document and CODIR deck</span><span lang="fr">Cadre de gouvernance IA : politique et présentation CODIR</span></h3>
+        <p><span lang="en">A reusable governance template for manufacturing/distribution groups: 5 guiding principles, a 4-tier data-risk classification, roles and an approval workflow, a tool registry, and department-specific annexes (sales, finance, operations, marketing, HR) — plus a condensed deck to bring it to the executive committee for approval.</span><span lang="fr">Un gabarit de gouvernance réutilisable pour un groupe manufacturier/distribution : 5 principes directeurs, une classification des données à 4 niveaux de risque, des rôles et un processus d’approbation, un registre d’outils, et des annexes par département (ventes, finance, opérations, marketing, RH) — plus une version condensée pour faire approuver le cadre en comité de direction.</span></p>
+        <div class="proof"><span><span lang="en">5 guiding principles</span><span lang="fr">5 principes directeurs</span></span><span><span lang="en">4-tier risk classification</span><span lang="fr">Classification à 4 niveaux</span></span><span><span lang="en">5 department annexes</span><span lang="fr">5 annexes par département</span></span></div>
+        <div class="tags"><span>AI policy</span><span>Risk classification</span><span>CODIR deck</span><span>Change management</span></div>
+        <a class="demo-btn" href="downloads/AI_Governance_Policy_Framework_DEMO_FR.docx" download>⬇ <span lang="en">Download the policy template (French)</span><span lang="fr">Télécharger le gabarit de politique (français)</span></a>
+        <a class="demo-btn" href="downloads/AI_Governance_CODIR_Deck_DEMO_FR.pptx" download>⬇ <span lang="en">Download the CODIR deck (French)</span><span lang="fr">Télécharger la présentation CODIR (français)</span></a>
+        <a class="demo-btn" href="Carrousel_Gouvernance_IA_FR.pdf" target="_blank" rel="noopener">▶ <span lang="en">Read the LinkedIn carousel (French)</span><span lang="fr">Lire le carrousel LinkedIn (français)</span></a>
+      </article>
+
+      <!-- 9 AI practice -->
+      <article class="card" data-cat="ai">
+        <div class="shots" data-g="practice"><img src="img/ai-qualification-en.jpg" data-src-en="img/ai-qualification-en.jpg" data-src-fr="img/ai-qualification-fr.jpg" alt="AI use-case qualification grid" data-alt-en="AI use-case qualification grid" data-alt-fr="Grille de qualification des cas d’usage IA" loading="lazy"><img src="img/ai-swimlane-en.jpg" data-src-en="img/ai-swimlane-en.jpg" data-src-fr="img/ai-swimlane-fr.jpg" alt="AI project swimlane: DMAIC tollgates by role" data-alt-en="AI project swimlane: DMAIC tollgates by role" data-alt-fr="Couloirs de projet IA : jalons DMAIC par rôle" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">AI strategy</span><span lang="fr">Stratégie IA</span></div>
+        <h3><span lang="en">Building an internal AI practice: from policy to measurable value</span><span lang="fr">Bâtir une pratique IA interne : de la politique à la valeur mesurable</span></h3>
+        <p><span lang="en">“Governance gives the right to use AI; the practice gives the means to get value from it.” A 4-pillar framework, roadmap and operating model, plus an interactive grid to qualify and prioritize AI use cases.</span><span lang="fr">« La gouvernance donne le droit d’utiliser l’IA ; la pratique donne les moyens d’en tirer de la valeur. » Un cadre à 4 piliers, une feuille de route et un modèle opérationnel, plus une grille interactive pour qualifier et prioriser les cas d’usage IA.</span></p>
+        <div class="proof"><span><span lang="en">4 pillars</span><span lang="fr">4 piliers</span></span><span><span lang="en">Use-case scoring grid</span><span lang="fr">Grille de qualification</span></span><span><span lang="en">DMAIC tollgates</span><span lang="fr">Jalons DMAIC</span></span></div>
+        <div class="tags"><span>AI roadmap</span><span>Use-case scoring</span><span>Operating model</span></div>
+      </article>
+
+      <!-- 10 Playbook -->
+      <article class="card" id="ai-playbook" data-cat="ai">
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">AI training</span><span lang="fr">Formation IA</span></div>
+        <h3><span lang="en">AI Sales Playbook: 127 slides, trainer manual and three learning paths</span><span lang="fr">Sales Playbook IA : 127 diapos, guide du formateur et trois parcours</span></h3>
+        <p><span lang="en">A reference program taking sales teams from AI basics to agents and workflow automation — with separate paths for reps (≈4 h, usable the next morning), AI champions and leadership/IT, Copilot guides, a prompt library and a 30-day follow-up plan.</span><span lang="fr">Un programme de référence qui mène les équipes de vente des bases de l’IA jusqu’aux agents et à l’automatisation — avec des parcours distincts pour représentants (≈4 h, applicable dès le lendemain), champions IA et direction/TI, guides Copilot, bibliothèque de prompts et plan de suivi de 30 jours.</span></p>
+        <div class="proof"><span><span lang="en">127 slides</span><span lang="fr">127 diapos</span></span><span><span lang="en">3 learning paths</span><span lang="fr">3 parcours</span></span><span><span lang="en">30-day follow-up</span><span lang="fr">Suivi de 30 jours</span></span><span><span lang="en">10 reps trained</span><span lang="fr">10 représentants formés</span></span></div>
+        <div class="tags"><span>Copilot</span><span>Prompting</span><span>Agentic AI</span><span>Adult learning</span></div>
+      </article>
+
+      <!-- 11 Business case -->
+      <article class="card" data-cat="ai pricing">
+        <div class="cat"><span lang="en">Business case</span><span lang="fr">Dossier d’affaires</span></div>
+        <h3><span lang="en">AI Sales &amp; CX: a 90-day pilot business case for the CEO</span><span lang="fr">IA Ventes et CX : dossier d’affaires d’un pilote de 90 jours pour le PDG</span></h3>
+        <p><span lang="en">Not just automating quotes: creating the group’s first commercial data layer — capture, accelerate (FR/EN/ES answers), convert, learn — without forcing a heavy CRM on reps.</span><span lang="fr">Pas seulement automatiser les soumissions : créer la première couche de données commerciales du groupe — capter, accélérer (réponses FR/EN/ES), convertir, apprendre — sans imposer un CRM lourd aux représentants.</span></p>
+        <div class="proof"><span><span lang="en">90-day pilot</span><span lang="fr">Pilote de 90 jours</span></span><span>FR / EN / ES</span><span><span lang="en">Data layer, not a heavy CRM</span><span lang="fr">Couche de données, pas un CRM lourd</span></span></div>
+        <div class="tags"><span>CX</span><span>CRM</span><span>Pilot design</span><span>ROI</span></div>
+      </article>
+
+      <!-- Vertical site analysis -->
+      <article class="card" data-cat="tools">
+        <div class="shots" data-g="vert"><img src="img/vertical-site-analysis-en.jpg" data-src-en="img/vertical-site-analysis-en.jpg" data-src-fr="img/vertical-site-analysis-fr.jpg" alt="Site analysis: priority products by vertical market" data-alt-en="Site analysis: priority products by vertical market" data-alt-fr="Analyse de site : produits prioritaires par marché vertical" loading="lazy"></div>
+        <div class="cat"><span lang="en">Sales enablement · Verticals</span><span lang="fr">Habilitation · Marchés verticaux</span></div>
+        <h3><span lang="en">Site-analysis tool by vertical market</span><span lang="fr">Outil d’analyse de site par marché vertical</span></h3>
+        <p><span lang="en">Reps pick a building type (warehouse, airport, multi-unit, industrial…), point at what they see on site, and get the priority products, the sales angle, who to talk to and the right timing — printable as a one-page brief.</span><span lang="fr">Le représentant choisit un type de bâtiment (entrepôt, aéroport, multilogement, industriel…), pointe ce qu’il voit sur place et obtient les produits prioritaires, l’angle de vente, à qui parler et le bon moment — imprimable en fiche d’une page.</span></p>
+        <div class="proof"><span><span lang="en">6 building types</span><span lang="fr">6 types de bâtiments</span></span><span><span lang="en">Printable 1-page brief</span><span lang="fr">Fiche imprimable d’une page</span></span></div>
+        <div class="tags"><span>Interactive HTML</span><span>Vertical markets</span><span>Field sales</span></div>
+      </article>
+
+      <!-- 12 Automations -->
+      <article class="card" data-cat="tools">
+        <div class="shots" data-g="agents"><img src="img/agent-ecosystem-en.jpg" data-src-en="img/agent-ecosystem-en.jpg" data-src-fr="img/agent-ecosystem-fr.jpg" alt="Interactive map of a multi-agent ecosystem" data-alt-en="Interactive map of a multi-agent ecosystem" data-alt-fr="Carte interactive d’un écosystème multi-agents" loading="lazy"></div>
+        <div class="cat"><span lang="en">Automation · Agents</span><span lang="fr">Automatisation · Agents</span></div>
+        <h3><span lang="en">AI agents and automated workflows (n8n)</span><span lang="fr">Agents IA et flux automatisés (n8n)</span></h3>
+        <p><span lang="en">A weekly competitive-intelligence agent tracking distributor pricing, and a weekly French-language AI news digest — plus an agent-ecosystem map showing where agents fit across sales, pricing and operations.</span><span lang="fr">Un agent hebdomadaire de veille concurrentielle sur les prix des distributeurs et un condensé hebdomadaire des nouvelles IA en français — plus une carte de l’écosystème d’agents montrant leur place dans les ventes, les prix et les opérations.</span></p>
+        <div class="proof"><span><span lang="en">Weekly agents</span><span lang="fr">Agents hebdomadaires</span></span><span>n8n + LLM</span></div>
+        <div class="tags"><span>n8n</span><span>LLM agents</span><span>Scheduling</span></div>
+      </article>
+
+      <!-- 13 Forecast -->
+      <article class="card" data-cat="analytics">
+        <div class="cat"><span lang="en">Forecasting</span><span lang="fr">Prévision</span></div>
+        <h3><span lang="en">Driver-based budget forecast for heating and heat-pump sales</span><span lang="fr">Prévision budgétaire par facteurs pour le chauffage et les thermopompes</span></h3>
+        <p><span lang="en">An Excel model linking sales to explicit drivers (weather, construction, incentives, pricing) so budget conversations move from opinions to assumptions that can be tested.</span><span lang="fr">Un modèle Excel qui relie les ventes à des facteurs explicites (météo, construction, subventions, prix) pour que les discussions budgétaires passent des opinions à des hypothèses vérifiables.</span></p>
+        <div class="proof"><span><span lang="en">Explicit drivers</span><span lang="fr">Facteurs explicites</span></span><span><span lang="en">Testable assumptions</span><span lang="fr">Hypothèses vérifiables</span></span></div>
+        <div class="tags"><span>Excel</span><span>Driver model</span><span>Budget</span></div>
+        <a class="demo-btn" href="projection-ventes-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
+      </article>
+
+      <!-- 13c Predictive & prescriptive forecast (downloadable) -->
+      <article class="card" data-cat="analytics tools">
+        <div class="shots" data-g="predpresc"><img src="img/tool-predictive-prescriptive-summary.jpg" data-src-en="img/tool-predictive-prescriptive-summary.jpg" data-src-fr="img/tool-predictive-prescriptive-summary-fr.jpg" alt="Executive summary: predicted units and sales, resistive heating vs heat pump, with comparison charts" data-alt-en="Executive summary: predicted units and sales, resistive heating vs heat pump, with comparison charts" data-alt-fr="Sommaire exécutif : unités et ventes prédites, chauffage résistif vs thermopompe, avec graphiques comparatifs" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Forecasting · Downloadable tool · EN / FR</span><span lang="fr">Prévision · Outil téléchargeable · FR / EN</span></div>
+        <h3><span lang="en">From forecast to order quantity: a predictive + prescriptive model for two heating categories</span><span lang="fr">De la prévision à la quantité à commander : un modèle prédictif + prescriptif pour deux catégories de chauffage</span></h3>
+        <p><span lang="en">A budget forecast tells you a number; it rarely tells you what to actually order, or why. I built a model that regresses five years of unit and dollar sales (resistive heating vs mini-split heat pump) against external drivers — a weather index, residential and commercial building permits, inflation and planned price increases — then turns the predicted growth into a prescriptive order recommendation with an explicit ±5% error band.</span><span lang="fr">Une prévision budgétaire donne un chiffre ; elle dit rarement quoi commander, ni pourquoi. J’ai bâti un modèle qui met en régression cinq ans de ventes en unités et en dollars (chauffage résistif vs thermopompe mini-split) contre des facteurs externes — un indice météo, les permis de construction résidentiels et commerciaux, l’inflation et les hausses de prix planifiées — puis traduit la croissance prédite en recommandation de commande prescriptive, avec une bande d’erreur explicite de ±5 %.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">7-tab Excel workbook: history, external drivers (sourced, annotated), year-over-year growth analysis, elasticities by simple regression (SLOPE/CORREL), predictive forecast combining base trend with driver deviations, prescriptive low/central/high recommendation in units and $, and an executive dashboard. Zero formula errors.</dd>
+          <dd lang="fr">Classeur Excel à 7 onglets : historique, facteurs externes (sourcés, annotés), analyse de croissance année sur année, élasticités par régression simple (SLOPE/CORREL), prévision prédictive combinant tendance de base et écarts des facteurs, recommandation prescriptive bas/central/haut en unités et en $, et tableau de bord exécutif. Zéro erreur de formule.</dd>
+          <dt lang="en">Honest about its limits</dt><dt lang="fr">Honnête sur ses limites</dt>
+          <dd lang="en">With only 5 annual data points, the regressions are indicative, not statistically robust — the model says so on its first tab, and is built to be recalibrated with monthly data.</dd>
+          <dd lang="fr">Avec seulement 5 points de données annuelles, les régressions sont indicatives, pas statistiquement robustes — le modèle le précise dès le premier onglet, et est conçu pour être recalibré avec des données mensuelles.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">2 categories regressed on 4 drivers</span><span lang="fr">2 catégories, régression sur 4 facteurs</span></span><span><span lang="en">±5% prescriptive band</span><span lang="fr">Bande prescriptive ±5 %</span></span><span><span lang="en">Zero formula errors</span><span lang="fr">Zéro erreur de formule</span></span></div>
+        <div class="tags"><span>Excel</span><span>Regression</span><span>Elasticity</span><span>Prescriptive analytics</span></div>
+        <a class="demo-btn" lang="en" href="downloads/Predictive_Prescriptive_Forecast_Model_DEMO.xlsx" download>⬇ Download the model (English)</a>
+        <a class="demo-btn" lang="fr" href="downloads/Predictive_Prescriptive_Forecast_Model_DEMO_FR.xlsx" download>⬇ Télécharger le modèle (français)</a>
+      </article>
+
+      <!-- 13b Public-data demand forecast -->
+      <article class="card" id="demand-forecast" data-cat="analytics">
+        <div class="cat"><span lang="en">Forecasting · Case study</span><span lang="fr">Prévision · Étude de cas</span></div>
+        <h3><span lang="en">Demand forecast for Quebec electrical and HVAC wholesalers, 2020 → 2026</span><span lang="fr">Prévision de la demande des grossistes électriques et CVAC du Québec, 2020 → 2026</span></h3>
+        <p><span lang="en">A problem I framed at Nedco in 2019 and sponsored as a master's project, rebuilt with public StatCan and Bank of Canada data: 7 methods tested over 37 out-of-sample forecasts, and a 12-month outlook to September 2027.</span><span lang="fr">Un problème que j’ai posé chez Nedco en 2019 et encadré comme projet de maîtrise, refait avec les données publiques de Statistique Canada et de la Banque du Canada : 7 méthodes testées sur 37 prévisions hors échantillon, et des perspectives sur 12 mois jusqu’en septembre 2027.</span></p>
+        <div class="proof"><span><span lang="en">3.4% error on annual total</span><span lang="fr">3,4 % d’erreur sur le total annuel</span></span><span><span lang="en">vs 10.3% for the 2020 approach</span><span lang="fr">contre 10,3 % pour l’approche 2020</span></span></div>
+        <div class="tags"><span>Python</span><span>SARIMAX</span><span>Backtesting</span><span>StatCan</span></div>
+        <a class="demo-btn" lang="en" href="demand-forecast-case-study-en.html" target="_blank" rel="noopener">▶ Read the case study</a><a class="demo-btn" lang="fr" href="prevision-demande-etude-de-cas-fr.html" target="_blank" rel="noopener">▶ Lire l’étude de cas</a>
+      </article>
+
+      <!-- 14 Category -->
+      <article class="card" data-cat="pricing">
+        <div class="cat"><span lang="en">Category management</span><span lang="fr">Gestion de catégories</span></div>
+        <h3><span lang="en">Category management playbook, from beginner to strategic level</span><span lang="fr">Playbook de gestion de catégories, du débutant au niveau stratégique</span></h3>
+        <p><span lang="en">A 27-slide playbook with four maturity levels: foundations, vocabulary and frameworks, technical analyses and governance — applicable in both B2B and B2C.</span><span lang="fr">Un playbook de 27 diapos sur quatre paliers de maturité : fondements, vocabulaire et cadres, analyses techniques et gouvernance — applicable en B2B comme en B2C.</span></p>
+        <div class="proof"><span><span lang="en">27 slides</span><span lang="fr">27 diapos</span></span><span><span lang="en">4 maturity levels</span><span lang="fr">4 paliers de maturité</span></span></div>
+        <div class="tags"><span>Category mgmt</span><span>Assortment</span><span>B2B / B2C</span></div>
+      </article>
+
+    </div>
+    <div class="note" style="font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:22px;color:inherit"><b><span lang="en">Foundations, 2012–2023.</span><span lang="fr">Fondations, 2012 à 2023.</span></b> <span lang="en">Sales analytics long before generative AI: an input-cost dashboard for a packaging manufacturer (2012), a distributor performance scorecard of 26,000+ formulas for a consumer-goods company (2014), a BI strategic alignment model (graduate diploma in BI, 2016), a sales-rep development tool (2019), and monthly sales and cost-of-goods reporting by rep (2023).</span><span lang="fr">De l’analytique des ventes bien avant l’IA générative : un tableau de bord des coûts d’intrants pour un fabricant d’emballages (2012), une fiche de performance des distributeurs de plus de 26 000 formules pour une entreprise de biens de consommation (2014), un modèle d’alignement stratégique BI (DESS en intelligence d’affaires, 2016), un outil de développement des représentants (2019) et un rapport mensuel des ventes et du coût des marchandises par représentant (2023).</span></div>
+    <p class="note"><span lang="en">Live walkthroughs available on request. Unless a year is shown, work was produced in 2026. Downloadable tools use fictitious or synthetic data.</span><span lang="fr">Démonstrations en direct disponibles sur demande. Sauf indication d’une année, les travaux présentés ont été réalisés en 2026. Les outils téléchargeables utilisent des données fictives ou synthétiques.</span></p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <div class="eyebrow2" style="color:#FFD08A"><span lang="en">Free 30-minute call · no obligation</span><span lang="fr">Appel gratuit de 30 minutes · sans engagement</span></div>
+        <h2><span lang="en">Got a pricing, forecasting or AI adoption problem?</span><span lang="fr">Un enjeu de prix, de prévision ou d’adoption de l’IA?</span></h2>
+        <p><span lang="en">Tell me what is slowing your sales team down. You will leave the call with at least one concrete idea — whether we work together or not.</span><span lang="fr">Dites-moi ce qui ralentit votre équipe de ventes. Vous repartirez avec au moins une idée concrète — que l’on travaille ensemble ou non.</span></p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn" href="https://www.linkedin.com/in/jeromepotvin/" target="_blank" rel="noopener"><span lang="en">Message me on LinkedIn</span><span lang="fr">M’écrire sur LinkedIn</span></a>
+        <a class="btn ghost" href="mailto:j_potvin@videotron.ca">j_potvin@videotron.ca</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Jerome Potvin (Jay) · <span lang="en">Sigma Analytics · </span><span lang="fr">Sigma Analytique · </span><span lang="en">Turn data into action</span><span lang="fr">Transformer les données en action</span></footer>
+
+<div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><div class="cap"></div><button class="nx" aria-label="Next">›</button></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.cap'),list=[],ix=0;
+  function show(){im.src=list[ix].src;cap.textContent=list[ix].alt+'  ·  '+(ix+1)+' / '+list.length;lb.querySelector('.pv').style.display=lb.querySelector('.nx').style.display=list.length>1?'':'none'}
+  document.querySelectorAll('.shots img').forEach(function(img){img.addEventListener('click',function(){list=[].slice.call(img.parentNode.querySelectorAll('img'));ix=list.indexOf(img);show();lb.classList.add('on')})});
+  function close(){lb.classList.remove('on')}
+  lb.querySelector('.x').onclick=close; lb.onclick=function(e){if(e.target===lb)close()};
+  lb.querySelector('.pv').onclick=function(){ix=(ix-1+list.length)%list.length;show()};
+  lb.querySelector('.nx').onclick=function(){ix=(ix+1)%list.length;show()};
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')lb.querySelector('.nx').click();if(e.key==='ArrowLeft')lb.querySelector('.pv').click()});
+})();
+(function(){
+  var html=document.documentElement, btn=document.getElementById('langbtn');
+  function setLang(l){html.setAttribute('data-lang',l);html.lang=l;document.querySelectorAll('img[data-src-'+l+']').forEach(function(i){i.src=i.getAttribute('data-src-'+l);i.alt=i.getAttribute('data-alt-'+l)});btn.textContent=l==='en'?'FR':'EN';try{localStorage.setItem('jp-lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('jp-lang')}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  setLang(q||saved||'en');
+  btn.addEventListener('click',function(){setLang(html.getAttribute('data-lang')==='en'?'fr':'en')});
+
+  var chips=document.querySelectorAll('.chip'), items=document.querySelectorAll('.card,.featured');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('on')}); c.classList.add('on');
+    var f=c.dataset.f;
+    items.forEach(function(it){it.classList.toggle('hide', f!=='all' && it.dataset.cat.split(' ').indexOf(f)<0)});
+  })});
+})();
+
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  document.querySelectorAll('.card,.featured').forEach(function(c){c.classList.add('reveal');io.observe(c)});
+  var cs=document.querySelectorAll('[data-count]');
+  var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,n=+el.getAttribute('data-count'),t0=null;
+    function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(el.getAttribute('data-count')==='25'?'+':'');if(k<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);cio.unobserve(el)})},{threshold:.6});
+  cs.forEach(function(c){cio.observe(c)});
+})();
+</script>
+</body>
+</html>

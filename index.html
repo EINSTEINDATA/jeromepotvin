@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jerome Potvin (Jay) — AI tools & commercial strategy for B2B distribution</title>
-<meta property="og:title" content="Jerome Potvin — AI tools &amp; commercial strategy for B2B distribution">
-<meta property="og:description" content="Live demos and 27 case studies: pricing engines, prescriptive analytics, market intelligence and AI agents.">
-<meta name="description" content="Selected projects: AI tools, analytics, pricing and commercial strategy, AI governance and training — built for B2B distribution and manufacturing.">
+<title>Jerome Potvin (Jay) — AI & commercial strategy consulting for B2B distribution</title>
+<meta name="description" content="Fixed-price data and AI consulting for B2B distributors and manufacturers: pricing, forecasting, market intelligence, AI governance. 28 case studies and 4 live demos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jerome Potvin (Jay) — I turn your sales data into decisions">
+<meta property="og:description" content="Fixed-price data and AI consulting for B2B distributors and manufacturers: pricing, forecasting, market intelligence, AI governance. 28 case studies and 4 live demos.">
+<meta property="og:url" content="https://einsteindata.github.io/jeromepotvin/">
+<link rel="canonical" href="https://einsteindata.github.io/jeromepotvin/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
@@ -253,20 +256,68 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
 .plinks a{font:700 12.5px Inter;border:1.5px solid var(--amber);color:var(--amber-d);padding:5px 12px;border-radius:999px;text-decoration:none}
 .plinks a:hover{background:var(--amber);color:#0B1B30}
 @media(max-width:960px){.pubgrid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.pubgrid{grid-template-columns:1fr}}
+
+/* ======== v3 consulting layer ======== */
+[id]{scroll-margin-top:76px}
+.card:target,.featured:target{outline:3px solid var(--amber);outline-offset:4px}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.door{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#D7E1EC;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;text-decoration:none!important;transition:.15s}
+.door b{color:#fff;font-weight:600}
+.door:hover{border-color:var(--amber);background:rgba(255,255,255,.1)}
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.pain .q{font:800 17px/1.3 Inter;color:var(--navy);margin-bottom:10px}
+.pain .q:before{content:"“";color:var(--amber);font-size:26px;line-height:0;margin-right:2px;vertical-align:-6px}
+.pain p{font-size:14px;color:#4A5563;flex:1}
+.pain .ans{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--navy)}
+.pain .ans b{color:var(--teal)}
+.pain a.lk{margin-top:12px;font-weight:700;font-size:13.5px;color:var(--amber-d)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.res{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.res:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(11,27,48,.10)}
+.res .top{position:relative;aspect-ratio:16/9;background:var(--grad);overflow:hidden}
+.res .top img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.res .top .big{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:22px;color:#fff}
+.res .top .big b{font:800 38px/1 Inter;color:var(--amber)}
+.res .top .big span{font-size:14px;color:#C9D6E3;margin-top:8px}
+.res .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.res .cat{font:700 10.5px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.res h3{font-size:17px;color:var(--navy);margin:6px 0 8px;line-height:1.3}
+.res p{font-size:14px;color:#4A5563;flex:1}
+.res .win{margin-top:10px;font-size:13.5px;color:var(--navy);background:var(--teal-soft);border-radius:10px;padding:8px 12px}
+.res .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-weight:700;font-size:13.5px}
+.res .acts a{color:var(--amber-d)}
+.center{text-align:center;margin-top:28px}
+.btn.dark{background:var(--navy);color:#fff;box-shadow:none}
+.btn.dark:hover{background:var(--teal)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+.about p{font-size:16px;color:#3B4654;margin-bottom:12px}
+.about .facts{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.about .facts h4{color:var(--navy);font-size:15px;margin:0 0 8px}
+.about .facts ul{list-style:none;font-size:14px;color:#3B4654;margin-bottom:14px}
+.about .facts li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.about .facts li:last-child{border:none}
+.pagehead{background:var(--grad);color:#fff;padding:56px 0 40px}
+.pagehead h1{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);margin:10px 0 12px;letter-spacing:-.4px}
+.pagehead p{color:#C9D6E3;max-width:760px;font-size:17px}
+.crumb{color:#9FB0C3;font-size:13.5px}.crumb a{color:#FFD08A}
+@media(max-width:1060px){.pains{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+@media(max-width:620px){.pains,.results{grid-template-columns:1fr}.brand,.navcta{white-space:nowrap}.brand{font-size:15px}.navcta{padding:7px 12px;font-size:13px}.navlinks{gap:10px}}
 </style>
 </head>
 <body>
-
 <nav>
   <div class="wrap">
     <a class="brand" href="#top">Jerome Potvin <span>·</span> Jay</a>
     <div class="navlinks">
-      <a href="#live"><span lang="en">Live demos</span><span lang="fr">Démos</span></a>
-      <a href="#work"><span lang="en">Case studies</span><span lang="fr">Études de cas</span></a>
       <a href="#services"><span lang="en">Services</span><span lang="fr">Services</span></a>
-      <a href="#publications"><span lang="en">Publications</span><span lang="fr">Publications</span></a>
+      <a href="#results"><span lang="en">Results</span><span lang="fr">Résultats</span></a>
+      <a href="#live"><span lang="en">Live demos</span><span lang="fr">Démos</span></a>
+      <a href="articles.html"><span lang="en">Articles</span><span lang="fr">Articles</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="fr">À propos</span></a>
       <button class="langbtn" id="langbtn" aria-label="Switch language">FR</button>
-      <a class="navcta" href="#contact"><span lang="en">Let’s talk</span><span lang="fr">Discutons</span></a>
+      <a class="navcta" href="#contact"><span lang="en">Book a free call</span><span lang="fr">Appel gratuit</span></a>
     </div>
   </div>
 </nav>
@@ -275,14 +326,18 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy reveal">
-      <div class="pill"><span class="dot"></span><span lang="en">Available for mandates · remote · FR / EN</span><span lang="fr">Disponible pour des mandats · à distance · FR / EN</span></div>
+      <div class="pill"><span class="dot"></span><span lang="en">Taking new mandates · remote · FR / EN</span><span lang="fr">J’accepte de nouveaux mandats · à distance · FR / EN</span></div>
       <h1><span lang="en">I turn your sales data into <em>decisions</em> — and build the AI tools that make them stick.</span><span lang="fr">Je transforme vos données de ventes en <em>décisions</em> — et je bâtis les outils IA qui les font durer.</span></h1>
-      <p class="lead"><span lang="en">25 years leading sales and commercial strategy in B2B distribution. Today I design and ship the tools myself: pricing engines, prescriptive analytics, market intelligence apps and AI agents — in weeks, not quarters.</span><span lang="fr">25 ans à diriger les ventes et la stratégie commerciale en distribution B2B. Aujourd’hui, je conçois et livre moi-même les outils : moteurs de prix, analytique prescriptive, applications d’intelligence de marché et agents IA — en semaines, pas en trimestres.</span></p>
+      <p class="lead"><span lang="en">For B2B distributors and manufacturers. 25 years leading sales and commercial strategy — now I design and ship the tools myself: pricing engines, forecasts, market intelligence and AI agents. Working results in weeks, at a fixed price, documented so your team owns them.</span><span lang="fr">Pour les distributeurs et manufacturiers B2B. 25 ans à diriger les ventes et la stratégie commerciale — aujourd’hui, je conçois et livre moi-même les outils : moteurs de prix, prévisions, intelligence de marché et agents IA. Des résultats concrets en quelques semaines, à prix fixe, documentés pour que votre équipe se les approprie.</span></p>
       <div class="hero-ctas">
-        <a class="btn" href="#live"><span lang="en">▶ Try a live demo</span><span lang="fr">▶ Essayer une démo</span></a>
-        <a class="btn ghost" href="#work"><span lang="en">See the case studies</span><span lang="fr">Voir les études de cas</span></a>
+        <a class="btn" href="#contact"><span lang="en">Book a free 30-min call</span><span lang="fr">Réserver un appel gratuit de 30 min</span></a>
+        <a class="btn ghost" href="#results"><span lang="en">See the results</span><span lang="fr">Voir les résultats</span></a>
       </div>
-      <div class="trust"><span lang="en">Published in</span><span lang="fr">Publié dans</span> <b>Canadian Electrical Wholesaler</b> · <b>Le Monde de l’électricité</b> &nbsp;|&nbsp; <b>MIT Professional Education</b> <span lang="en">(Agentic &amp; Generative AI, in progress)</span><span lang="fr">(IA agentique et générative, en cours)</span> · Harvard Business School Online (AI) · EMBA · Lean Six Sigma</div>
+      <div class="doors">
+        <a class="door" href="#services"><b lang="en">I have a project</b><b lang="fr">J’ai un projet</b> → <span lang="en">services &amp; prices</span><span lang="fr">services et prix</span></a>
+        <a class="door" href="#about"><b lang="en">I’m hiring</b><b lang="fr">Je recrute</b> → <span lang="en">background</span><span lang="fr">parcours</span></a>
+        <a class="door" href="articles.html"><b lang="en">I want to read</b><b lang="fr">Je veux lire</b> → <span lang="en">articles</span><span lang="fr">articles</span></a>
+      </div>
     </div>
     <div class="hero-visual reveal" aria-hidden="true">
       <img class="hv1" src="img/rx-overview-en.jpg" data-src-en="img/rx-overview-en.jpg" data-src-fr="img/rx-overview-fr.jpg" alt="">
@@ -292,13 +347,160 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   </div>
   <div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><b data-count="25">25</b><small lang="en">years in B2B sales leadership</small><small lang="fr">ans en direction des ventes B2B</small></div>
-      <div class="stat"><b data-count="23">23</b><small lang="en">tools &amp; programs shipped in 2026</small><small lang="fr">outils et programmes livrés en 2026</small></div>
-      <div class="stat"><b data-count="4">4</b><small lang="en">live demos you can try now</small><small lang="fr">démos à essayer maintenant</small></div>
-      <div class="stat"><b data-count="10">10</b><small lang="en">articles in trade publications</small><small lang="fr">articles en presse spécialisée</small></div>
+      <div class="stat"><b data-count="25">25</b><small lang="en">years leading B2B sales</small><small lang="fr">ans à diriger des ventes B2B</small></div>
+      <div class="stat"><b data-count="28">28</b><small lang="en">documented case studies</small><small lang="fr">études de cas documentées</small></div>
+      <div class="stat"><b data-count="4">4</b><small lang="en">live demos to try now</small><small lang="fr">démos à essayer maintenant</small></div>
+      <div class="stat"><b data-count="15">15</b><small lang="en">published articles</small><small lang="fr">articles publiés</small></div>
     </div>
+    <div class="trust" style="margin-top:18px"><span lang="en">Published in</span><span lang="fr">Publié dans</span> <b>Canadian Electrical Wholesaler</b> · <b>Le Monde de l’électricité</b> &nbsp;|&nbsp; <b>MIT Professional Education</b> <span lang="en">(Agentic &amp; Generative AI, in progress)</span><span lang="fr">(IA agentique et générative, en cours)</span> · Harvard Business School Online (AI) · EMBA · Lean Six Sigma</div>
   </div>
 </header>
+
+<section id="problems">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="eyebrow2"><span lang="en">Sounds familiar?</span><span lang="fr">Ça vous dit quelque chose?</span></div>
+      <h2><span lang="en">Four problems I solve for sales leaders</span><span lang="fr">Quatre problèmes que je règle pour les directions commerciales</span></h2>
+      <p class="sec-sub"><span lang="en">I lived them for 25 years on the sales side. Here is what I do about each one, with proof.</span><span lang="fr">Je les ai vécus pendant 25 ans du côté des ventes. Voici ce que je fais pour chacun, preuves à l’appui.</span></p>
+    </div></div>
+    <div class="pains">
+      <div class="pain reveal">
+        <div class="q"><span lang="en">Our prices leak and nobody can prove it.</span><span lang="fr">Nos prix fuient et personne ne peut le prouver.</span></div>
+        <p><span lang="en">Retailers break MAP, project discounts overlap, and every price increase is a guess.</span><span lang="fr">Des détaillants brisent le MAP, les escomptes se chevauchent et chaque hausse de prix est un pari.</span></p>
+        <div class="ans"><span lang="en"><b>What I build:</b> price monitoring with proof for every price, and one clear pricing architecture.</span><span lang="fr"><b>Ce que je bâtis :</b> une veille des prix avec preuve pour chaque prix, et une architecture de prix claire.</span></div>
+        <a class="lk" href="work.html#price-monitoring"><span lang="en">See the price app</span><span lang="fr">Voir l’app de prix</span> →</a>
+      </div>
+
+      <div class="pain reveal">
+        <div class="q"><span lang="en">Our budget is “last year + X%”.</span><span lang="fr">Notre budget, c’est « l’an dernier + X % ».</span></div>
+        <p><span lang="en">Nobody can defend the number in front of finance, and the inventory pays for it.</span><span lang="fr">Personne ne peut défendre le chiffre devant la finance, et ce sont les stocks qui écopent.</span></p>
+        <div class="ans"><span lang="en"><b>What I build:</b> forecasts tied to real drivers. One model cut annual error from 10.3% to 3.4%.</span><span lang="fr"><b>Ce que je bâtis :</b> des prévisions liées à de vrais facteurs. Un modèle a fait passer l’erreur annuelle de 10,3 % à 3,4 %.</span></div>
+        <a class="lk" href="work.html#demand-forecast"><span lang="en">See the forecast case</span><span lang="fr">Voir le cas de prévision</span> →</a>
+      </div>
+
+      <div class="pain reveal">
+        <div class="q"><span lang="en">We want AI. For what, at what cost?</span><span lang="fr">On veut de l’IA. Pour quoi, à quel coût?</span></div>
+        <p><span lang="en">Licences are bought, pilots multiply, and nobody knows what the bill or the payback will be.</span><span lang="fr">On achète des licences, les pilotes se multiplient et personne ne connaît la facture ni le rendement.</span></p>
+        <div class="ans"><span lang="en"><b>What I bring:</b> a need-first AI plan, a governance policy and a real cost model, before you spend.</span><span lang="fr"><b>Ce que j’apporte :</b> un plan IA parti du besoin, une politique de gouvernance et un vrai modèle de coûts, avant de dépenser.</span></div>
+        <a class="lk" lang="en" href="tokens-are-4-percent-en.html">Read: Tokens are 4% →</a><a class="lk" lang="fr" href="le-token-pese-4-pourcent-fr.html">Lire : Le token pèse 4 % →</a>
+      </div>
+
+      <div class="pain reveal">
+        <div class="q"><span lang="en">Every report gives a different number.</span><span lang="fr">Chaque rapport donne un chiffre différent.</span></div>
+        <p><span lang="en">Meetings are spent reconciling data instead of deciding, especially after acquisitions.</span><span lang="fr">Les réunions servent à réconcilier les données au lieu de décider, surtout après des acquisitions.</span></p>
+        <div class="ans"><span lang="en"><b>What I build:</b> one data model, one definition per KPI, and dashboards your team uses every week.</span><span lang="fr"><b>Ce que je bâtis :</b> un seul modèle de données, une définition par indicateur et des tableaux de bord utilisés chaque semaine.</span></div>
+        <a class="lk" href="work.html#powerbi"><span lang="en">See the BI turnaround</span><span lang="fr">Voir le redressement BI</span> →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="eyebrow2"><span lang="en">Services · fixed prices</span><span lang="fr">Services · prix fixes</span></div>
+      <h2><span lang="en">From messy data to tools your team actually uses</span><span lang="fr">Des données éparses aux outils que votre équipe utilise vraiment</span></h2>
+      <p class="sec-sub"><span lang="en">Three fixed-price entry points — learn, decide, then build.</span><span lang="fr">Trois points d’entrée à prix fixe — apprendre, décider, puis bâtir.</span></p>
+    </div></div>
+    <div class="offers">
+      <div class="offer reveal"><div class="num">01</div>
+        <h3><span lang="en">Train &amp; drive adoption</span><span lang="fr">Former et faire adopter</span></h3>
+        <div class="price"><span lang="en">from $900</span><span lang="fr">à partir de 900 $</span><small><span lang="en">fixed price</span><span lang="fr">prix fixe</span></small></div>
+        <p><span lang="en">Give your teams a common language on data and AI before any project: practical sessions built on your own tasks and tools.</span><span lang="fr">Donner à vos équipes un langage commun sur les données et l’IA avant tout projet : des séances pratiques bâties sur vos tâches et vos outils.</span></p>
+        <ul><li lang="en">2-hour express workshop · 90-min talk · half-day workshop</li><li lang="fr">Atelier express de 2 h · conférence de 90 min · atelier d’une demi-journée</li><li lang="en">Prompt guides by task</li><li lang="fr">Guides de requêtes par tâche</li><li lang="en">Simple AI usage policy</li><li lang="fr">Politique d’usage de l’IA simple</li></ul></div>
+      <div class="offer hot reveal"><div class="num">02</div><div class="ribbon"><span lang="en">Start here</span><span lang="fr">Commencez ici</span></div>
+        <h3><span lang="en">Diagnose &amp; 90-day plan</span><span lang="fr">Diagnostic et plan de 90 jours</span></h3>
+        <div class="price"><span lang="en">from $1,600</span><span lang="fr">à partir de 1 600 $</span><small><span lang="en">1 to 3 weeks</span><span lang="fr">1 à 3 semaines</span></small></div>
+        <p><span lang="en">Know exactly where to act. I listen to your team, analyze your real data (ERP, CRM, Excel) and rank opportunities by value and effort.</span><span lang="fr">Savoir exactement où agir. J’écoute vos équipes, j’analyse vos données réelles (ERP, CRM, Excel) et je classe les occasions selon la valeur et l’effort.</span></p>
+        <ul><li lang="en">3 to 5 ranked recommendations</li><li lang="fr">3 à 5 recommandations classées</li><li lang="en">90-day action plan + exec presentation</li><li lang="fr">Plan d’action de 90 jours + présentation à la direction</li><li lang="en">Guarantee: fewer than 3 useful ideas, 50% back</li><li lang="fr">Garantie : moins de 3 idées utiles, 50 % remboursé</li></ul></div>
+      <div class="offer reveal"><div class="num">03</div>
+        <h3><span lang="en">Build the tool</span><span lang="fr">Bâtir l’outil</span></h3>
+        <div class="price"><span lang="en">from $3,200</span><span lang="fr">à partir de 3 200 $</span><small><span lang="en">2 to 5 weeks</span><span lang="fr">2 à 5 semaines</span></small></div>
+        <p><span lang="en">One version of the numbers at every meeting: a documented data model and Power BI dashboards your team uses every week.</span><span lang="fr">Une seule version des chiffres à chaque réunion : un modèle de données documenté et des tableaux de bord Power BI utilisés chaque semaine.</span></p>
+        <ul><li lang="en">KPI workshop &amp; data dictionary</li><li lang="fr">Atelier des indicateurs et dictionnaire de données</li><li lang="en">1 to 3 dashboards, training, 30-day support</li><li lang="fr">1 à 3 tableaux de bord, formation, 30 jours de soutien</li><li lang="en">Documented, yours to keep</li><li lang="fr">Documenté, il vous appartient</li></ul></div>
+    </div>
+    <p class="offer-note reveal"><span lang="en">Same approach for every mandate: <b>Data → Decision → Action</b>. Fixed prices announced upfront, deliverables you own, no tool or vendor lock-in. Larger programs (full data architecture, AI roadmap and agents, change management) by custom proposal.</span><span lang="fr">La même approche pour chaque mandat : <b>Données → Décision → Action</b>. Prix fixes annoncés d’avance, livrables qui vous appartiennent, aucun outil ni fournisseur imposé. Les programmes plus vastes (architecture de données complète, feuille de route IA et agents, gestion du changement) font l’objet d’une proposition sur mesure.</span></p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head reveal"><div>
+      <div class="eyebrow2"><span lang="en">Selected results</span><span lang="fr">Résultats choisis</span></div>
+      <h2><span lang="en">Six cases, real screens, measurable outcomes</span><span lang="fr">Six cas, de vrais écrans, des résultats mesurables</span></h2>
+      <p class="sec-sub"><span lang="en">Client names and data are withheld; the method and the outcome are what matter.</span><span lang="fr">Les noms et les données des clients sont omis; ce qui compte, c’est la méthode et le résultat.</span></p>
+    </div><a class="demo-btn" href="work.html"><span lang="en">All 28 case studies →</span><span lang="fr">Les 28 études de cas →</span></a></div>
+    <div class="results">
+      <article class="res reveal">
+        <div class="top"><img src="img/price-monitor-exec-en.jpg" data-src-en="img/price-monitor-exec-en.jpg" data-src-fr="img/price-monitor-exec-fr.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="cat"><span lang="en">AI tool · Pricing</span><span lang="fr">Outil IA · Prix</span></div>
+          <h3><span lang="en">Price-monitoring app with proof for every price</span><span lang="fr">App de veille des prix avec preuve pour chaque prix</span></h3>
+          <p><span lang="en">Checking retailer prices against MAP was slow and always disputed. The app reads the prices, keeps the evidence and flags every violation.</span><span lang="fr">Vérifier les prix des détaillants face au MAP était lent et toujours contesté. L’app lit les prix, garde la preuve et signale chaque écart.</span></p>
+          <div class="win"><span lang="en"><b>1,060 prices</b> tracked across 12 retailers, <b>90 below-MAP alerts</b> with proof</span><span lang="fr"><b>1 060 prix</b> suivis chez 12 détaillants, <b>90 alertes sous le MAP</b> avec preuve</span></div>
+          <div class="acts"><a href="work.html#price-monitoring"><span lang="en">Full case</span><span lang="fr">Cas complet</span> →</a><a href="comparateur-prix-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Live demo</span><span lang="fr">Démo en direct</span></a></div>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <div class="top"><img src="img/demo-market-intelligence-en.jpg" data-src-en="img/demo-market-intelligence-en.jpg" data-src-fr="img/demo-market-intelligence-fr.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="cat"><span lang="en">Market intelligence · React</span><span lang="fr">Intelligence de marché · React</span></div>
+          <h3><span lang="en">A market-intelligence app built with AI in one working session</span><span lang="fr">Une app d’intelligence de marché bâtie avec l’IA en une séance de travail</span></h3>
+          <p><span lang="en">Sales had no single view of the market. Seven modules on public Canadian data, projections to 2030, and an opportunity report from a phone.</span><span lang="fr">Les ventes n’avaient aucune vue unifiée du marché. Sept modules sur des données publiques canadiennes, des projections jusqu’en 2030 et un rapport d’opportunités depuis un téléphone.</span></p>
+          <div class="win"><span lang="en"><b>Zero budget</b>, no server; became the basis of a phase 2 roadmap for the executive committee</span><span lang="fr"><b>Aucun budget</b>, aucun serveur; base d’une feuille de route phase 2 au comité de direction</span></div>
+          <div class="acts"><a href="work.html#market-intelligence"><span lang="en">Full case</span><span lang="fr">Cas complet</span> →</a><a href="market-intelligence-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Live demo</span><span lang="fr">Démo en direct</span></a></div>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <div class="top"><img src="img/rx-overview-en.jpg" data-src-en="img/rx-overview-en.jpg" data-src-fr="img/rx-overview-fr.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="cat"><span lang="en">Analytics · Prescriptive</span><span lang="fr">Analytique · Prescriptive</span></div>
+          <h3><span lang="en">From sales history to the next best action</span><span lang="fr">De l’historique de ventes à la prochaine action</span></h3>
+          <p><span lang="en">Reports described the past. This engine tells reps, buyers and category managers what to do next, and logs whether it worked.</span><span lang="fr">Les rapports décrivaient le passé. Ce moteur dit aux représentants, acheteurs et gestionnaires de catégorie quoi faire ensuite, et note si ça a fonctionné.</span></p>
+          <div class="win"><span lang="en"><b>44 predictive alerts</b>, <b>88 recommendations</b>, <b>12.5%</b> forecast error</span><span lang="fr"><b>44 alertes prédictives</b>, <b>88 recommandations</b>, <b>12,5 %</b> d’erreur de prévision</span></div>
+          <div class="acts"><a href="work.html#prescriptive"><span lang="en">Full case</span><span lang="fr">Cas complet</span> →</a></div>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <div class="top"><div class="big"><b><span lang="en">3.4%</span><span lang="fr">3,4 %</span></b><span lang="en">annual forecast error, vs 10.3% before</span><span lang="fr">d’erreur annuelle, contre 10,3 % avant</span></div></div>
+        <div class="body">
+          <div class="cat"><span lang="en">Forecasting · Python</span><span lang="fr">Prévision · Python</span></div>
+          <h3><span lang="en">Demand forecast for Quebec electrical and HVAC wholesalers</span><span lang="fr">Prévision de la demande des grossistes électriques et CVAC du Québec</span></h3>
+          <p><span lang="en">Seven methods tested on 37 out-of-sample forecasts with public StatCan and Bank of Canada data, and a 12-month outlook.</span><span lang="fr">Sept méthodes testées sur 37 prévisions hors échantillon avec les données publiques de Statistique Canada et de la Banque du Canada, et des perspectives sur 12 mois.</span></p>
+          <div class="win"><span lang="en">Annual error cut from <b>10.3%</b> to <b>3.4%</b></span><span lang="fr">Erreur annuelle réduite de <b>10,3 %</b> à <b>3,4 %</b></span></div>
+          <div class="acts"><a href="work.html#demand-forecast"><span lang="en">Full case</span><span lang="fr">Cas complet</span> →</a></div>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <div class="top"><div class="big"><b>10</b><span lang="en">sales reps trained, ready to use AI the next morning</span><span lang="fr">représentants formés, prêts à utiliser l’IA dès le lendemain</span></div></div>
+        <div class="body">
+          <div class="cat"><span lang="en">AI training · Adoption</span><span lang="fr">Formation IA · Adoption</span></div>
+          <h3><span lang="en">AI Sales Playbook: from AI basics to agents</span><span lang="fr">Sales Playbook IA : des bases de l’IA jusqu’aux agents</span></h3>
+          <p><span lang="en">A training program that took a sales team from AI basics to agents and automation, with a path for reps usable the next morning, a prompt library and a 30-day follow-up.</span><span lang="fr">Un programme de formation qui a mené une équipe de ventes des bases de l’IA jusqu’aux agents et à l’automatisation, avec un parcours pour représentants applicable dès le lendemain, une bibliothèque de requêtes et un suivi de 30 jours.</span></p>
+          <div class="win"><span lang="en"><b>10 reps trained</b>, <b>3 learning paths</b>, <b>127 slides</b> and a trainer manual</span><span lang="fr"><b>10 représentants formés</b>, <b>3 parcours</b>, <b>127 diapos</b> et un guide du formateur</span></div>
+          <div class="acts"><a href="work.html#ai-playbook"><span lang="en">Full case</span><span lang="fr">Cas complet</span> →</a></div>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <div class="top"><img src="img/ai-governance-deck-title.jpg" alt="" loading="lazy"></div>
+        <div class="body">
+          <div class="cat"><span lang="en">AI governance · Template</span><span lang="fr">Gouvernance IA · Gabarit</span></div>
+          <h3><span lang="en">AI governance framework and executive deck</span><span lang="fr">Cadre de gouvernance IA et présentation à la direction</span></h3>
+          <p><span lang="en">A reusable policy for manufacturing and distribution groups: principles, data-risk tiers, approvals, tool registry and department annexes.</span><span lang="fr">Une politique réutilisable pour les groupes manufacturiers et de distribution : principes, niveaux de risque des données, approbations, registre d’outils et annexes par service.</span></p>
+          <div class="win"><span lang="en"><b>5 principles</b>, <b>4 risk tiers</b>, <b>5 department annexes</b>; free template to download</span><span lang="fr"><b>5 principes</b>, <b>4 niveaux de risque</b>, <b>5 annexes</b>; gabarit gratuit à télécharger</span></div>
+          <div class="acts"><a href="work.html#ai-governance"><span lang="en">Full case</span><span lang="fr">Cas complet</span> →</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 
 <section id="live" class="live">
   <div class="wrap">
@@ -342,417 +544,6 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   </div>
 </section>
 
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow2"><span lang="en">27 case studies</span><span lang="fr">27 études de cas</span></div>
-        <h2><span lang="en">What I built — and what it changed</span><span lang="fr">Ce que j’ai bâti — et ce que ça a changé</span></h2>
-        <p class="sec-sub"><span lang="en">Each case: the business problem, what I built, and the result. Client data and company names are withheld — the method and the outcome are what matter.</span><span lang="fr">Pour chaque cas : le problème d’affaires, ce que j’ai bâti et le résultat. Les données clients et les noms d’entreprise sont omis — c’est la méthode et le résultat qui comptent.</span></p>
-      </div>
-      <div class="filters" id="filters">
-        <button class="chip on" data-f="all"><span lang="en">All</span><span lang="fr">Tout</span></button>
-        <button class="chip" data-f="tools"><span lang="en">AI tools &amp; apps</span><span lang="fr">Outils et apps IA</span></button>
-        <button class="chip" data-f="analytics"><span lang="en">Analytics &amp; BI</span><span lang="fr">Analytique et BI</span></button>
-        <button class="chip" data-f="pricing"><span lang="en">Pricing &amp; strategy</span><span lang="fr">Prix et stratégie</span></button>
-        <button class="chip" data-f="ai"><span lang="en">AI governance &amp; training</span><span lang="fr">Gouvernance et formation IA</span></button>
-      </div>
-    </div>
-
-    <div class="anon">🔒 <span lang="en">Real screens from tools I built, shown in English or French with the page. Organizations and distributors are replaced by letters (Organization A, Distributor B…); click any image to enlarge.</span><span lang="fr">Écrans réels des outils que j’ai bâtis, affichés en français ou en anglais selon la page. Organisations et distributeurs remplacés par des lettres (Organisation A, Distributeur B…) ; cliquez sur une image pour l’agrandir.</span></div>
-    <!-- FEATURED -->
-    <div class="featured" data-cat="tools analytics">
-      <div class="vis"><div class="shots" data-g="mi"><img src="img/mi-radar-en.jpg" data-src-en="img/mi-radar-en.jpg" data-src-fr="img/mi-radar-fr.jpg" alt="Market IQ — opportunity radar by branch" data-alt-en="Market IQ — opportunity radar by branch" data-alt-fr="Market IQ — radar d’opportunités par succursale" loading="lazy"><img src="img/mi-indicators-en.jpg" data-src-en="img/mi-indicators-en.jpg" data-src-fr="img/mi-indicators-fr.jpg" alt="Market indicators: housing starts, energy prices, rates" data-alt-en="Market indicators: housing starts, energy prices, rates" data-alt-fr="Indicateurs de marché : mises en chantier, prix de l’énergie, taux" loading="lazy"><img src="img/mi-competitive-en.jpg" data-src-en="img/mi-competitive-en.jpg" data-src-fr="img/mi-competitive-fr.jpg" alt="Competitive intelligence: share by brand" data-alt-en="Competitive intelligence: share by brand" data-alt-fr="Intelligence concurrentielle : parts par marque" loading="lazy"><img src="img/mi-accounts-en.jpg" data-src-en="img/mi-accounts-en.jpg" data-src-fr="img/mi-accounts-fr.jpg" alt="Key-account penetration and wallet share" data-alt-en="Key-account penetration and wallet share" data-alt-fr="Pénétration des comptes clés et part du portefeuille" loading="lazy"><img src="img/mi-market-en.jpg" data-src-en="img/mi-market-en.jpg" data-src-fr="img/mi-market-fr.jpg" alt="Market sizing by province" data-alt-en="Market sizing by province" data-alt-fr="Taille du marché par province" loading="lazy"></div></div>
-      <div class="txt">
-        <span class="tag-feat"><span lang="en">Featured · live demo</span><span lang="fr">En vedette · démo en direct</span></span>
-        <h3><span lang="en">A market-intelligence app for HVAC sales, built with AI in one working session</span><span lang="fr">Une app d’intelligence de marché pour les ventes CVAC, bâtie avec l’IA en une séance de travail</span></h3>
-        <p><span lang="en">Sales teams had no single view of the market. I designed and built a 7-module app (macro indicators, market sizing, HVAC, opportunities, competition, key accounts, methodology) anchored on public Canadian data (CMHC, StatCan, HRAI, NRCan), with year-by-year projections to 2030 and a 60-second PDF opportunity report from a phone.</span><span lang="fr">Les ventes n’avaient aucune vue unifiée du marché. J’ai conçu et bâti une app à 7 modules (indicateurs macro, taille du marché, CVAC, opportunités, concurrence, comptes clés, méthodologie), ancrée sur des données publiques canadiennes (SCHL, StatCan, HRAI, RNCan), avec projections jusqu’en 2030 et un rapport PDF d’opportunités généré en 60 secondes depuis un téléphone.</span></p>
-        <dl>
-          <dt lang="en">Outcome</dt><dt lang="fr">Résultat</dt>
-          <dd lang="en">Working prototype with zero budget, no server, no subscription — the basis for a phase 2 roadmap presented to the executive committee.</dd>
-          <dd lang="fr">Prototype fonctionnel sans budget, sans serveur ni abonnement — base d’une feuille de route phase 2 présentée au comité de direction.</dd>
-        </dl>
-        <div class="tags"><span>React</span><span>Generative AI</span><span>Market sizing</span><span>Public data</span><span>PWA</span></div>
-        <div class="proof"><span><span lang="en">7 modules</span><span lang="fr">7 modules</span></span><span><span lang="en">8 macro indicators</span><span lang="fr">8 indicateurs macro</span></span><span><span lang="en">PDF report in 60 s</span><span lang="fr">Rapport PDF en 60 s</span></span></div>
-        <a class="demo-btn" href="market-intelligence-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
-      </div>
-    </div>
-
-    <div class="grid" id="grid">
-
-      <!-- 22 Discord AI agent (MIT course project) -->
-      <article class="card" data-cat="tools ai">
-        <div class="shots" data-g="discord"><img src="img/discord-agent-ask.jpg" data-src-en="img/discord-agent-ask.jpg" data-src-fr="img/discord-agent-ask.jpg" alt="!ask: product question answered with list prices and hand-off to a sales rep" data-alt-en="!ask: product question answered with list prices and hand-off to a sales rep" data-alt-fr="!ask : question produit avec prix de liste et renvoi à un représentant" loading="lazy"><img src="img/discord-agent-market.jpg" data-src-en="img/discord-agent-market.jpg" data-src-fr="img/discord-agent-market.jpg" alt="!market: request and start of the market analysis" data-alt-en="!market: request and start of the market analysis" data-alt-fr="!market : demande et début de l’analyse de marché" loading="lazy"><img src="img/discord-agent-sources.jpg" data-src-en="img/discord-agent-sources.jpg" data-src-fr="img/discord-agent-sources.jpg" alt="!market: key facts with source links" data-alt-en="!market: key facts with source links" data-alt-fr="!market : faits clés avec liens vers les sources" loading="lazy"><img src="img/discord-agent-errors.jpg" data-src-en="img/discord-agent-errors.jpg" data-src-fr="img/discord-agent-errors.jpg" alt="Test log: error messages from the free AI service before a successful answer" data-alt-en="Test log: error messages from the free AI service before a successful answer" data-alt-fr="Tests : messages d’erreur du service IA gratuit avant une réponse réussie" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI agents · Prototype · MIT course project</span><span lang="fr">Agents IA · Prototype · Projet de cours MIT</span></div>
-        <h3><span lang="en">A Discord AI agent that answers product questions and drafts market briefs</span><span lang="fr">Un agent IA sur Discord qui répond aux questions produits et prépare des analyses de marché</span></h3>
-        <p><span lang="en">Sales teams answer the same product and price questions every day, and managers rarely have time to put together a market brief. As a project for my MIT Professional Education program, I built Jay AI agent, a Discord bot with two commands. <b>!ask</b> answers product and list-price questions and refers discounts, contract pricing, safety and compatibility questions to a sales rep. <b>!market</b> returns a market analysis in a fixed format: summary, key facts with sources, opportunities, risks and points to verify.</span><span lang="fr">Les équipes de ventes répondent chaque jour aux mêmes questions sur les produits et les prix, et les gestionnaires ont rarement le temps de préparer une analyse de marché. Dans le cadre de mon programme MIT Professional Education, j’ai bâti Jay AI agent, un bot Discord avec deux commandes. <b>!ask</b> répond aux questions sur les produits et les prix de liste, et renvoie les questions d’escompte, de prix contractuels, de sécurité et de compatibilité à un représentant. <b>!market</b> produit une analyse de marché selon un format fixe : sommaire, faits clés avec sources, opportunités, risques et points à vérifier.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">A Python bot using the OpenAI library connected to OpenRouter free models, with no paid AI subscription. Tested in two channels: product questions in one, management analysis in the other.</dd>
-          <dd lang="fr">Un bot Python qui utilise la librairie OpenAI branchée sur les modèles gratuits d’OpenRouter, sans abonnement IA payant. Testé dans deux canaux : questions produits dans l’un, analyse pour la direction dans l’autre.</dd>
-          <dt lang="en">What testing showed</dt><dt lang="fr">Ce que les tests ont montré</dt>
-          <dd lang="en">The bot answered 2 of 6 requests; three ended with an error message and one got no reply. For real use, it needs a reliable paid model, and a person must still check prices and sources.</dd>
-          <dd lang="fr">Le bot a répondu à 2 demandes sur 6 ; trois se sont terminées par un message d’erreur et une est restée sans réponse. Pour un usage réel, il faut un modèle payant fiable, et une personne doit encore valider les prix et les sources.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">2 agents in 1 bot</span><span lang="fr">2 agents dans 1 bot</span></span><span><span lang="en">Free AI models</span><span lang="fr">Modèles IA gratuits</span></span><span><span lang="en">Hand-off to a sales rep</span><span lang="fr">Renvoi à un représentant</span></span></div>
-        <div class="tags"><span>Python</span><span>Discord</span><span>OpenRouter</span><span>Agentic AI</span><span>Prompt design</span></div>
-      </article>
-
-      <!-- 23 AI agent cost simulator -->
-      <article class="card" data-cat="ai tools">
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI agents · Budgeting tool</span><span lang="fr">Agents IA · Outil budgétaire</span></div>
-        <h3><span lang="en">What will an AI agent really cost? A simulator from idea to payback</span><span lang="fr">Combien coûtera vraiment un agent IA ? Un simulateur, de l’idée à la rentabilité</span></h3>
-        <p><span lang="en">The first question every executive asks about a chatbot or an AI agent is “how much?” — and most answers stop at the subscription price. I built a simulator that adds up the whole picture: model usage by token, platform fees, web search, hosting, consulting hours, internal time, training and contingency, then sets it against the time the tool gives back.</span><span lang="fr">La première question d’un dirigeant devant un chatbot ou un agent IA, c’est « combien ? » — et la plupart des réponses s’arrêtent au prix de l’abonnement. J’ai bâti un simulateur qui additionne tout : l’usage du modèle au jeton, les frais de plateforme, la recherche web, l’hébergement, les heures de consultant, le temps interne, la formation et la contingence, puis compare le tout au temps que l’outil fait gagner.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Excel simulator with four side-by-side scenarios (free prototype, small business, mid-size, large enterprise), drop-down lists of AI models and platforms (code, n8n, Botpress, Copilot Studio…), a price sheet with dated sources, and results for one-time cost, monthly cost, cost per question, payback period and 3-year ROI.</dd>
-          <dd lang="fr">Simulateur Excel à quatre scénarios côte à côte (prototype gratuit, PME, moyenne et grande entreprise), listes déroulantes de modèles d’IA et de plateformes (code, n8n, Botpress, Copilot Studio…), onglet de prix avec sources datées, et résultats : coût initial, coût mensuel, coût par question, délai de récupération et ROI sur 3 ans.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">4 scenarios</span><span lang="fr">4 scénarios</span></span><span><span lang="en">Cost per question</span><span lang="fr">Coût par question</span></span><span><span lang="en">Payback &amp; 3-year ROI</span><span lang="fr">Récupération et ROI 3 ans</span></span></div>
-        <div class="tags"><span>Excel</span><span>Agentic AI</span><span>TCO</span><span>Business case</span></div>
-      </article>
-
-      <!-- 15 AI use-case prioritization toolkit (downloadable) -->
-      <article class="card" data-cat="ai tools">
-        <div class="shots" data-g="aitoolkit"><img src="img/tool-ai-priority-dashboard.jpg" data-src-en="img/tool-ai-priority-dashboard.jpg" data-src-fr="img/tool-ai-priority-dashboard-fr.jpg" alt="Priority dashboard: top 10 AI use cases, scores by horizon, value-vs-effort matrix" data-alt-en="Priority dashboard: top 10 AI use cases, scores by horizon, value-vs-effort matrix" data-alt-fr="Tableau de bord : 10 cas IA prioritaires, scores par horizon, matrice valeur-effort" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI strategy · Downloadable tool · EN / FR</span><span lang="fr">Stratégie IA · Outil téléchargeable · FR / EN</span></div>
-        <h3><span lang="en">Which AI use cases first? A scoring toolkit for B2B sales teams</span><span lang="fr">Par quels cas IA commencer ? Une grille de priorisation pour les équipes de ventes B2B</span></h3>
-        <p><span lang="en">Sales leaders are flooded with AI tools but have no way to decide what to deploy first, for which role, and with which controls. I built a catalog of 34 AI use cases for field reps and sales leadership, rated on five weighted criteria (impact, feasibility, data readiness, adoption, risk control) with an automatic ranking.</span><span lang="fr">Les directions des ventes sont submergées d’outils IA sans méthode pour décider quoi déployer d’abord, pour quel rôle et avec quels contrôles. J’ai bâti un catalogue de 34 cas d’usage IA (représentants terrain et direction), notés sur cinq critères pondérés (impact, faisabilité, données, adoption, maîtrise du risque), avec un classement automatique.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Excel toolkit: priority dashboard with charts and a value-vs-effort matrix, editable weights, rep-vs-manager time savings, 18-month roadmap with pass criteria, KPI framework and human-in-the-loop governance.</dd>
-          <dd lang="fr">Boîte à outils Excel : tableau de bord avec graphiques et matrice valeur-effort, pondérations modifiables, temps libéré représentant vs directeur, feuille de route de 18 mois avec critères de passage, cadre de KPI et gouvernance avec contrôle humain.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">34 use cases</span><span lang="fr">34 cas d’usage</span></span><span><span lang="en">5 weighted criteria</span><span lang="fr">5 critères pondérés</span></span><span><span lang="en">18-month roadmap</span><span lang="fr">Feuille de route 18 mois</span></span></div>
-        <div class="tags"><span>Excel</span><span>Scoring model</span><span>AI strategy</span><span>Governance</span></div>
-        <a class="demo-btn" lang="en" href="downloads/AI_Sales_UseCase_Prioritization_Toolkit_DEMO.xlsx" download>⬇ Download the toolkit (English)</a>
-        <a class="demo-btn" lang="fr" href="downloads/AI_Sales_UseCase_Prioritization_Toolkit_DEMO_FR.xlsx" download>⬇ Télécharger l’outil (français)</a>
-      </article>
-
-      <!-- 16 Sales execution & profit management playbook (downloadable) -->
-      <article class="card" data-cat="pricing tools">
-        <div class="shots" data-g="pev"><img src="img/tool-sales-execution-plan.jpg" data-src-en="img/tool-sales-execution-plan.jpg" data-src-fr="img/tool-sales-execution-plan-fr.jpg" alt="Sales execution plan with live attainment and status" data-alt-en="Sales execution plan with live attainment and status" data-alt-fr="Plan d’exécution des ventes avec atteinte et statut en temps réel" loading="lazy"><img src="img/tool-account-segmentation.jpg" data-src-en="img/tool-account-segmentation.jpg" data-src-fr="img/tool-account-segmentation-fr.jpg" alt="Account segmentation: Maintain, Grow, Investigate, Divest" data-alt-en="Account segmentation: Maintain, Grow, Investigate, Divest" data-alt-fr="Segmentation des comptes : Maintenir, Croître, Investiguer, Désinvestir" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Sales execution · Downloadable tool · EN / FR</span><span lang="fr">Exécution des ventes · Outil téléchargeable · FR / EN</span></div>
-        <h3><span lang="en">From sales strategy to weekly execution — and protected margin</span><span lang="fr">De la stratégie commerciale à l’exécution hebdomadaire — en protégeant la marge</span></h3>
-        <p><span lang="en">Sales plans live in a deck; reps don’t know what to do this week, and discounts are granted without checking whether they pay back. This playbook turns strategy into a one-page execution plan and a margin discipline — generalized from the framework I used leading B2B distribution sales teams.</span><span lang="fr">Le plan de ventes reste dans une présentation ; les représentants ne savent pas quoi faire cette semaine et les rabais sont accordés sans vérifier qu’ils rapportent. Ce playbook transforme la stratégie en plan d’exécution d’une page et en discipline de marge — généralisé à partir du cadre que j’utilisais à la tête d’équipes de ventes en distribution B2B.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Execution plan (what / who / how / when / KPI) with live status and chart; account segmentation by formula with visit cadence; return-on-customer-investment calculator; three-lever profit framework; call-planning checklist.</dd>
-          <dd lang="fr">Plan d’exécution (quoi / qui / comment / quand / KPI) avec statut et graphique en temps réel ; segmentation des comptes par formule avec cadence de visites ; calculateur de rendement des investissements clients ; cadre de profit en trois leviers ; liste de préparation de visite.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">5 tools in 1</span><span lang="fr">5 outils en 1</span></span><span><span lang="en">4 account segments</span><span lang="fr">4 segments de comptes</span></span><span><span lang="en">ROI per rebate</span><span lang="fr">Rendement par rabais</span></span></div>
-        <div class="tags"><span>Excel</span><span>Sales ops</span><span>Segmentation</span><span>Margin</span></div>
-        <a class="demo-btn" lang="en" href="downloads/Sales_Execution_Profit_Management_Playbook_DEMO.xlsx" download>⬇ Download the playbook (English)</a>
-        <a class="demo-btn" lang="fr" href="downloads/Sales_Execution_Profit_Management_Playbook_DEMO_FR.xlsx" download>⬇ Télécharger le guide (français)</a>
-      </article>
-
-      <!-- 17 Seasonal forecast model (downloadable) -->
-      <article class="card" data-cat="analytics tools">
-        <div class="shots" data-g="seasonal"><img src="img/tool-forecast-summary.jpg" data-src-en="img/tool-forecast-summary.jpg" data-src-fr="img/tool-forecast-summary-fr.jpg" alt="Forecast summary: KPI tiles, history, fitted model and next-year forecast" data-alt-en="Forecast summary: KPI tiles, history, fitted model and next-year forecast" data-alt-fr="Sommaire de prévision : indicateurs, historique, modèle ajusté et prévision de l’an prochain" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Forecasting · Downloadable tool · EN / FR</span><span lang="fr">Prévision · Outil téléchargeable · FR / EN</span></div>
-        <h3><span lang="en">A seasonal forecast finance can audit — no black box</span><span lang="fr">Une prévision saisonnière que la finance peut auditer — sans boîte noire</span></h3>
-        <p><span lang="en">Budgets for seasonal product families are often “last year + X%”, ignoring seasonality and trend — and nobody can explain the number. This model decomposes the history step by step in plain Excel formulas, so a sales director can defend every figure in front of finance.</span><span lang="fr">Les budgets des familles de produits saisonnières se font souvent à « l’an dernier + X % », sans saisonnalité ni tendance — et personne ne peut expliquer le chiffre. Ce modèle décompose l’historique étape par étape en formules Excel transparentes, pour qu’un directeur des ventes puisse défendre chaque chiffre devant la finance.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Centered moving averages, seasonal indices, trend regression, forecast = trend × seasonality, accuracy by MAPE, market-driver scenario lever, forecast bands and a summary dashboard. Complements the driver-based budget model in this portfolio.</dd>
-          <dd lang="fr">Moyennes mobiles centrées, indices saisonniers, régression de tendance, prévision = tendance × saisonnalité, précision par MAPE, levier de scénario de marché, bandes de prévision et tableau de bord. Complète le modèle budgétaire par facteurs de ce portfolio.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">24-quarter history</span><span lang="fr">Historique de 24 trimestres</span></span><span><span lang="en">97% in-sample accuracy (synthetic data)</span><span lang="fr">97 % de précision (données synthétiques)</span></span></div>
-        <div class="tags"><span>Excel</span><span>Time series</span><span>Regression</span><span>Budget</span></div>
-        <a class="demo-btn" lang="en" href="downloads/Seasonal_Sales_Forecast_Model_DEMO.xlsx" download>⬇ Download the model (English)</a>
-        <a class="demo-btn" lang="fr" href="downloads/Seasonal_Sales_Forecast_Model_DEMO_FR.xlsx" download>⬇ Télécharger le modèle (français)</a>
-      </article>
-
-      <!-- 24 Python SARIMA forecast (2023) -->
-      <article class="card" data-cat="analytics">
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Machine learning · Python · 2023</span><span lang="fr">Apprentissage automatique · Python · 2023</span></div>
-        <h3><span lang="en">Machine-learning sales forecast by product family — coded in 2023</span><span lang="fr">Prévision des ventes par famille de produits en apprentissage automatique — codée en 2023</span></h3>
-        <p><span lang="en">Before generative AI made it easy, I wanted to know whether a statistical model could beat “last year + X%” for seasonal heating products. I wrote a Python forecasting pipeline that, for any product family, tests every seasonal ARIMA combination, keeps the best one and projects the coming months with a confidence band.</span><span lang="fr">Avant que l’IA générative rende la chose facile, je voulais savoir si un modèle statistique pouvait battre « l’an dernier + X % » pour des produits de chauffage saisonniers. J’ai écrit en Python une chaîne de prévision qui, pour n’importe quelle famille de produits, teste toutes les combinaisons ARIMA saisonnières, garde la meilleure et projette les mois à venir avec une fourchette de confiance.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Notebook and script (pandas, statsmodels): monthly sales by product family, seasonal decomposition, SARIMA grid search by AIC, one-step-ahead back-test with RMSE, forecast with confidence interval exported to Excel for the budget team.</dd>
-          <dd lang="fr">Carnet et script (pandas, statsmodels) : ventes mensuelles par famille, décomposition saisonnière, recherche SARIMA par AIC, test rétrospectif avec RMSE, prévision avec intervalle de confiance exportée dans Excel pour l’équipe budgétaire.</dd>
-          <dt lang="en">Why it matters</dt><dt lang="fr">Pourquoi c’est important</dt>
-          <dd lang="en">It is the starting point of the seasonal and driver-based models in this portfolio: same question, now answered in tools a sales director can audit.</dd>
-          <dd lang="fr">C’est le point de départ des modèles saisonniers et par facteurs de ce portfolio : la même question, maintenant traitée dans des outils qu’un directeur des ventes peut auditer.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">SARIMA + AIC search</span><span lang="fr">SARIMA + recherche AIC</span></span><span><span lang="en">Any product family</span><span lang="fr">Toute famille de produits</span></span><span><span lang="en">Confidence band</span><span lang="fr">Fourchette de confiance</span></span></div>
-        <div class="tags"><span>Python</span><span>statsmodels</span><span>Time series</span><span>Machine learning</span></div>
-      </article>
-      <!-- 18 Sales talent development toolkit (downloadable, EN/FR) -->
-      <article class="card" data-cat="tools">
-        <div class="shots" data-g="talent"><img src="img/tool-talent-competency-en.jpg" data-src-en="img/tool-talent-competency-en.jpg" data-src-fr="img/tool-talent-competency-fr.jpg" alt="Competency tracker with team radar, Q1 vs Q3" data-alt-en="Competency tracker with team radar, Q1 vs Q3" data-alt-fr="Suivi des compétences avec radar d’équipe, T1 vs T3" loading="lazy"><img src="img/tool-talent-coaching-en.jpg" data-src-en="img/tool-talent-coaching-en.jpg" data-src-fr="img/tool-talent-coaching-fr.jpg" alt="Coaching plan generated from the latest ratings" data-alt-en="Coaching plan generated from the latest ratings" data-alt-fr="Plan de coaching généré à partir des dernières notes" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Sales coaching · Downloadable tool · EN / FR</span><span lang="fr">Coaching des ventes · Outil téléchargeable · FR / EN</span></div>
-        <h3><span lang="en">Coaching reps on facts, not impressions</span><span lang="fr">Coacher les représentants sur des faits, pas des impressions</span></h3>
-        <p><span lang="en">Rep coaching is often a quick chat after a visit, with nothing written down and no follow-up. This toolkit turns each joint visit into a scored observation, tracks eight selling competencies quarter by quarter, and generates each rep’s three coaching priorities — then builds a leader’s development plan with the 70-20-10 rule.</span><span lang="fr">Le coaching des représentants se résume souvent à une discussion après une visite, sans trace ni suivi. Cette trousse transforme chaque visite conjointe en observation notée, suit huit compétences de vente trimestre après trimestre et génère les trois priorités de coaching de chaque représentant — puis bâtit le plan de développement d’un gestionnaire selon la règle 70-20-10.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Call scorecard by phase with chart; competency tracker with team radar; automatic coaching plan (three weakest competencies + actions); IDP with Stop / Start / Continue matrix and 70-20-10 mix check. Rebuilt from the tools I used as a sales director.</dd>
-          <dd lang="fr">Grille d’observation par phase avec graphique; suivi des compétences avec radar d’équipe; plan de coaching automatique (trois compétences les plus faibles + actions); PDI avec matrice Cesser / Commencer / Continuer et contrôle de la répartition 70-20-10. Reconstruit à partir des outils que j’utilisais comme directeur des ventes.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">8 competencies</span><span lang="fr">8 compétences</span></span><span><span lang="en">Auto coaching plan</span><span lang="fr">Plan de coaching auto</span></span><span>70-20-10</span></div>
-        <div class="tags"><span>Excel</span><span>Coaching</span><span>Sales enablement</span><span>Leadership</span></div>
-        <a class="demo-btn" lang="en" href="downloads/Sales_Talent_Development_Toolkit_DEMO_EN.xlsx" download>⬇ Download the toolkit (English)</a>
-        <a class="demo-btn" lang="fr" href="downloads/Sales_Talent_Development_Toolkit_DEMO_FR.xlsx" download>⬇ Télécharger l’outil (français)</a>
-      </article>
-
-      <!-- 19 Commercial KPI cockpit (downloadable, EN/FR) -->
-      <article class="card" data-cat="analytics tools">
-        <div class="shots" data-g="kpi"><img src="img/tool-kpi-cockpit-en.jpg" data-src-en="img/tool-kpi-cockpit-en.jpg" data-src-fr="img/tool-kpi-cockpit-fr.jpg" alt="Commercial KPI dashboard: tiles, channel alerts, monthly sales vs last year, margin vs target" data-alt-en="Commercial KPI dashboard: tiles, channel alerts, monthly sales vs last year, margin vs target" data-alt-fr="Tableau de bord commercial : tuiles, alertes par canal, ventes mensuelles vs an dernier, marge vs cible" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Sales KPIs · Downloadable tool · EN / FR</span><span lang="fr">KPI de ventes · Outil téléchargeable · FR / EN</span></div>
-        <h3><span lang="en">One monthly page for the sales leadership team</span><span lang="fr">Une page mensuelle pour la direction des ventes</span></h3>
-        <p><span lang="en">Monthly sales meetings drown in exports. This cockpit answers four questions on one page: are we growing vs last year, where, are we protecting margin, and is the cost of selling under control — plus whether lost customers are coming back.</span><span lang="fr">Les réunions de ventes mensuelles se noient dans les exports. Ce tableau de bord répond à quatre questions sur une page : croissons-nous par rapport à l’an dernier, où, protégeons-nous la marge, et le coût de vente est-il maîtrisé — en plus de suivre le retour des clients perdus.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">KPI tiles with status vs targets, channel table with automatic alerts, three charts (monthly sales TY vs LY, YTD by channel, margin vs target), win-back tracker with recovery status. Change one cell to move the period. Rebuilt from the monthly KPI file I ran as national sales director.</dd>
-          <dd lang="fr">Tuiles d’indicateurs avec statut vs cibles, tableau par canal avec alertes automatiques, trois graphiques (ventes mensuelles AC vs AP, cumul par canal, marge vs cible), suivi de reconquête avec statut de récupération. Une seule cellule change la période. Reconstruit à partir du fichier de KPI mensuel que je pilotais comme directeur national des ventes.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">6 KPI tiles</span><span lang="fr">6 tuiles d’indicateurs</span></span><span><span lang="en">Channel alerts</span><span lang="fr">Alertes par canal</span></span><span><span lang="en">Win-back tracker</span><span lang="fr">Suivi de reconquête</span></span></div>
-        <div class="tags"><span>Excel</span><span>KPI</span><span>Dashboard</span><span>Sales ops</span></div>
-        <a class="demo-btn" lang="en" href="downloads/Commercial_KPI_Cockpit_DEMO_EN.xlsx" download>⬇ Download the cockpit (English)</a>
-        <a class="demo-btn" lang="fr" href="downloads/Commercial_KPI_Cockpit_DEMO_FR.xlsx" download>⬇ Télécharger le tableau de bord (français)</a>
-      </article>
-
-
-
-      <!-- 1 Price crawler -->
-      <article class="card" data-cat="tools pricing">
-        <div class="shots" data-g="price"><img src="img/price-monitor-exec-en.jpg" data-src-en="img/price-monitor-exec-en.jpg" data-src-fr="img/price-monitor-exec-fr.jpg" alt="Executive view: KPIs and retailer ranking vs MAP" data-alt-en="Executive view: KPIs and retailer ranking vs MAP" data-alt-fr="Vue Direction : indicateurs et classement des bannières vs MAP" loading="lazy"><img src="img/price-monitor-actions-en.jpg" data-src-en="img/price-monitor-actions-en.jpg" data-src-fr="img/price-monitor-actions-fr.jpg" alt="Action list: prices below MAP, with proof link" data-alt-en="Action list: prices below MAP, with proof link" data-alt-fr="Liste d’action : prix sous le MAP, avec lien de preuve" loading="lazy"><img src="img/price-monitor-field-en.jpg" data-src-en="img/price-monitor-field-en.jpg" data-src-fr="img/price-monitor-field-fr.jpg" alt="Field view: price by SKU and retailer, with proof" data-alt-en="Field view: price by SKU and retailer, with proof" data-alt-fr="Vue Terrain : prix par SKU et par bannière, avec preuve" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">AI tool · Pricing</span><span lang="fr">Outil IA · Prix</span></div>
-        <h3><span lang="en">Retail price-monitoring app with proof for every price</span><span lang="fr">App de veille des prix en ligne, avec preuve pour chaque prix</span></h3>
-        <p><span lang="en">Manually checking retailer prices against minimum advertised price (MAP) was slow and disputed. I built a web app that reads prices on retailer sites, keeps the URL, timestamp and page extract as evidence, and flags violations.</span><span lang="fr">Vérifier à la main les prix des détaillants face au prix minimum annoncé (MAP) était lent et contesté. J’ai bâti une app web qui lit les prix sur les sites des détaillants, conserve l’URL, l’heure et un extrait de page comme preuve, et signale les écarts.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Field view + executive view (6 KPIs, retailer ranking, below-MAP action list), double-read rules for outliers, polite crawling, Excel export, automated tests; deployable on ~15 workstations or in the cloud (Docker).</dd>
-          <dd lang="fr">Vue terrain + vue direction (6 indicateurs, classement des bannières, liste d’action sous le MAP), double lecture des valeurs aberrantes, collecte respectueuse des sites, export Excel, tests automatisés ; déployable sur ~15 postes ou en nuage (Docker).</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">1,060 prices tracked</span><span lang="fr">1 060 prix suivis</span></span><span><span lang="en">12 retailers</span><span lang="fr">12 détaillants</span></span><span><span lang="en">90 below-MAP alerts</span><span lang="fr">90 alertes sous le MAP</span></span></div>
-        <div class="tags"><span>Python</span><span>Flask</span><span>Docker</span><span>Web scraping</span><span>MAP</span></div>
-        <a class="demo-btn" href="comparateur-prix-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
-      </article>
-
-      <!-- 2 Prescriptive -->
-      <article class="card" data-cat="analytics tools">
-        <div class="shots" data-g="rx"><img src="img/rx-overview-en.jpg" data-src-en="img/rx-overview-en.jpg" data-src-fr="img/rx-overview-fr.jpg" alt="Pilot dashboard: alerts, risks, attachment, forecast" data-alt-en="Pilot dashboard: alerts, risks, attachment, forecast" data-alt-fr="Tableau de bord pilote : alertes, risques, attachement, prévision" loading="lazy"><img src="img/rx-score-en.jpg" data-src-en="img/rx-score-en.jpg" data-src-fr="img/rx-score-fr.jpg" alt="Predictive score: probability an account drops" data-alt-en="Predictive score: probability an account drops" data-alt-fr="Score prédictif : probabilité qu’un compte décroche" loading="lazy"><img src="img/rx-recommendations-en.jpg" data-src-en="img/rx-recommendations-en.jpg" data-src-fr="img/rx-recommendations-fr.jpg" alt="Role-based recommendations with confidence" data-alt-en="Role-based recommendations with confidence" data-alt-fr="Recommandations par rôle, avec niveau de confiance" loading="lazy"><img src="img/rx-forecast-en.jpg" data-src-en="img/rx-forecast-en.jpg" data-src-fr="img/rx-forecast-fr.jpg" alt="Winter forecast with 80% range" data-alt-en="Winter forecast with 80% range" data-alt-fr="Prévision d’hiver avec fourchette à 80 %" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">Analytics · Prescriptive</span><span lang="fr">Analytique · Prescriptive</span></div>
-        <h3><span lang="en">Prescriptive analytics engine: from sales history to next best action</span><span lang="fr">Moteur d’analytique prescriptive : de l’historique de ventes à la prochaine action</span></h3>
-        <p><span lang="en">Reports described the past; nobody told reps, buyers or category managers what to do next. I designed a single engine combining descriptive, predictive and prescriptive layers with market signals (degree-days, housing starts, incentives, competitor prices).</span><span lang="fr">Les rapports décrivaient le passé ; personne ne disait aux représentants, acheteurs ou gestionnaires de catégorie quoi faire ensuite. J’ai conçu un moteur unique qui combine descriptif, prédictif et prescriptif avec des signaux de marché (degrés-jours, mises en chantier, subventions, prix concurrents).</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Python engine (v0.1 → v0.2), retrospective back-test, churn-risk module, role-based recommendations, pilot dashboards for 3 user profiles and a closed-loop decision log (accepted / refused / measured).</dd>
-          <dd lang="fr">Moteur Python (v0.1 → v0.2), test rétrospectif, module de risque d’attrition, recommandations par rôle, tableaux de bord pilotes pour 3 profils et journal de décisions en boucle fermée (acceptée / refusée / mesurée).</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">44 predictive alerts</span><span lang="fr">44 alertes prédictives</span></span><span><span lang="en">88 recommendations</span><span lang="fr">88 recommandations</span></span><span><span lang="en">12.5% forecast error</span><span lang="fr">12,5 % d’erreur de prévision</span></span></div>
-        <div class="tags"><span>Python</span><span>Forecasting</span><span>Churn</span><span>Decision log</span></div>
-      </article>
-
-      <!-- 3 Power BI governance -->
-      <article class="card" data-cat="analytics">
-        <div class="cat"><span lang="en">BI · Data governance</span><span lang="fr">BI · Gouvernance des données</span></div>
-        <h3><span lang="en">Power BI turnaround plan for a group growing by acquisitions</span><span lang="fr">Plan de redressement Power BI pour un groupe en croissance par acquisitions</span></h3>
-        <p><span lang="en">Each acquired site reported its own numbers; committees spent time reconciling instead of deciding. I audited the reporting landscape and proposed one central data model with a single definition per KPI, deployed in waves alongside existing reports.</span><span lang="fr">Chaque site acquis produisait ses propres chiffres ; les comités réconciliaient au lieu de décider. J’ai audité l’environnement de rapports et proposé un modèle central avec une définition unique par KPI, déployé par vagues en parallèle des rapports actuels.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Architecture diagnostic, A3 project charter, customer master-data cleansing (impact report vs ERP), unassigned-active-accounts analysis, 20-slide executive deck.</dd>
-          <dd lang="fr">Diagnostic d’architecture, charte A3, nettoyage des données maîtres clients (rapport d’impact vs ERP), analyse des clients actifs non assignés, présentation de 20 diapos à la direction.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">1 KPI dictionary</span><span lang="fr">1 dictionnaire de KPI</span></span><span><span lang="en">A3 charter</span><span lang="fr">Charte A3</span></span><span><span lang="en">Exec plan</span><span lang="fr">Plan à la direction</span></span></div>
-        <div class="tags"><span>Power BI</span><span>Master data</span><span>KPI dictionary</span><span>A3</span></div>
-      </article>
-
-      <!-- 4 Rebate harmonization -->
-      <article class="card" data-cat="pricing analytics">
-        <div class="cat"><span lang="en">Commercial strategy · M&amp;A</span><span lang="fr">Stratégie commerciale · Fusion</span></div>
-        <h3><span lang="en">Harmonizing two brands’ distributor rebate programs after a merger</span><span lang="fr">Harmoniser les programmes de rabais distributeurs de deux marques après une fusion</span></h3>
-        <p><span lang="en">Two merged brands ran different rebate programs with the same national buying group. I modeled a single combined grid, weighted by actual purchase volume so neither side is favoured, and reproducing past rebates to the dollar at the merge date.</span><span lang="fr">Deux marques fusionnées offraient des programmes de rabais différents au même regroupement d’achat national. J’ai modélisé une grille unique, pondérée par le volume réel d’achats pour n’avantager aucune partie, et reproduisant au dollar près les rabais au moment de la fusion.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Parametric Excel model and simulator, two viable options (immediate vs progressive), before/after terms, draft agreement, executive summary and VP deck.</dd>
-          <dd lang="fr">Modèle Excel paramétrable et simulateur, deux options viables (immédiate vs progressive), conditions avant/après, ébauche d’entente, sommaire exécutif et présentation VP.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">1 combined grid</span><span lang="fr">1 grille combinée</span></span><span><span lang="en">2 viable options</span><span lang="fr">2 options viables</span></span><span><span lang="en">Reproduces past rebates to the $</span><span lang="fr">Reproduit les rabais au $ près</span></span></div>
-        <div class="tags"><span>Excel modeling</span><span>Rebates</span><span>Negotiation</span><span>Post-merger</span></div>
-      </article>
-
-      <!-- 25 Co-op fund analysis and 2027 simulator -->
-      <article class="card" data-cat="pricing analytics">
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Trade marketing · Simulator</span><span lang="fr">Marketing de canal · Simulateur</span></div>
-        <h3><span lang="en">Co-op funds: from habit to a rule — analysis and allocation simulator</span><span lang="fr">Fonds coop : de l’habitude à une règle — analyse et simulateur de répartition</span></h3>
-        <p><span lang="en">Co-op money for distributors was granted by habit: some large accounts received nothing while smaller ones got far more than their share of sales, and the tracking file did not match what accounting had paid. I reconciled the general ledger with the tracking file and sales, then built a rule-based allocation for the next year.</span><span lang="fr">Les fonds coop versés aux distributeurs étaient accordés par habitude : de gros comptes ne recevaient rien pendant que de plus petits obtenaient bien plus que leur part des ventes, et le fichier de suivi ne concordait pas avec ce que la comptabilité avait payé. J’ai réconcilié le grand livre, le suivi et les ventes, puis bâti une répartition fondée sur une règle pour l’année suivante.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Five years of ledger history by account, co-op as a % of sales by distributor, three forecast scenarios (status quo, harmonized rule, rule + growth bonus with a cap), and a simulator that starts from a target % of sales and splits the envelope by volume tier, growth and strategic weight, with a discretionary fund and a reduce / keep / increase action per account.</dd>
-          <dd lang="fr">Cinq ans d’historique du grand livre par compte, coop en % des ventes par distributeur, trois scénarios de prévision (maintien, règle harmonisée, règle + bonus de croissance avec plafond), et un simulateur qui part d’une cible en % des ventes et répartit l’enveloppe selon le palier de volume, la croissance et le poids stratégique, avec un fonds discrétionnaire et une action réduire / maintenir / augmenter par compte.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">5 years reconciled</span><span lang="fr">5 ans réconciliés</span></span><span><span lang="en">3 scenarios</span><span lang="fr">3 scénarios</span></span><span><span lang="en">Target-% simulator</span><span lang="fr">Simulateur à cible %</span></span></div>
-        <div class="tags"><span>Excel</span><span>Trade funds</span><span>Scenario modeling</span><span>Channel strategy</span></div>
-      </article>
-
-      <!-- 5 Pricing -->
-      <article class="card" data-cat="pricing analytics">
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">Pricing · Lean</span><span lang="fr">Prix · Lean</span></div>
-        <h3><span lang="en">Unified pricing architecture and price-increase impact analysis</span><span lang="fr">Architecture de prix unifiée et analyse d’impact des hausses de prix</span></h3>
-        <p><span lang="en">Overlapping price lists, project discounts and contractor rebates across two brands created leakage. I mapped the full pricing chain, aligned project-discount charts and quantified the real gain of a price increase on actual volumes.</span><span lang="fr">Des listes de prix, escomptes de projets et rabais installateurs qui se chevauchaient entre deux marques créaient de la fuite de marge. J’ai cartographié toute la chaîne de prix, aligné les grilles d’escompte de projets et chiffré le gain réel d’une hausse sur les volumes réels.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">Swim-lane process map (Lean Six Sigma), price-variation analysis tool by product family (Excel/VBA), common project-discount chart, test-market pricing strategy.</dd>
-          <dd lang="fr">Cartographie en couloirs (Lean Six Sigma), outil d’analyse des variations de prix par famille (Excel/VBA), grille d’escompte de projets commune, stratégie de prix en marché test.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">End-to-end pricing map</span><span lang="fr">Chaîne de prix cartographiée</span></span><span><span lang="en">Excel/VBA tool</span><span lang="fr">Outil Excel/VBA</span></span><span><span lang="en">Test-market strategy</span><span lang="fr">Stratégie marché test</span></span></div>
-        <div class="tags"><span>Pricing</span><span>Swim lanes</span><span>VBA</span><span>Margin</span></div>
-      </article>
-
-      <!-- 6 Heat map -->
-      <article class="card" data-cat="analytics tools">
-        <div class="shots" data-g="heat"><img src="img/heatmap-map-en.jpg" data-src-en="img/heatmap-map-en.jpg" data-src-fr="img/heatmap-map-fr.jpg" alt="Regional drill-down: banners and branches" data-alt-en="Regional drill-down: banners and branches" data-alt-fr="Zoom régional : bannières et succursales" loading="lazy"><img src="img/heatmap-top-en.jpg" data-src-en="img/heatmap-top-en.jpg" data-src-fr="img/heatmap-top-fr.jpg" alt="Banner search, rebate ROI and performance" data-alt-en="Banner search, rebate ROI and performance" data-alt-fr="Recherche par bannière, ROI des rabais et performance" loading="lazy"></div>
-        <div class="cat"><span lang="en">Market intelligence · Geo</span><span lang="fr">Intelligence de marché · Géo</span></div>
-        <h3><span lang="en">Canada-wide distributor branch heat map and coverage database</span><span lang="fr">Carte de chaleur et base de couverture des succursales de distribution au Canada</span></h3>
-        <p><span lang="en">Three separate BI extracts gave three different answers on market coverage. With an account manager, we reconciled them into one master file and an interactive heat map showing coverage and white space by branch and province.</span><span lang="fr">Trois extraits BI donnaient trois réponses différentes sur la couverture du marché. Avec un chargé de compte, nous les avons réconciliés dans un fichier maître et une carte de chaleur interactive montrant la couverture et les zones à développer par succursale et province.</span></p>
-        <dl>
-          <dt lang="en">Outcome</dt><dt lang="fr">Résultat</dt>
-          <dd lang="en">For the first time, sales could state accessible-market coverage and prioritize branches with data.</dd>
-          <dd lang="fr">Pour la première fois, les ventes pouvaient chiffrer leur couverture du marché accessible et prioriser les succursales avec des données.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">773 branches</span><span lang="fr">773 succursales</span></span><span><span lang="en">100 banners</span><span lang="fr">100 bannières</span></span><span><span lang="en">Rebate ROI by banner</span><span lang="fr">ROI des rabais par bannière</span></span></div>
-        <div class="tags"><span>Data reconciliation</span><span>Heat map</span><span>JavaScript</span></div>
-      </article>
-
-      <!-- 7 Cross-reference -->
-      <article class="card" data-cat="tools">
-        <div class="shots" data-g="xref"><img src="img/crossref-en.jpg" data-src-en="img/crossref-en.jpg" data-src-fr="img/crossref-fr.jpg" alt="Find the equivalent: guided, direct and advanced search" data-alt-en="Find the equivalent: guided, direct and advanced search" data-alt-fr="Trouver l’équivalent : recherche guidée, directe et avancée" loading="lazy"></div>
-        <div class="cat"><span lang="en">Sales enablement</span><span lang="fr">Habilitation des ventes</span></div>
-        <h3><span lang="en">Competitive cross-reference tool and technical sales training</span><span lang="fr">Outil d’équivalences concurrentielles et formation de vente technique</span></h3>
-        <p><span lang="en">Agents struggled to quote a technical product line (heat-tracing cable) against competitors. I built a bilingual interactive equivalence tool, pocket field cards and a 22-slide training built around customer outcomes, not part numbers.</span><span lang="fr">Les agents peinaient à soumissionner une gamme technique (câble chauffant) face à la concurrence. J’ai bâti un outil d’équivalences interactif bilingue, des aide-mémoire terrain et une formation de 22 diapos axée sur les résultats client, pas sur les numéros de pièce.</span></p>
-        <div class="proof"><span><span lang="en">Guided · direct · advanced search</span><span lang="fr">Recherche guidée · directe · avancée</span></span><span><span lang="en">Bilingual</span><span lang="fr">Bilingue</span></span></div>
-        <div class="tags"><span>HTML tool</span><span>Bilingual</span><span>Training</span><span>Competitive intel</span></div>
-        <a class="demo-btn" href="cross-reference-cables-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
-      </article>
-
-      <!-- 8 Governance -->
-      <article class="card" data-cat="ai">
-        <div class="cat"><span lang="en">AI governance</span><span lang="fr">Gouvernance IA</span></div>
-        <h3><span lang="en">Generative-AI governance policy for an industrial group</span><span lang="fr">Politique de gouvernance de l’IA générative pour un groupe industriel</span></h3>
-        <p><span lang="en">Two competing AI policy drafts existed. I ran a comparative analysis, built a non-redundancy filter and a target document architecture, and structured proposals by audience (executives, managers, reps) for an executive decision.</span><span lang="fr">Deux ébauches de politique IA coexistaient. J’ai mené une analyse comparative, bâti un filtre de non-redondance et une architecture documentaire cible, et structuré les propositions par palier (direction, gestionnaires, représentants) pour décision du comité de direction.</span></p>
-        <div class="proof"><span><span lang="en">2 drafts reconciled</span><span lang="fr">2 ébauches réconciliées</span></span><span><span lang="en">Tiered by audience</span><span lang="fr">Par palier d’audience</span></span></div>
-        <div class="tags"><span>AI policy</span><span>Risk</span><span>Change management</span></div>
-      </article>
-
-      <!-- 8b Governance framework + CODIR deck -->
-      <article class="card" data-cat="ai">
-        <div class="shots" data-g="govframework"><img src="img/ai-governance-deck-title.jpg" alt="AI governance deck title slide" loading="lazy"><img src="img/ai-governance-policy-doc.jpg" alt="Risk classification table from the policy document" loading="lazy"><img src="img/ai-governance-deck-risk.jpg" alt="Risk classification slide from the CODIR deck" loading="lazy"></div>
-        <div class="cat"><span lang="en">AI governance · Template</span><span lang="fr">Gouvernance IA · Gabarit</span></div>
-        <h3><span lang="en">AI governance framework: policy document and CODIR deck</span><span lang="fr">Cadre de gouvernance IA : politique et présentation CODIR</span></h3>
-        <p><span lang="en">A reusable governance template for manufacturing/distribution groups: 5 guiding principles, a 4-tier data-risk classification, roles and an approval workflow, a tool registry, and department-specific annexes (sales, finance, operations, marketing, HR) — plus a condensed deck to bring it to the executive committee for approval.</span><span lang="fr">Un gabarit de gouvernance réutilisable pour un groupe manufacturier/distribution : 5 principes directeurs, une classification des données à 4 niveaux de risque, des rôles et un processus d’approbation, un registre d’outils, et des annexes par département (ventes, finance, opérations, marketing, RH) — plus une version condensée pour faire approuver le cadre en comité de direction.</span></p>
-        <div class="proof"><span><span lang="en">5 guiding principles</span><span lang="fr">5 principes directeurs</span></span><span><span lang="en">4-tier risk classification</span><span lang="fr">Classification à 4 niveaux</span></span><span><span lang="en">5 department annexes</span><span lang="fr">5 annexes par département</span></span></div>
-        <div class="tags"><span>AI policy</span><span>Risk classification</span><span>CODIR deck</span><span>Change management</span></div>
-        <a class="demo-btn" href="downloads/AI_Governance_Policy_Framework_DEMO_FR.docx" download>⬇ <span lang="en">Download the policy template (French)</span><span lang="fr">Télécharger le gabarit de politique (français)</span></a>
-        <a class="demo-btn" href="downloads/AI_Governance_CODIR_Deck_DEMO_FR.pptx" download>⬇ <span lang="en">Download the CODIR deck (French)</span><span lang="fr">Télécharger la présentation CODIR (français)</span></a>
-        <a class="demo-btn" href="Carrousel_Gouvernance_IA_FR.pdf" target="_blank" rel="noopener">▶ <span lang="en">Read the LinkedIn carousel (French)</span><span lang="fr">Lire le carrousel LinkedIn (français)</span></a>
-      </article>
-
-      <!-- 9 AI practice -->
-      <article class="card" data-cat="ai">
-        <div class="shots" data-g="practice"><img src="img/ai-qualification-en.jpg" data-src-en="img/ai-qualification-en.jpg" data-src-fr="img/ai-qualification-fr.jpg" alt="AI use-case qualification grid" data-alt-en="AI use-case qualification grid" data-alt-fr="Grille de qualification des cas d’usage IA" loading="lazy"><img src="img/ai-swimlane-en.jpg" data-src-en="img/ai-swimlane-en.jpg" data-src-fr="img/ai-swimlane-fr.jpg" alt="AI project swimlane: DMAIC tollgates by role" data-alt-en="AI project swimlane: DMAIC tollgates by role" data-alt-fr="Couloirs de projet IA : jalons DMAIC par rôle" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">AI strategy</span><span lang="fr">Stratégie IA</span></div>
-        <h3><span lang="en">Building an internal AI practice: from policy to measurable value</span><span lang="fr">Bâtir une pratique IA interne : de la politique à la valeur mesurable</span></h3>
-        <p><span lang="en">“Governance gives the right to use AI; the practice gives the means to get value from it.” A 4-pillar framework, roadmap and operating model, plus an interactive grid to qualify and prioritize AI use cases.</span><span lang="fr">« La gouvernance donne le droit d’utiliser l’IA ; la pratique donne les moyens d’en tirer de la valeur. » Un cadre à 4 piliers, une feuille de route et un modèle opérationnel, plus une grille interactive pour qualifier et prioriser les cas d’usage IA.</span></p>
-        <div class="proof"><span><span lang="en">4 pillars</span><span lang="fr">4 piliers</span></span><span><span lang="en">Use-case scoring grid</span><span lang="fr">Grille de qualification</span></span><span><span lang="en">DMAIC tollgates</span><span lang="fr">Jalons DMAIC</span></span></div>
-        <div class="tags"><span>AI roadmap</span><span>Use-case scoring</span><span>Operating model</span></div>
-      </article>
-
-      <!-- 10 Playbook -->
-      <article class="card" data-cat="ai">
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">★ <span lang="en">TOP PICK</span><span lang="fr">PHARE</span></span><span lang="en">AI training</span><span lang="fr">Formation IA</span></div>
-        <h3><span lang="en">AI Sales Playbook: 127 slides, trainer manual and three learning paths</span><span lang="fr">Sales Playbook IA : 127 diapos, guide du formateur et trois parcours</span></h3>
-        <p><span lang="en">A reference program taking sales teams from AI basics to agents and workflow automation — with separate paths for reps (≈4 h, usable the next morning), AI champions and leadership/IT, Copilot guides, a prompt library and a 30-day follow-up plan.</span><span lang="fr">Un programme de référence qui mène les équipes de vente des bases de l’IA jusqu’aux agents et à l’automatisation — avec des parcours distincts pour représentants (≈4 h, applicable dès le lendemain), champions IA et direction/TI, guides Copilot, bibliothèque de prompts et plan de suivi de 30 jours.</span></p>
-        <div class="proof"><span><span lang="en">127 slides</span><span lang="fr">127 diapos</span></span><span><span lang="en">3 learning paths</span><span lang="fr">3 parcours</span></span><span><span lang="en">30-day follow-up</span><span lang="fr">Suivi de 30 jours</span></span><span><span lang="en">10 reps trained</span><span lang="fr">10 représentants formés</span></span></div>
-        <div class="tags"><span>Copilot</span><span>Prompting</span><span>Agentic AI</span><span>Adult learning</span></div>
-      </article>
-
-      <!-- 11 Business case -->
-      <article class="card" data-cat="ai pricing">
-        <div class="cat"><span lang="en">Business case</span><span lang="fr">Dossier d’affaires</span></div>
-        <h3><span lang="en">AI Sales &amp; CX: a 90-day pilot business case for the CEO</span><span lang="fr">IA Ventes et CX : dossier d’affaires d’un pilote de 90 jours pour le PDG</span></h3>
-        <p><span lang="en">Not just automating quotes: creating the group’s first commercial data layer — capture, accelerate (FR/EN/ES answers), convert, learn — without forcing a heavy CRM on reps.</span><span lang="fr">Pas seulement automatiser les soumissions : créer la première couche de données commerciales du groupe — capter, accélérer (réponses FR/EN/ES), convertir, apprendre — sans imposer un CRM lourd aux représentants.</span></p>
-        <div class="proof"><span><span lang="en">90-day pilot</span><span lang="fr">Pilote de 90 jours</span></span><span>FR / EN / ES</span><span><span lang="en">Data layer, not a heavy CRM</span><span lang="fr">Couche de données, pas un CRM lourd</span></span></div>
-        <div class="tags"><span>CX</span><span>CRM</span><span>Pilot design</span><span>ROI</span></div>
-      </article>
-
-      <!-- Vertical site analysis -->
-      <article class="card" data-cat="tools">
-        <div class="shots" data-g="vert"><img src="img/vertical-site-analysis-en.jpg" data-src-en="img/vertical-site-analysis-en.jpg" data-src-fr="img/vertical-site-analysis-fr.jpg" alt="Site analysis: priority products by vertical market" data-alt-en="Site analysis: priority products by vertical market" data-alt-fr="Analyse de site : produits prioritaires par marché vertical" loading="lazy"></div>
-        <div class="cat"><span lang="en">Sales enablement · Verticals</span><span lang="fr">Habilitation · Marchés verticaux</span></div>
-        <h3><span lang="en">Site-analysis tool by vertical market</span><span lang="fr">Outil d’analyse de site par marché vertical</span></h3>
-        <p><span lang="en">Reps pick a building type (warehouse, airport, multi-unit, industrial…), point at what they see on site, and get the priority products, the sales angle, who to talk to and the right timing — printable as a one-page brief.</span><span lang="fr">Le représentant choisit un type de bâtiment (entrepôt, aéroport, multilogement, industriel…), pointe ce qu’il voit sur place et obtient les produits prioritaires, l’angle de vente, à qui parler et le bon moment — imprimable en fiche d’une page.</span></p>
-        <div class="proof"><span><span lang="en">6 building types</span><span lang="fr">6 types de bâtiments</span></span><span><span lang="en">Printable 1-page brief</span><span lang="fr">Fiche imprimable d’une page</span></span></div>
-        <div class="tags"><span>Interactive HTML</span><span>Vertical markets</span><span>Field sales</span></div>
-      </article>
-
-      <!-- 12 Automations -->
-      <article class="card" data-cat="tools">
-        <div class="shots" data-g="agents"><img src="img/agent-ecosystem-en.jpg" data-src-en="img/agent-ecosystem-en.jpg" data-src-fr="img/agent-ecosystem-fr.jpg" alt="Interactive map of a multi-agent ecosystem" data-alt-en="Interactive map of a multi-agent ecosystem" data-alt-fr="Carte interactive d’un écosystème multi-agents" loading="lazy"></div>
-        <div class="cat"><span lang="en">Automation · Agents</span><span lang="fr">Automatisation · Agents</span></div>
-        <h3><span lang="en">AI agents and automated workflows (n8n)</span><span lang="fr">Agents IA et flux automatisés (n8n)</span></h3>
-        <p><span lang="en">A weekly competitive-intelligence agent tracking distributor pricing, and a weekly French-language AI news digest — plus an agent-ecosystem map showing where agents fit across sales, pricing and operations.</span><span lang="fr">Un agent hebdomadaire de veille concurrentielle sur les prix des distributeurs et un condensé hebdomadaire des nouvelles IA en français — plus une carte de l’écosystème d’agents montrant leur place dans les ventes, les prix et les opérations.</span></p>
-        <div class="proof"><span><span lang="en">Weekly agents</span><span lang="fr">Agents hebdomadaires</span></span><span>n8n + LLM</span></div>
-        <div class="tags"><span>n8n</span><span>LLM agents</span><span>Scheduling</span></div>
-      </article>
-
-      <!-- 13 Forecast -->
-      <article class="card" data-cat="analytics">
-        <div class="cat"><span lang="en">Forecasting</span><span lang="fr">Prévision</span></div>
-        <h3><span lang="en">Driver-based budget forecast for heating and heat-pump sales</span><span lang="fr">Prévision budgétaire par facteurs pour le chauffage et les thermopompes</span></h3>
-        <p><span lang="en">An Excel model linking sales to explicit drivers (weather, construction, incentives, pricing) so budget conversations move from opinions to assumptions that can be tested.</span><span lang="fr">Un modèle Excel qui relie les ventes à des facteurs explicites (météo, construction, subventions, prix) pour que les discussions budgétaires passent des opinions à des hypothèses vérifiables.</span></p>
-        <div class="proof"><span><span lang="en">Explicit drivers</span><span lang="fr">Facteurs explicites</span></span><span><span lang="en">Testable assumptions</span><span lang="fr">Hypothèses vérifiables</span></span></div>
-        <div class="tags"><span>Excel</span><span>Driver model</span><span>Budget</span></div>
-        <a class="demo-btn" href="projection-ventes-demo.html" target="_blank" rel="noopener">▶ <span lang="en">Try the live demo</span><span lang="fr">Essayer la démo en direct</span></a>
-      </article>
-
-      <!-- 13c Predictive & prescriptive forecast (downloadable) -->
-      <article class="card" data-cat="analytics tools">
-        <div class="shots" data-g="predpresc"><img src="img/tool-predictive-prescriptive-summary.jpg" data-src-en="img/tool-predictive-prescriptive-summary.jpg" data-src-fr="img/tool-predictive-prescriptive-summary-fr.jpg" alt="Executive summary: predicted units and sales, resistive heating vs heat pump, with comparison charts" data-alt-en="Executive summary: predicted units and sales, resistive heating vs heat pump, with comparison charts" data-alt-fr="Sommaire exécutif : unités et ventes prédites, chauffage résistif vs thermopompe, avec graphiques comparatifs" loading="lazy"></div>
-        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">Forecasting · Downloadable tool · EN / FR</span><span lang="fr">Prévision · Outil téléchargeable · FR / EN</span></div>
-        <h3><span lang="en">From forecast to order quantity: a predictive + prescriptive model for two heating categories</span><span lang="fr">De la prévision à la quantité à commander : un modèle prédictif + prescriptif pour deux catégories de chauffage</span></h3>
-        <p><span lang="en">A budget forecast tells you a number; it rarely tells you what to actually order, or why. I built a model that regresses five years of unit and dollar sales (resistive heating vs mini-split heat pump) against external drivers — a weather index, residential and commercial building permits, inflation and planned price increases — then turns the predicted growth into a prescriptive order recommendation with an explicit ±5% error band.</span><span lang="fr">Une prévision budgétaire donne un chiffre ; elle dit rarement quoi commander, ni pourquoi. J’ai bâti un modèle qui met en régression cinq ans de ventes en unités et en dollars (chauffage résistif vs thermopompe mini-split) contre des facteurs externes — un indice météo, les permis de construction résidentiels et commerciaux, l’inflation et les hausses de prix planifiées — puis traduit la croissance prédite en recommandation de commande prescriptive, avec une bande d’erreur explicite de ±5 %.</span></p>
-        <dl>
-          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
-          <dd lang="en">7-tab Excel workbook: history, external drivers (sourced, annotated), year-over-year growth analysis, elasticities by simple regression (SLOPE/CORREL), predictive forecast combining base trend with driver deviations, prescriptive low/central/high recommendation in units and $, and an executive dashboard. Zero formula errors.</dd>
-          <dd lang="fr">Classeur Excel à 7 onglets : historique, facteurs externes (sourcés, annotés), analyse de croissance année sur année, élasticités par régression simple (SLOPE/CORREL), prévision prédictive combinant tendance de base et écarts des facteurs, recommandation prescriptive bas/central/haut en unités et en $, et tableau de bord exécutif. Zéro erreur de formule.</dd>
-          <dt lang="en">Honest about its limits</dt><dt lang="fr">Honnête sur ses limites</dt>
-          <dd lang="en">With only 5 annual data points, the regressions are indicative, not statistically robust — the model says so on its first tab, and is built to be recalibrated with monthly data.</dd>
-          <dd lang="fr">Avec seulement 5 points de données annuelles, les régressions sont indicatives, pas statistiquement robustes — le modèle le précise dès le premier onglet, et est conçu pour être recalibré avec des données mensuelles.</dd>
-        </dl>
-        <div class="proof"><span><span lang="en">2 categories regressed on 4 drivers</span><span lang="fr">2 catégories, régression sur 4 facteurs</span></span><span><span lang="en">±5% prescriptive band</span><span lang="fr">Bande prescriptive ±5 %</span></span><span><span lang="en">Zero formula errors</span><span lang="fr">Zéro erreur de formule</span></span></div>
-        <div class="tags"><span>Excel</span><span>Regression</span><span>Elasticity</span><span>Prescriptive analytics</span></div>
-        <a class="demo-btn" lang="en" href="downloads/Predictive_Prescriptive_Forecast_Model_DEMO.xlsx" download>⬇ Download the model (English)</a>
-        <a class="demo-btn" lang="fr" href="downloads/Predictive_Prescriptive_Forecast_Model_DEMO_FR.xlsx" download>⬇ Télécharger le modèle (français)</a>
-      </article>
-
-      <!-- 13b Public-data demand forecast -->
-      <article class="card" data-cat="analytics">
-        <div class="cat"><span lang="en">Forecasting · Case study</span><span lang="fr">Prévision · Étude de cas</span></div>
-        <h3><span lang="en">Demand forecast for Quebec electrical and HVAC wholesalers, 2020 → 2026</span><span lang="fr">Prévision de la demande des grossistes électriques et CVAC du Québec, 2020 → 2026</span></h3>
-        <p><span lang="en">A problem I framed at Nedco in 2019 and sponsored as a master's project, rebuilt with public StatCan and Bank of Canada data: 7 methods tested over 37 out-of-sample forecasts, and a 12-month outlook to September 2027.</span><span lang="fr">Un problème que j’ai posé chez Nedco en 2019 et encadré comme projet de maîtrise, refait avec les données publiques de Statistique Canada et de la Banque du Canada : 7 méthodes testées sur 37 prévisions hors échantillon, et des perspectives sur 12 mois jusqu’en septembre 2027.</span></p>
-        <div class="proof"><span><span lang="en">3.4% error on annual total</span><span lang="fr">3,4 % d’erreur sur le total annuel</span></span><span><span lang="en">vs 10.3% for the 2020 approach</span><span lang="fr">contre 10,3 % pour l’approche 2020</span></span></div>
-        <div class="tags"><span>Python</span><span>SARIMAX</span><span>Backtesting</span><span>StatCan</span></div>
-        <a class="demo-btn" lang="en" href="demand-forecast-case-study-en.html" target="_blank" rel="noopener">▶ Read the case study</a><a class="demo-btn" lang="fr" href="prevision-demande-etude-de-cas-fr.html" target="_blank" rel="noopener">▶ Lire l’étude de cas</a>
-      </article>
-
-      <!-- 14 Category -->
-      <article class="card" data-cat="pricing">
-        <div class="cat"><span lang="en">Category management</span><span lang="fr">Gestion de catégories</span></div>
-        <h3><span lang="en">Category management playbook, from beginner to strategic level</span><span lang="fr">Playbook de gestion de catégories, du débutant au niveau stratégique</span></h3>
-        <p><span lang="en">A 27-slide playbook with four maturity levels: foundations, vocabulary and frameworks, technical analyses and governance — applicable in both B2B and B2C.</span><span lang="fr">Un playbook de 27 diapos sur quatre paliers de maturité : fondements, vocabulaire et cadres, analyses techniques et gouvernance — applicable en B2B comme en B2C.</span></p>
-        <div class="proof"><span><span lang="en">27 slides</span><span lang="fr">27 diapos</span></span><span><span lang="en">4 maturity levels</span><span lang="fr">4 paliers de maturité</span></span></div>
-        <div class="tags"><span>Category mgmt</span><span>Assortment</span><span>B2B / B2C</span></div>
-      </article>
-
-    </div>
-    <div class="note" style="font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:22px;color:inherit"><b><span lang="en">Foundations, 2012–2023.</span><span lang="fr">Fondations, 2012 à 2023.</span></b> <span lang="en">Sales analytics long before generative AI: an input-cost dashboard for a packaging manufacturer (2012), a distributor performance scorecard of 26,000+ formulas for a consumer-goods company (2014), a BI strategic alignment model (graduate diploma in BI, 2016), a sales-rep development tool (2019), and monthly sales and cost-of-goods reporting by rep (2023).</span><span lang="fr">De l’analytique des ventes bien avant l’IA générative : un tableau de bord des coûts d’intrants pour un fabricant d’emballages (2012), une fiche de performance des distributeurs de plus de 26 000 formules pour une entreprise de biens de consommation (2014), un modèle d’alignement stratégique BI (DESS en intelligence d’affaires, 2016), un outil de développement des représentants (2019) et un rapport mensuel des ventes et du coût des marchandises par représentant (2023).</span></div>
-    <p class="note"><span lang="en">Live walkthroughs available on request. Unless a year is shown, work was produced in 2026. Downloadable tools use fictitious or synthetic data.</span><span lang="fr">Démonstrations en direct disponibles sur demande. Sauf indication d’une année, les travaux présentés ont été réalisés en 2026. Les outils téléchargeables utilisent des données fictives ou synthétiques.</span></p>
-  </div>
-</section>
-
 <section id="method" class="method">
   <div class="wrap">
     <div class="sec-head">
@@ -776,96 +567,61 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   </div>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head"><div><h2><span lang="en">Skills &amp; credentials</span><span lang="fr">Compétences et formations</span></h2></div></div>
-    <div class="skills">
-      <div class="sk"><h4 lang="en">Commercial strategy</h4><h4 lang="fr">Stratégie commerciale</h4><ul>
-        <li lang="en">Pricing &amp; rebate design</li><li lang="fr">Conception de prix et de rabais</li>
-        <li lang="en">Channel &amp; distributor programs</li><li lang="fr">Programmes canal et distributeurs</li>
-        <li lang="en">Category management</li><li lang="fr">Gestion de catégories</li>
-        <li lang="en">Post-merger harmonization</li><li lang="fr">Harmonisation post-fusion</li></ul></div>
-      <div class="sk"><h4 lang="en">Data &amp; analytics</h4><h4 lang="fr">Données et analytique</h4><ul>
-        <li>Power BI · SQL · Excel / VBA</li>
-        <li lang="en">Descriptive → prescriptive</li><li lang="fr">Du descriptif au prescriptif</li>
-        <li lang="en">Master data &amp; governance</li><li lang="fr">Données maîtres et gouvernance</li>
-        <li lang="en">Forecasting &amp; market sizing</li><li lang="fr">Prévision et taille de marché</li></ul></div>
-      <div class="sk"><h4 lang="en">Applied AI</h4><h4 lang="fr">IA appliquée</h4><ul>
-        <li lang="en">Generative &amp; agentic AI</li><li lang="fr">IA générative et agentique</li>
-        <li lang="en">AI-built apps (React, Python)</li><li lang="fr">Apps bâties avec l’IA (React, Python)</li>
-        <li>n8n · Copilot · Claude</li>
-        <li lang="en">AI governance &amp; adoption</li><li lang="fr">Gouvernance et adoption de l’IA</li></ul></div>
-      <div class="sk"><h4 lang="en">Credentials</h4><h4 lang="fr">Formations</h4><ul>
-        <li lang="en">EMBA — Université de Sherbrooke</li><li lang="fr">EMBA — Université de Sherbrooke</li>
-        <li lang="en">Grad. diploma, Business Intelligence</li><li lang="fr">DESS en intelligence d’affaires</li>
-        <li lang="en">Lean Six Sigma Green Belt</li><li lang="fr">Lean Six Sigma ceinture verte</li>
-        <li lang="en">MIT Professional Education — Applied Agentic AI for Organizational Transformation (in progress)</li><li lang="fr">MIT Professional Education — Applied Agentic AI for Organizational Transformation (en cours)</li><li lang="en">MIT Professional Education — Generative AI and Agentic AI (in progress)</li><li lang="fr">MIT Professional Education — Generative AI and Agentic AI (en cours)</li><li lang="en">Harvard Business School Online — AI</li><li lang="fr">Harvard Business School Online — IA</li>
-        <li lang="en">CRM lecturer since 2019</li><li lang="fr">Chargé de cours CRM depuis 2019</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="publications" class="pubsec">
+<section id="articles" class="pubsec">
   <div class="wrap">
     <div class="sec-head reveal"><div>
       <div class="eyebrow2"><span lang="en">Thought leadership</span><span lang="fr">Prises de parole</span></div>
-      <h2><span lang="en">Published in the trade press</span><span lang="fr">Publié dans la presse spécialisée</span></h2>
-      <p class="sec-sub"><span lang="en">Canadian Electrical Wholesaler, Le Monde de l’électricité and LinkedIn — on AI governance, adoption and commercial impact.</span><span lang="fr">Canadian Electrical Wholesaler, Le Monde de l’électricité et LinkedIn — sur la gouvernance, l’adoption et l’impact commercial de l’IA.</span></p>
-    </div><a class="demo-btn" href="articles.html"><span lang="en">All articles →</span><span lang="fr">Tous les articles →</span></a></div>
+      <h2><span lang="en">Latest articles</span><span lang="fr">Derniers articles</span></h2>
+      <p class="sec-sub"><span lang="en">In Canadian Electrical Wholesaler, Le Monde de l’électricité and on LinkedIn: AI cost, governance, adoption and commercial impact.</span><span lang="fr">Dans Canadian Electrical Wholesaler, Le Monde de l’électricité et sur LinkedIn : coût, gouvernance, adoption et impact commercial de l’IA.</span></p>
+    </div><a class="demo-btn" href="articles.html"><span lang="en">All 15 articles →</span><span lang="fr">Les 15 articles →</span></a></div>
     <div class="pubgrid">
-      <article class="pubcard reveal"><div class="pv"><span lang="en">New · LinkedIn · Interactive 3D story</span><span lang="fr">Nouveau · LinkedIn · Récit 3D interactif</span></div>
+      <article class="pubcard reveal"><div class="pv"><span lang="en">New · Interactive 3D story</span><span lang="fr">Nouveau · Récit 3D interactif</span></div>
         <h3><span lang="en">Tokens are 4%. The rest arrives with the invoice.</span><span lang="fr">Le token pèse 4 %. Le reste arrive sur la facture.</span></h3>
-        <p><span lang="en">In a pilot scenario, tokens were 4% of the AI bill and human review 82%. Measured with my AI cost meter: budget the system, not the token.</span><span lang="fr">Dans un scénario pilote, les tokens pèsent 4 % de la facture IA et la révision humaine 82 %. Mesuré avec mon compteur de coût IA : budgéter le système, pas le token.</span></p>
+        <p><span lang="en">In a pilot scenario, tokens were 4% of the AI bill and human review 82%. Budget the system, not the token.</span><span lang="fr">Dans un scénario pilote, les tokens pèsent 4 % de la facture IA et la révision humaine 82 %. Budgéter le système, pas le token.</span></p>
         <div class="plinks"><a href="tokens-are-4-percent-en.html">EN →</a><a href="le-token-pese-4-pourcent-fr.html">FR →</a></div></article>
+      <article class="pubcard reveal"><div class="pv"><span lang="en">Energy · Data centres</span><span lang="fr">Énergie · Centres de données</span></div>
+        <h3><span lang="en">Data centres are the aluminum smelters of the 21st century</span><span lang="fr">Les centres de données sont les alumineries du 21e siècle</span></h3>
+        <p><span lang="en">In Virginia, 1 kWh in 4 already goes to data centres; in Québec, under 1%. What aluminum taught us.</span><span lang="fr">En Virginie, 1 kWh sur 4 va déjà aux centres de données; au Québec, moins de 1 %. Ce que l’aluminium nous a appris.</span></p>
+        <div class="plinks"><a href="datacenters-aluminum-smelters-en.html">EN →</a><a href="centres-donnees-alumineries-fr.html">FR →</a></div></article>
       <article class="pubcard reveal"><div class="pv"><span lang="en">Canadian Electrical Wholesaler</span><span lang="fr">Le monde de l'électricité</span></div>
-        <h3><span lang="en">Same Voltage, Two Outcomes: Why AI in Electrical Distribution Is Won on Change, Not Technology</span><span lang="fr">Même tension, deux résultats : pourquoi l'IA en distribution électrique se gagne sur le changement, pas la technologie</span></h3>
-        <p><span lang="en">70% of transformations fail due to human resistance — 6× more success with excellent change management.</span><span lang="fr">70% des transformations échouent à cause de la résistance humaine — 6× plus de succès avec une gestion du changement rigoureuse.</span></p>
+        <h3><span lang="en">Same Voltage, Two Outcomes: AI in electrical distribution is won on change</span><span lang="fr">Même tension, deux résultats : l’IA en distribution électrique se gagne sur le changement</span></h3>
+        <p><span lang="en">70% of transformations fail on human resistance; excellent change management makes success 6× more likely.</span><span lang="fr">70 % des transformations échouent sur la résistance humaine; une gestion du changement rigoureuse multiplie les chances de succès par 6.</span></p>
         <div class="plinks"><a href="https://www.canadianelectricalwholesaler.ca/ai-in-electrical-distribution-potvin/" target=_blank rel=noopener>EN →</a><a href="https://www.lemondedelelectricite.ca/articles/meme-tension-deux-resultats-pourquoi-dans-le-domaine-de-la-distribution-electrique-le-succes-de-lia-repose-sur-le-changement-et-non-sur-la-technologie/" target=_blank rel=noopener>FR →</a></div></article>
-      <article class="pubcard reveal"><div class="pv"><span lang="en">Canadian Electrical Wholesaler</span><span lang="fr">Canadian Electrical Wholesaler</span></div>
-        <h3><span lang="en">Your Best Rep Can't Remember 10,000 Accounts. AI Can.</span><span lang="fr">Votre meilleur représentant ne peut pas se souvenir de 10 000 comptes. L'IA, oui.</span></h3>
-        <p><span lang="en">How AI is redefining indirect sales — real cases from Wesco, Rexel, Grainger, and Schneider Electric.</span><span lang="fr">Comment l'IA redéfinit les ventes indirectes — cas réels de Wesco, Rexel, Grainger et Schneider Electric.</span></p>
-        <div class="plinks"><a href="https://www.canadianelectricalwholesaler.ca/ai-reshaping-channel-sales-distributor-relationships/" target=_blank rel=noopener>EN →</a><a href="votre-meilleur-representant-fr.html">FR →</a></div></article>
-      <article class="pubcard reveal"><div class="pv"><span lang="en">Canadian Electrical Wholesaler</span><span lang="fr">Le monde de l'électricité</span></div>
-        <h3><span lang="en">Your Customers Aren't Afraid of AI. Your Employees Are.</span><span lang="fr">L'IA ne fait pas peur à vos clients. Elle fait peur à vos employés.</span></h3>
-        <p><span lang="en">The real risk of agentic AI isn't technological — it's trust. 5 principles for deploying without widening the gap.</span><span lang="fr">Le vrai risque de l'IA agentique n'est pas technologique — c'est la confiance. 5 principes pour déployer sans creuser le fossé.</span></p>
-        <div class="plinks"><a href="https://www.canadianelectricalwholesaler.ca/your-customers-arent-afraid-of-ai-your-employees-are/" target=_blank rel=noopener>EN →</a><a href="https://www.lemondedelelectricite.ca/articles/lia-ne-fait-pas-peur-a-vos-clients-elle-fait-peur-a-vos-employes/" target=_blank rel=noopener>FR →</a></div></article>
-      <article class="pubcard reveal"><div class="pv"><span lang="en">Analysis · Interactive calculator</span><span lang="fr">Analyse · Calculateur interactif</span></div>
-        <h3><span lang="en">Your AI drives a Ferrari. Who pays for the gas?</span><span lang="fr">Votre IA roule en Ferrari. Qui paie l'essence ?</span></h3>
-        <p><span lang="en">Only 26% of large companies see in real time what their AI costs them. Over three years, an AI agent's real bill reaches 4 times the quote — with an interactive break-even calculator.</span><span lang="fr">Seulement 26 % des grandes entreprises voient en temps réel ce que leur IA leur coûte. Sur trois ans, la vraie facture d'un agent IA atteint 4 fois la soumission — avec un calculateur de rentabilité interactif.</span></p>
-        <div class="plinks"><a href="your-ai-ferrari-gas.html">EN →</a><a href="ia-ferrari-essence.html">FR →</a></div></article>
-      <article class="pubcard reveal"><div class="pv"><span lang="en">Analysis · 25 verified sources</span><span lang="fr">Analyse · 25 sources vérifiées</span></div>
-        <h3><span lang="en">Anatomy of a Wrong Quote</span><span lang="fr">Autopsie d'une soumission perdue</span></h3>
-        <p><span lang="en">A quote "lost on price"? Four of six data links were broken. Why data governance is your commercial strategy — with an interactive tool to score your own quotes.</span><span lang="fr">Une soumission « perdue sur le prix » ? Quatre liens de données sur six étaient brisés. Pourquoi la gouvernance des données est votre stratégie commerciale — avec un outil interactif pour noter vos propres soumissions.</span></p>
-        <div class="plinks"><a href="anatomy-of-a-wrong-quote.html#en">EN →</a><a href="anatomy-of-a-wrong-quote.html#fr">FR →</a></div></article>
     </div>
   </div>
 </section>
 
-<section id="services" class="services">
+<section id="about">
   <div class="wrap">
     <div class="sec-head reveal"><div>
-      <div class="eyebrow2"><span lang="en">How I can help</span><span lang="fr">Comment je peux vous aider</span></div>
-      <h2><span lang="en">From messy data to tools your team actually uses</span><span lang="fr">Des données éparses aux outils que votre équipe utilise vraiment</span></h2>
-      <p class="sec-sub"><span lang="en">Three fixed-price entry points — learn, decide, then build.</span><span lang="fr">Trois points d’entrée à prix fixe — apprendre, décider, puis bâtir.</span></p>
+      <div class="eyebrow2"><span lang="en">About</span><span lang="fr">À propos</span></div>
+      <h2><span lang="en">A sales leader who builds the tools himself</span><span lang="fr">Un leader des ventes qui bâtit lui-même ses outils</span></h2>
     </div></div>
-    <div class="offers">
-      <div class="offer reveal"><div class="num">01</div>
-        <h3><span lang="en">Train &amp; drive adoption</span><span lang="fr">Former et faire adopter</span></h3>
-        <div class="price"><span lang="en">from $900</span><span lang="fr">à partir de 900 $</span><small><span lang="en">fixed price</span><span lang="fr">prix fixe</span></small></div>
-        <p><span lang="en">Give your teams a common language on data and AI before any project: practical sessions built on your own tasks and tools.</span><span lang="fr">Donner à vos équipes un langage commun sur les données et l’IA avant tout projet : des séances pratiques bâties sur vos tâches et vos outils.</span></p>
-        <ul><li lang="en">2-hour express workshop · 90-min talk · half-day workshop</li><li lang="fr">Atelier express de 2 h · conférence de 90 min · atelier d’une demi-journée</li><li lang="en">Prompt guides by task</li><li lang="fr">Guides de requêtes par tâche</li><li lang="en">Simple AI usage policy</li><li lang="fr">Politique d’usage de l’IA simple</li></ul></div>
-      <div class="offer hot reveal"><div class="num">02</div><div class="ribbon"><span lang="en">Start here</span><span lang="fr">Commencez ici</span></div>
-        <h3><span lang="en">Diagnose &amp; 90-day plan</span><span lang="fr">Diagnostic et plan de 90 jours</span></h3>
-        <div class="price"><span lang="en">from $1,600</span><span lang="fr">à partir de 1 600 $</span><small><span lang="en">1 to 3 weeks</span><span lang="fr">1 à 3 semaines</span></small></div>
-        <p><span lang="en">Know exactly where to act. I listen to your team, analyze your real data (ERP, CRM, Excel) and rank opportunities by value and effort.</span><span lang="fr">Savoir exactement où agir. J’écoute vos équipes, j’analyse vos données réelles (ERP, CRM, Excel) et je classe les occasions selon la valeur et l’effort.</span></p>
-        <ul><li lang="en">3 to 5 ranked recommendations</li><li lang="fr">3 à 5 recommandations classées</li><li lang="en">90-day action plan + exec presentation</li><li lang="fr">Plan d’action de 90 jours + présentation à la direction</li><li lang="en">Guarantee: fewer than 3 useful ideas, 50% back</li><li lang="fr">Garantie : moins de 3 idées utiles, 50 % remboursé</li></ul></div>
-      <div class="offer reveal"><div class="num">03</div>
-        <h3><span lang="en">Build the tool</span><span lang="fr">Bâtir l’outil</span></h3>
-        <div class="price"><span lang="en">from $3,200</span><span lang="fr">à partir de 3 200 $</span><small><span lang="en">2 to 5 weeks</span><span lang="fr">2 à 5 semaines</span></small></div>
-        <p><span lang="en">One version of the numbers at every meeting: a documented data model and Power BI dashboards your team uses every week.</span><span lang="fr">Une seule version des chiffres à chaque réunion : un modèle de données documenté et des tableaux de bord Power BI utilisés chaque semaine.</span></p>
-        <ul><li lang="en">KPI workshop &amp; data dictionary</li><li lang="fr">Atelier des indicateurs et dictionnaire de données</li><li lang="en">1 to 3 dashboards, training, 30-day support</li><li lang="fr">1 à 3 tableaux de bord, formation, 30 jours de soutien</li><li lang="en">Documented, yours to keep</li><li lang="fr">Documenté, il vous appartient</li></ul></div>
+    <div class="about">
+      <div class="reveal">
+        <p><span lang="en">I’m Jerome Potvin (Jay). For 25+ years I led sales and commercial strategy in B2B distribution, manufacturing and consumer goods — at Kimberly-Clark, Wood Wyant, Cascades, Leviton, Nedco (sales director, then district sales director) and Innovair Solutions, where I was national sales director for Stelpro, then director of commercial strategy.</span><span lang="fr">Je suis Jerome Potvin (Jay). Pendant plus de 25 ans, j’ai dirigé les ventes et la stratégie commerciale en distribution B2B, en fabrication et en biens de consommation — chez Kimberly-Clark, Wood Wyant, Cascades, Leviton, Nedco (directeur des ventes, puis directeur de district) et Innovair Solutions, où j’ai été directeur national des ventes pour Stelpro, puis directeur de la stratégie commerciale.</span></p>
+        <p><span lang="en">Results I own: +15% revenue at Nedco with predictive analytics; a new heat-pump line taken to market nationally at Stelpro, reaching 118% of its 2025 target; a loyalty program at Cascades designed and run end to end, with about 95% adoption.</span><span lang="fr">Des résultats que je signe : +15 % de revenus chez Nedco grâce à l’analytique prédictive; une nouvelle gamme de thermopompes lancée à l’échelle nationale chez Stelpro, à 118 % de son objectif 2025; un programme de fidélisation chez Cascades conçu et mené de A à Z, avec environ 95 % d’adhésion.</span></p>
+        <p><span lang="en">That is what makes the difference for my clients: I understand the rep, the buyer, the margin and the executive committee, and I turn that understanding into a working tool myself — with AI, in weeks. No hand-off between strategist and developer, nothing lost in translation.</span><span lang="fr">C’est ce qui fait la différence pour mes clients : je comprends le représentant, l’acheteur, la marge et le comité de direction, et je traduis tout ça moi-même en outil fonctionnel — avec l’IA, en quelques semaines. Pas de relais entre le stratège et le développeur, rien ne se perd en chemin.</span></p>
+        <p><span lang="en">My consulting practice, Sigma Analytics, works in English or French, remotely or on site. I have also taught CRM at Université de Sherbrooke since 2019.</span><span lang="fr">Ma pratique de consultation, Sigma Analytique, travaille en français ou en anglais, à distance ou sur place. J’enseigne aussi le CRM à l’Université de Sherbrooke depuis 2019.</span></p>
+        <a class="demo-btn" href="https://www.linkedin.com/in/jeromepotvin/" target="_blank" rel="noopener"><span lang="en">Full background on LinkedIn →</span><span lang="fr">Parcours complet sur LinkedIn →</span></a>
+      </div>
+      <div class="facts reveal">
+        <h4><span lang="en">Credentials</span><span lang="fr">Formations</span></h4>
+        <ul>
+          <li><span lang="en">EMBA, Université de Sherbrooke</span><span lang="fr">EMBA, Université de Sherbrooke</span></li>
+          <li><span lang="en">Graduate diploma, Business Intelligence</span><span lang="fr">DESS en intelligence d’affaires</span></li>
+          <li><span lang="en">MIT Professional Education: Applied Agentic AI; Generative and Agentic AI (in progress)</span><span lang="fr">MIT Professional Education : IA agentique appliquée; IA générative et agentique (en cours)</span></li>
+          <li><span lang="en">Harvard Business School Online, AI certifications</span><span lang="fr">Harvard Business School Online, certifications en IA</span></li>
+          <li><span lang="en">Lean Six Sigma Green Belt</span><span lang="fr">Lean Six Sigma, ceinture verte</span></li>
+        </ul>
+        <h4><span lang="en">Toolbox</span><span lang="fr">Boîte à outils</span></h4>
+        <ul>
+          <li>Power BI · SQL · Excel / VBA · Python</li>
+          <li>Claude · Copilot · n8n · React</li>
+          <li><span lang="en">Pricing, rebates, channel programs, category management</span><span lang="fr">Prix, rabais, programmes de canal, gestion de catégories</span></li>
+        </ul>
+      </div>
     </div>
-    <p class="offer-note reveal"><span lang="en">Same approach for every mandate: <b>Data → Decision → Action</b>. Fixed prices announced upfront, deliverables you own, no tool or vendor lock-in. Larger programs (full data architecture, AI roadmap and agents, change management) by custom proposal.</span><span lang="fr">La même approche pour chaque mandat : <b>Données → Décision → Action</b>. Prix fixes annoncés d’avance, livrables qui vous appartiennent, aucun outil ni fournisseur imposé. Les programmes plus vastes (architecture de données complète, feuille de route IA et agents, gestion du changement) font l’objet d’une proposition sur mesure.</span></p>
   </div>
 </section>
 
@@ -873,7 +629,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   <div class="wrap">
     <div class="cta reveal">
       <div>
-        <div class="eyebrow2" style="color:#FFD08A"><span lang="en">Free 30-minute call</span><span lang="fr">Appel gratuit de 30 minutes</span></div>
+        <div class="eyebrow2" style="color:#FFD08A"><span lang="en">Free 30-minute call · no obligation</span><span lang="fr">Appel gratuit de 30 minutes · sans engagement</span></div>
         <h2><span lang="en">Got a pricing, forecasting or AI adoption problem?</span><span lang="fr">Un enjeu de prix, de prévision ou d’adoption de l’IA?</span></h2>
         <p><span lang="en">Tell me what is slowing your sales team down. You will leave the call with at least one concrete idea — whether we work together or not.</span><span lang="fr">Dites-moi ce qui ralentit votre équipe de ventes. Vous repartirez avec au moins une idée concrète — que l’on travaille ensemble ou non.</span></p>
       </div>
@@ -885,7 +641,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   </div>
 </section>
 
-<footer>© 2026 Jerome Potvin (Jay) · Sigma Analytics · <span lang="en">Turn data into action</span><span lang="fr">Transformer les données en action</span></footer>
+<footer>© 2026 Jerome Potvin (Jay) · <span lang="en">Sigma Analytics · </span><span lang="fr">Sigma Analytique · </span><span lang="en">Turn data into action</span><span lang="fr">Transformer les données en action</span></footer>
 
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><div class="cap"></div><button class="nx" aria-label="Next">›</button></div>
 <script>
@@ -923,7 +679,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   document.querySelectorAll('.card,.featured').forEach(function(c){c.classList.add('reveal');io.observe(c)});
   var cs=document.querySelectorAll('[data-count]');
   var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target,n=+el.getAttribute('data-count'),t0=null;
-    function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(el.getAttribute('data-count')==='25'||el.getAttribute('data-count')==='10'?'+':'');if(k<1)requestAnimationFrame(step)}
+    function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(el.getAttribute('data-count')==='25'?'+':'');if(k<1)requestAnimationFrame(step)}
     requestAnimationFrame(step);cio.unobserve(el)})},{threshold:.6});
   cs.forEach(function(c){cio.observe(c)});
 })();

@@ -3,7 +3,9 @@
 **▶ Live portfolio: https://einsteindata.github.io/jeromepotvin/**
 
 I turn sales data into decisions — and build the AI tools that make them stick.
-25+ years leading sales and commercial strategy in B2B distribution; today I design and ship the tools myself.
+25+ years leading sales and commercial strategy in B2B distribution; today I design and ship the tools myself, at a fixed price, in weeks.
+
+**Services (fixed price):** Train & drive adoption (from $900) · Diagnose & 90-day plan (from $1,600) · Build the tool (from $3,200) → [details](https://einsteindata.github.io/jeromepotvin/#services) · [book a free 30-min call](https://einsteindata.github.io/jeromepotvin/#contact)
 
 ## Try the tools live (fictional data)
 
@@ -27,12 +29,12 @@ I turn sales data into decisions — and build the AI tools that make them stick
 
 ## Case studies
 
-21 case studies with real (anonymized) screens: prescriptive analytics engine, price & MAP monitoring app, Power BI governance, post-merger rebate harmonization, pricing architecture, AI governance and AI sales playbook.
-→ https://einsteindata.github.io/jeromepotvin/#work
+28 case studies with real (anonymized) screens: prescriptive analytics engine, price & MAP monitoring app, Power BI governance, post-merger rebate harmonization, pricing architecture, AI governance and AI sales playbook.
+→ https://einsteindata.github.io/jeromepotvin/work.html
 
 ## Publications
 
-Articles on AI governance, adoption and commercial impact — *Canadian Electrical Wholesaler*, *Le Monde de l'électricité*, LinkedIn.
+15 articles on AI cost, governance, adoption and commercial impact — *Canadian Electrical Wholesaler*, *Le Monde de l'électricité*, LinkedIn. Latest: [Tokens are 4%. The rest arrives with the invoice.](https://einsteindata.github.io/jeromepotvin/tokens-are-4-percent-en.html)
 → https://einsteindata.github.io/jeromepotvin/articles.html
 
 ## Work with me
