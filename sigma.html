@@ -366,6 +366,9 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
 .form .chk input{margin-top:3px}
 .form button{grid-column:1/-1;justify-self:start;border:none;cursor:pointer;font:700 15px Inter}
 .form .hint{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.atform{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;overflow:hidden}
+.airtable-embed{width:100%;height:1180px;border:0;background:transparent;display:block}
+.atform .hint{font-size:13px;color:var(--muted);margin:8px 10px 6px}
 .steps3{list-style:none;counter-reset:s}
 .steps3 li{counter-increment:s;position:relative;padding:4px 0 16px 46px;font-size:15px;color:#3B4654}
 .steps3 li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--amber);color:#0B1B30;font-weight:800;display:grid;place-items:center}
@@ -512,23 +515,12 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
       <p class="sec-sub"><span lang="en">Tell us about your need. You will get an answer within two business days.</span><span lang="fr">Parlez-nous de votre besoin. Vous recevrez une réponse dans un délai de deux jours ouvrables.</span></p>
     </div></div>
     <div class="form">
-      <form id="infoform" novalidate>
-        <label><span lang="en">Name *</span><span lang="fr">Nom *</span><input name="name" required autocomplete="name"></label>
-        <label><span lang="en">Work email *</span><span lang="fr">Courriel *</span><input name="email" type="email" required autocomplete="email"></label>
-        <label><span lang="en">Company</span><span lang="fr">Entreprise</span><input name="company" autocomplete="organization"></label>
-        <label><span lang="en">Company size</span><span lang="fr">Taille de l’entreprise</span><select name="size"><option value="">—</option><option>1–10</option><option>11–49</option><option>50–500</option><option>500+</option></select></label>
-        <label class="full"><span lang="en">I’m interested in</span><span lang="fr">Je m’intéresse à</span><select name="interest">
-          <option value="Training / Formation" data-en="Training and adoption" data-fr="Formation et adoption">Training and adoption</option>
-          <option value="Diagnostic 90 days / 90 jours" data-en="Diagnosis and 90-day plan" data-fr="Diagnostic et plan de 90 jours">Diagnosis and 90-day plan</option>
-          <option value="Build a tool / Bâtir un outil" data-en="Building a tool or dashboard" data-fr="Bâtir un outil ou un tableau de bord">Building a tool or dashboard</option>
-          <option value="AI strategy / Stratégie IA" data-en="AI strategy: generative and agentic" data-fr="Stratégie IA : générative et agentique">AI strategy: generative and agentic</option>
-          <option value="Talk or workshop / Conférence ou atelier" data-en="A talk or workshop" data-fr="Une conférence ou un atelier">A talk or workshop</option>
-          <option value="Other / Autre" data-en="Something else" data-fr="Autre chose">Something else</option></select></label>
-        <label class="full"><span lang="en">Your need, in a few lines</span><span lang="fr">Votre besoin, en quelques lignes</span><textarea name="message"></textarea></label>
-        <label class="full chk"><input type="checkbox" name="consent" required> <span lang="en">I agree to be contacted by Sigma Analytics about this request.</span><span lang="fr">J’accepte d’être contacté par Sigma Analytique au sujet de cette demande.</span></label>
-        <button class="btn" type="submit"><span lang="en">Send my request</span><span lang="fr">Envoyer ma demande</span></button>
-        <p class="hint" id="formhint"><span lang="en">This opens your email app with your request filled in; nothing is stored on this site.</span><span lang="fr">Ce bouton ouvre votre application de courriel avec votre demande déjà remplie; rien n’est conservé sur ce site.</span></p>
-      </form>
+      <div class="atform">
+        <div lang="fr"><iframe class="airtable-embed" src="https://airtable.com/embed/appjvMbWq2ZUMhNJ3/pagwx9lzNl7q6ZGsN/form" title="Formulaire de demande d’information Sigma Analytique" loading="lazy"></iframe>
+          <p class="hint">Le formulaire ne s’affiche pas? <a href="https://airtable.com/appjvMbWq2ZUMhNJ3/pagwx9lzNl7q6ZGsN/form" target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet →</a></p></div>
+        <div lang="en"><iframe class="airtable-embed" src="https://airtable.com/embed/appjvMbWq2ZUMhNJ3/pagzJy59Ni1cxYKbP/form" title="Sigma Analytics information request form" loading="lazy"></iframe>
+          <p class="hint">Form not showing? <a href="https://airtable.com/appjvMbWq2ZUMhNJ3/pagzJy59Ni1cxYKbP/form" target="_blank" rel="noopener">Open it in a new tab →</a></p></div>
+      </div>
       <div>
         <ol class="steps3">
           <li><span lang="en">A 30-minute call to confirm your need</span><span lang="fr">Un appel de 30 minutes pour valider votre besoin</span></li>
@@ -590,29 +582,6 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
     function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+(el.getAttribute('data-count')==='25'?'+':'');if(k<1)requestAnimationFrame(step)}
     requestAnimationFrame(step);cio.unobserve(el)})},{threshold:.6});
   cs.forEach(function(c){cio.observe(c)});
-})();
-</script>
-<script>
-(function(){
-  function opt(){var l=document.documentElement.getAttribute('data-lang')||'en';document.querySelectorAll('option[data-en]').forEach(function(o){o.textContent=o.getAttribute('data-'+l)})}
-  opt(); new MutationObserver(opt).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
-})();
-(function(){
-  var f=document.getElementById('infoform'); if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var fr=document.documentElement.getAttribute('data-lang')==='fr', d=new FormData(f);
-    var bad=[];
-    if(!String(d.get('name')||'').trim()) bad.push(fr?'nom':'name');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.get('email')||''))) bad.push(fr?'courriel valide':'valid email');
-    if(!d.get('consent')) bad.push(fr?'consentement':'consent');
-    var h=document.getElementById('formhint');
-    if(bad.length){h.style.color='#B42318';h.textContent=(fr?'À compléter : ':'Please complete: ')+bad.join(', ');return}
-    var body=[(fr?'Nom':'Name')+': '+d.get('name'),'Email: '+d.get('email'),(fr?'Entreprise':'Company')+': '+(d.get('company')||'-'),(fr?'Taille':'Size')+': '+(d.get('size')||'-'),(fr?'Intérêt':'Interest')+': '+d.get('interest'),'',String(d.get('message')||'')].join('\n');
-    var subj=(fr?'Demande d’information Sigma Analytique — ':'Sigma Analytics information request — ')+d.get('interest');
-    location.href='mailto:j_potvin@videotron.ca?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
-    h.style.color='';h.textContent=fr?'Votre application de courriel devrait s’ouvrir. Sinon, écrivez à j_potvin@videotron.ca.':'Your email app should open. If not, write to j_potvin@videotron.ca.';
-  });
 })();
 </script>
 </body>
