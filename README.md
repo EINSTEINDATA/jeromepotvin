@@ -1,4 +1,4 @@
-# Jerome Potvin (Jay) — AI tools & commercial strategy for B2B distribution
+# Jerome Potvin (JP) — AI tools & commercial strategy for B2B distribution
 
 **▶ Live portfolio: https://einsteindata.github.io/jeromepotvin/**
 
