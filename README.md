@@ -29,7 +29,7 @@ I turn sales data into decisions — and build the AI tools that make them stick
 
 ## Case studies
 
-28 case studies with real (anonymized) screens: prescriptive analytics engine, price & MAP monitoring app, Power BI governance, post-merger rebate harmonization, pricing architecture, AI governance and AI sales playbook.
+29 case studies with real (anonymized) screens: prescriptive analytics engine, price & MAP monitoring app, Power BI governance, post-merger rebate harmonization, pricing architecture, AI governance and AI sales playbook.
 → https://einsteindata.github.io/jeromepotvin/work.html
 
 ## Publications

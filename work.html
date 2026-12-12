@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>28 case studies — Jerome Potvin (JP)</title>
-<meta name="description" content="28 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
+<title>29 case studies — Jerome Potvin (JP)</title>
+<meta name="description" content="29 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="28 case studies — Jerome Potvin (JP)">
-<meta property="og:description" content="28 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
+<meta property="og:title" content="29 case studies — Jerome Potvin (JP)">
+<meta property="og:description" content="29 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
 <meta property="og:url" content="https://einsteindata.github.io/jeromepotvin/work.html">
 <link rel="canonical" href="https://einsteindata.github.io/jeromepotvin/work.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -327,7 +327,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
 <header class="pagehead" id="top">
   <div class="wrap">
     <div class="crumb"><a href="index.html">← <span lang="en">Home</span><span lang="fr">Accueil</span></a></div>
-    <h1><span lang="en">28 case studies: what I built, and what it changed</span><span lang="fr">28 études de cas : ce que j’ai bâti, et ce que ça a changé</span></h1>
+    <h1><span lang="en">29 case studies: what I built, and what it changed</span><span lang="fr">29 études de cas : ce que j’ai bâti, et ce que ça a changé</span></h1>
     <p><span lang="en">Use the filters to jump to your topic. Each case shows the business problem, what I delivered and the result.</span><span lang="fr">Utilisez les filtres pour aller à votre sujet. Chaque cas présente le problème d’affaires, ce que j’ai livré et le résultat.</span></p>
   </div>
 </header>
@@ -336,7 +336,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="eyebrow2"><span lang="en">28 case studies</span><span lang="fr">28 études de cas</span></div>
+        <div class="eyebrow2"><span lang="en">29 case studies</span><span lang="fr">29 études de cas</span></div>
         <h2><span lang="en">What I built — and what it changed</span><span lang="fr">Ce que j’ai bâti — et ce que ça a changé</span></h2>
         <p class="sec-sub"><span lang="en">Each case: the business problem, what I built, and the result. Client data and company names are withheld — the method and the outcome are what matter.</span><span lang="fr">Pour chaque cas : le problème d’affaires, ce que j’ai bâti et le résultat. Les données clients et les noms d’entreprise sont omis — c’est la méthode et le résultat qui comptent.</span></p>
       </div>
@@ -369,6 +369,24 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
     </div>
 
     <div class="grid" id="grid">
+
+      <!-- 29 Market Intel MCP : upstream to downstream -->
+      <article class="card" id="market-intel-mcp" data-cat="tools analytics ai">
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI agents · MCP · Official data</span><span lang="fr">Agents IA · MCP · Données officielles</span></div>
+        <h3><span lang="en">From official statistics to sales decisions: a market-intelligence app built on an MCP server</span><span lang="fr">De la statistique officielle à la décision commerciale : une app d’intelligence de marché bâtie sur un serveur MCP</span></h3>
+        <p><span lang="en">New sales hires take months to learn their market, and managers rarely have a structured view of where to grow. I built an app that runs from upstream to downstream. Upstream, an MCP server connects Claude to Statistics Canada, Eurostat, the US Census Bureau and the World Bank. In the middle, each market gets a structured file (sector, market, vertical, segment, with country, province and city geography). Downstream, a dashboard trains new hires and suggests action items backed by evidence.</span><span lang="fr">Un nouveau représentant met des mois à connaître son marché, et les gestionnaires ont rarement une vue structurée de l’endroit où croître. J’ai bâti une app qui va de l’amont à l’aval. En amont, un serveur MCP relie Claude à Statistique Canada, Eurostat, au US Census Bureau et à la Banque mondiale. Au centre, chaque marché a sa fiche structurée (secteur, marché, vertical, segment, avec géographie pays, province et ville). En aval, un tableau de bord forme les nouveaux employés et propose des pistes d’action appuyées par des preuves.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">A Python MCP server with 10 tools (official series, NAICS/SCIAN/NACE concordance, add a segment on demand, questions in plain language), three markets (electrical distribution, solar and storage, pulp and paper) and comparisons between Canada, the US and Europe indexed to 100. Updates run on demand to keep AI costs low.</dd>
+          <dd lang="fr">Un serveur MCP en Python à 10 outils (séries officielles, concordance SCIAN/NAICS/NACE, ajout d’un segment au besoin, questions en langage courant), trois marchés (distribution électrique, solaire et stockage, pâtes et papier) et des comparaisons Canada, États-Unis et Europe en base 100. Les mises à jour se font à la demande pour contenir les coûts d’IA.</dd>
+          <dt lang="en">What it shows</dt><dt lang="fr">Ce que ça démontre</dt>
+          <dd lang="en">A new market was set up in under 10 minutes. Figures come from the cited agencies; action items are AI analysis to be validated by a person.</dd>
+          <dd lang="fr">Un nouveau marché a été monté en moins de 10 minutes. Les chiffres viennent des organismes cités ; les pistes d’action sont une analyse IA à faire valider par une personne.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">4 official sources</span><span lang="fr">4 sources officielles</span></span><span><span lang="en">10 MCP tools</span><span lang="fr">10 outils MCP</span></span><span><span lang="en">3 markets, 6 countries</span><span lang="fr">3 marchés, 6 pays</span></span></div>
+        <div class="tags"><span>MCP</span><span>Claude</span><span>Python</span><span>StatCan</span><span>Eurostat</span><span>NAICS / NACE</span></div>
+        <a class="demo-btn" href="https://github.com/EINSTEINDATA/market-intel-mcp" target="_blank" rel="noopener">GitHub →</a>
+      </article>
 
       <!-- 22 Discord AI agent (MIT course project) -->
       <article class="card" data-cat="tools ai">
