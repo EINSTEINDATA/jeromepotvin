@@ -241,6 +241,13 @@ h2{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.4px;f
 .cta p{color:#C9D6E3;margin-top:8px}
 .cta-btns{display:flex;flex-direction:column;gap:10px;max-width:none!important}
 /* reveal */
+/* Vidéo prévision */
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:center}
+.watch video{display:block;width:100%;aspect-ratio:4/5;background:#14284B;border-radius:16px;box-shadow:0 18px 44px rgba(11,27,48,.22)}
+.watch .acts2{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.watch .acts2 .demo-btn{margin-top:0}
+.watch .sec-sub+.sec-sub{margin-top:12px}
+@media(max-width:820px){.watch{grid-template-columns:minmax(0,1fr);gap:28px}.watch video{max-width:420px;margin:0 auto}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
@@ -361,6 +368,18 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
     <div class="trust" style="margin-top:18px"><span lang="en">Published in</span><span lang="fr">Publié dans</span> <b>Canadian Electrical Wholesaler</b> · <b>Le Monde de l’électricité</b> &nbsp;|&nbsp; <b>MIT Professional Education</b> <span lang="en">(Agentic &amp; Generative AI, in progress)</span><span lang="fr">(IA agentique et générative, en cours)</span> · Harvard Business School Online (AI) · EMBA · Lean Six Sigma</div>
   </div>
 </header>
+
+<section id="video">
+  <div class="wrap watch reveal">
+    <div>
+      <div class="eyebrow2"><span lang="en">Watch · 1 min</span><span lang="fr">Vidéo · 1 min</span></div>
+      <h2><span lang="en">Your sales forecast: guessed or predicted?</span><span lang="fr">Votre prévision de ventes : devinée ou prédite?</span></h2>
+      <p class="sec-sub"><span lang="en">After 25 years in sales, I designed and built the tool I wanted as a sales director. It learns from actual sales, reads signals that move first, and gets tested on the past before it forecasts.</span><span lang="fr">Après 25 ans dans les ventes, j’ai pensé et créé l’outil que je voulais comme directeur des ventes. Il apprend des ventes réelles, lit les signaux qui bougent en premier et fait ses preuves sur le passé avant de prévoir.</span></p>
+      <div class="acts2"><a class="demo-btn" lang="en" href="demand-forecast-case-study-en.html">Read the case study →</a><a class="demo-btn" lang="fr" href="prevision-demande-etude-de-cas-fr.html">Lire l’étude de cas →</a><a class="demo-btn" href="#contact"><span lang="en">Write to me</span><span lang="fr">Écrivez-moi</span></a></div>
+    </div>
+    <div><video lang="en" controls playsinline preload="none" poster="video/sales-forecast-en.jpg" aria-label="Video: Your sales forecast, guessed or predicted?"><source src="video/sales-forecast-en.mp4" type="video/mp4"><track kind="captions" src="video/sales-forecast-en.vtt" srclang="en" label="English"></video><video lang="fr" controls playsinline preload="none" poster="video/prevision-ventes-fr.jpg" aria-label="Vidéo : Votre prévision de ventes, devinée ou prédite?"><source src="video/prevision-ventes-fr.mp4" type="video/mp4"><track kind="captions" src="video/prevision-ventes-fr.vtt" srclang="fr" label="Français"></video></div>
+  </div>
+</section>
 
 <section id="problems">
   <div class="wrap">
@@ -664,7 +683,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
 })();
 (function(){
   var html=document.documentElement, btn=document.getElementById('langbtn');
-  function setLang(l){html.setAttribute('data-lang',l);html.lang=l;document.querySelectorAll('img[data-src-'+l+']').forEach(function(i){i.src=i.getAttribute('data-src-'+l);i.alt=i.getAttribute('data-alt-'+l)});btn.textContent=l==='en'?'FR':'EN';try{localStorage.setItem('jp-lang',l)}catch(e){}}
+  function setLang(l){document.querySelectorAll('.watch video').forEach(function(v){v.pause()});html.setAttribute('data-lang',l);html.lang=l;document.querySelectorAll('img[data-src-'+l+']').forEach(function(i){i.src=i.getAttribute('data-src-'+l);i.alt=i.getAttribute('data-alt-'+l)});btn.textContent=l==='en'?'FR':'EN';try{localStorage.setItem('jp-lang',l)}catch(e){}}
   var saved=null;try{saved=localStorage.getItem('jp-lang')}catch(e){}
   var q=new URLSearchParams(location.search).get('lang');
   setLang(q||saved||'en');

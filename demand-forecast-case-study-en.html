@@ -75,6 +75,7 @@ tr.old td{color:var(--soft)}
 code{font-size:14px;overflow-wrap:anywhere}
 .src li{margin-bottom:6px;font-size:15px}
 footer{font-size:14px;color:var(--soft)}
+.vid{display:block;width:100%;max-width:400px;aspect-ratio:4/5;margin:18px auto 0;background:#14284B}
 a{color:var(--brick)}
 @media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.then{grid-template-columns:minmax(0,1fr)}.then>div+div{border-left:0;border-top:1px solid var(--rule)}.fig{min-height:300px}.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.6em;font-size:13px}table{font-size:13px}th,td{padding:7px 5px}.figs div{padding-right:6px}.figs div:nth-child(2),.figs div:last-child{padding-left:8px}}
@@ -105,6 +106,11 @@ a{color:var(--brick)}
 <nav class="nav" aria-label="Sections"><div class="wrap">
  <a href="#origine">Origin</a><a href="#methode">2026 method</a><a href="#resultats">Results</a><a href="#lecon">The 2020 lesson</a><a href="#prevision">Forecast detail</a><a href="#limites">Limits and next steps</a><a href="#sources">Sources and code</a>
 </div></nav>
+
+<section class="band" id="video"><div class="wrap">
+ <h2>The tool explained in one minute</h2>
+ <video class="vid" lang="en" controls playsinline preload="none" poster="video/sales-forecast-en.jpg" aria-label="Video: Your sales forecast, guessed or predicted?"><source src="video/sales-forecast-en.mp4" type="video/mp4"><track kind="captions" src="video/sales-forecast-en.vtt" srclang="en" label="English"></video>
+</div></section>
 
 <section class="band sec" id="origine"><div class="wrap">
  <h2>In 2019 the question was simple: how much will we sell, by product family?</h2>
