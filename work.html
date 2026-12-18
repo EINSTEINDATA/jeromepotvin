@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>29 case studies — Jerome Potvin (JP)</title>
-<meta name="description" content="29 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
+<title>30 case studies — Jerome Potvin (JP)</title>
+<meta name="description" content="30 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="29 case studies — Jerome Potvin (JP)">
-<meta property="og:description" content="29 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
+<meta property="og:title" content="30 case studies — Jerome Potvin (JP)">
+<meta property="og:description" content="30 case studies in pricing, forecasting, analytics, AI tools and AI governance for B2B distribution and manufacturing.">
 <meta property="og:url" content="https://einsteindata.github.io/jeromepotvin/work.html">
 <link rel="canonical" href="https://einsteindata.github.io/jeromepotvin/work.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -327,7 +327,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
 <header class="pagehead" id="top">
   <div class="wrap">
     <div class="crumb"><a href="index.html">← <span lang="en">Home</span><span lang="fr">Accueil</span></a></div>
-    <h1><span lang="en">29 case studies: what I built, and what it changed</span><span lang="fr">29 études de cas : ce que j’ai bâti, et ce que ça a changé</span></h1>
+    <h1><span lang="en">30 case studies: what I built, and what it changed</span><span lang="fr">30 études de cas : ce que j’ai bâti, et ce que ça a changé</span></h1>
     <p><span lang="en">Use the filters to jump to your topic. Each case shows the business problem, what I delivered and the result.</span><span lang="fr">Utilisez les filtres pour aller à votre sujet. Chaque cas présente le problème d’affaires, ce que j’ai livré et le résultat.</span></p>
   </div>
 </header>
@@ -336,7 +336,7 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="eyebrow2"><span lang="en">29 case studies</span><span lang="fr">29 études de cas</span></div>
+        <div class="eyebrow2"><span lang="en">30 case studies</span><span lang="fr">30 études de cas</span></div>
         <h2><span lang="en">What I built — and what it changed</span><span lang="fr">Ce que j’ai bâti — et ce que ça a changé</span></h2>
         <p class="sec-sub"><span lang="en">Each case: the business problem, what I built, and the result. Client data and company names are withheld — the method and the outcome are what matter.</span><span lang="fr">Pour chaque cas : le problème d’affaires, ce que j’ai bâti et le résultat. Les données clients et les noms d’entreprise sont omis — c’est la méthode et le résultat qui comptent.</span></p>
       </div>
@@ -369,6 +369,24 @@ header h1{font-family:Inter,system-ui,sans-serif;font-weight:800}
     </div>
 
     <div class="grid" id="grid">
+
+      <!-- 30 Ruflo agent swarm: hands-on test in a disposable sandbox -->
+      <article class="card" id="agent-swarm-test" data-cat="ai tools">
+        <div class="shots" data-g="swarm"><img src="img/ruflo-test-frontend-en.jpg" data-src-en="img/ruflo-test-frontend-en.jpg" data-src-fr="img/ruflo-test-frontend-fr.jpg" alt="Same heating calculator built twice: by a 3-agent swarm and by a single agent" data-alt-en="Same heating calculator built twice: by a 3-agent swarm and by a single agent" data-alt-fr="Le même calculateur de chauffage bâti deux fois : par un essaim de 3 agents et par un agent seul" loading="lazy"><img src="img/ruflo-test-steps-fr.jpg" data-src-en="img/ruflo-test-steps-fr.jpg" data-src-fr="img/ruflo-test-steps-fr.jpg" alt="Five steps: prepare, isolate, protect, test, erase" data-alt-en="Five steps: prepare, isolate, protect, test, erase" data-alt-fr="Cinq étapes : préparer, isoler, protéger, tester, effacer" loading="lazy"><img src="img/ruflo-test-checks.jpg" data-src-en="img/ruflo-test-checks.jpg" data-src-fr="img/ruflo-test-checks.jpg" alt="Safety checks passed before the test" data-alt-en="Safety checks passed before the test" data-alt-fr="Contrôles de sécurité réussis avant le test" loading="lazy"></div>
+        <div class="cat"><span class="tag-feat" style="margin-right:6px;padding:2px 8px;font-size:10px">NEW</span><span lang="en">AI agents · Hands-on test · Risk control</span><span lang="fr">Agents IA · Test pratique · Contrôle du risque</span></div>
+        <h3><span lang="en">I tested an AI agent swarm: 5.7 times the cost for the same result</span><span lang="fr">J’ai testé un essaim d’agents IA : 5,7 fois le coût pour le même résultat</span></h3>
+        <p><span lang="en">Multi-agent tools promise a team of AI agents working together. Before recommending one, I tested Ruflo, an open-source orchestration layer for Claude Code, the way I would inspect a house before making an offer: read the defaults first, then test in a place where nothing real can break.</span><span lang="fr">Les outils multi-agents promettent une équipe d’agents IA qui travaillent ensemble. Avant d’en recommander un, j’ai testé Ruflo, une couche d’orchestration open source pour Claude Code, comme on inspecte une maison avant de faire une offre : lire d’abord les réglages par défaut, puis tester là où rien de réel ne peut casser.</span></p>
+        <dl>
+          <dt lang="en">Built</dt><dt lang="fr">Livré</dt>
+          <dd lang="en">A dry-run inspection (the default install edits the global Claude Code settings and allows 15 agents), then a scripted, disposable GitHub Codespace with safe settings: pinned version, no global changes, external plugins off, a 3-agent cap and an API budget capped at US$20 with auto-reload off. The same task, a heating-load calculator with 3 tests, was run by a 3-agent swarm and by a single agent.</dd>
+          <dd lang="fr">Une inspection à sec (l’installation par défaut modifie la configuration globale de Claude Code et prévoit 15 agents), puis un GitHub Codespace jetable et scripté, avec des réglages prudents : version figée, aucune modification globale, plugins externes désactivés, 3 agents au maximum et un budget API plafonné à 20 $ US sans recharge automatique. La même tâche, un calculateur de puissance de chauffage avec 3 tests, a été confiée à un essaim de 3 agents puis à un agent seul.</dd>
+          <dt lang="en">What it showed</dt><dt lang="fr">Ce que ça démontre</dt>
+          <dd lang="en">Same calculation, same tests passed. The swarm cost US$0.51 against US$0.09 and took about 7 minutes against 2. The agents worked in relay, not in parallel; the 3-agent cap did not hold (4 were launched); and neither version caught a unit default that would understate the power. One test on a small task: a larger job with independent parts may tell a different story.</dd>
+          <dd lang="fr">Même calcul, mêmes tests réussis. L’essaim a coûté 0,51 $ US contre 0,09 $ US, en environ 7 minutes contre 2. Les agents se sont passé le relais au lieu de travailler en parallèle ; le plafond de 3 agents n’a pas tenu (4 lancés) ; et aucune version n’a repéré une unité par défaut qui sous-estime la puissance. Un seul test, sur une petite tâche : un gros projet aux parties indépendantes pourrait donner un autre verdict.</dd>
+        </dl>
+        <div class="proof"><span><span lang="en">5.7× the cost</span><span lang="fr">5,7 fois le coût</span></span><span><span lang="en">~3× the time</span><span lang="fr">Environ 3 fois le temps</span></span><span><span lang="en">US$20 maximum risk</span><span lang="fr">Risque maximal de 20 $ US</span></span></div>
+        <div class="tags"><span>Agentic AI</span><span>Claude Code</span><span>Ruflo</span><span>GitHub Codespaces</span><span>AI governance</span></div>
+      </article>
 
       <!-- 29 Market Intel MCP : upstream to downstream -->
       <article class="card" id="market-intel-mcp" data-cat="tools analytics ai">
