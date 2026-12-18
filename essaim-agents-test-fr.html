@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>323 outils, 15 agents par défaut. J’ai fait inspecter Ruflo avant d’emménager.</title>
+<meta name="description" content="J’ai testé un essaim d’agents IA dans un bac à sable jetable : 5,7 fois le coût d’un agent seul, pour le même résultat.">
+<meta name="author" content="Jerome Potvin (Jay)">
+<meta property="og:title" content="323 outils, 15 agents par défaut. J’ai fait inspecter Ruflo avant d’emménager.">
+<meta property="og:description" content="J’ai testé un essaim d’agents IA dans un bac à sable jetable : 5,7 fois le coût d’un agent seul, pour le même résultat.">
+<meta property="og:image" content="https://einsteindata.github.io/jeromepotvin/img/ruflo-article-calculators-fr.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,700&display=swap">
+<style>
+:root{--paper:#F4F6F9;--surface:#fff;--ink:#14243A;--muted:#56677E;--rule:#D5DDE8;--accent:#0B86A6;--amber:#B97508;--hero:#0B1B31;--hero-ink:#E8EEF7;--hero-muted:#93A6C1;
+--f-display:"Source Serif 4",Georgia,serif;--f-body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#08111F;--surface:#0F1D33;--ink:#E3EAF4;--muted:#93A6C1;--rule:#1F3354;--accent:#2DD4EF;--amber:#F5A524;--hero:#0D2140}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+.top{background:var(--hero);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+.top a{color:var(--hero-ink);text-decoration:none}.top .lang a{border:1px solid var(--hero-muted);border-radius:999px;padding:3px 12px}
+header.hero{background:var(--hero);color:var(--hero-ink);padding:48px 20px 56px}
+.col{max-width:40rem;margin-inline:auto}.wide{max-width:58rem;margin-inline:auto}
+.kicker{font:600 .78rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#2DD4EF}
+h1{font:700 clamp(2rem,4.6vw,3rem)/1.12 var(--f-display);margin:.4em 0 .5em}
+.dek{color:var(--hero-muted);font-size:1.15rem;margin:0}.byline{color:var(--hero-muted);font-size:.9rem;margin-top:1.4em}
+main{padding:40px 20px 64px}
+h2{font:700 1.6rem/1.25 var(--f-display);margin:2.2em 0 .6em}
+p{margin:0 0 1.1em}a{color:var(--accent);text-underline-offset:3px}
+figure{margin:2em auto;max-width:58rem}figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);background:#fff;display:block}
+figcaption{color:var(--muted);font-size:.9rem;font-style:italic;margin-top:.6em;text-align:center}
+table{width:100%;border-collapse:collapse;margin:1.4em 0;background:var(--surface);border-radius:10px;overflow:hidden;font-size:.98rem}
+th,td{padding:10px 14px;border-bottom:1px solid var(--rule);text-align:left}th{font-weight:600;background:rgba(11,134,166,.08)}
+.callout{border-left:4px solid var(--amber);background:var(--surface);padding:14px 18px;border-radius:8px;margin:1.6em 0}
+ol li,ul li{margin-bottom:.5em}.sig{font-style:italic;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted)}.sources li{margin-bottom:.3em}
+footer{border-top:1px solid var(--rule);padding:24px 20px;text-align:center;font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="top"><a href="articles.html">← Tous les articles</a><span class="lang"><a href="agent-swarm-test-en.html">EN</a></span></nav>
+<header class="hero"><div class="col">
+<div class="kicker">Agents IA · Test pratique</div>
+<h1>323 outils, 15 agents par défaut. J’ai fait inspecter Ruflo avant d’emménager.</h1>
+<p class="dek">J’ai testé un essaim d’agents IA dans un bac à sable jetable. Résultat : 5,7 fois le coût d’un agent seul, pour le même calcul.</p>
+<p class="byline">Jerome Potvin (Jay) · 18 décembre 2026</p>
+</div></header>
+<main><div class="col">
+<p>Une publication LinkedIn m’a arrêté net. Un outil gratuit, plus de 45 000 étoiles sur GitHub, qui promet de faire travailler des dizaines d’agents IA ensemble sur un même projet. Son nom : Ruflo.</p>
+<p>Ma première réaction a été celle de tout le monde. Je veux ça.</p>
+<p>Ma deuxième réaction vient de vingt-cinq ans de vente. Quand une fiche est trop belle, on ne signe pas l’offre avant d’avoir fait passer l’inspecteur. Ce texte raconte cette inspection, et le test que j’ai mené ensuite dans une maison témoin, pas dans la mienne.</p>
+<p>Une précision honnête : je ne suis pas développeur. J’ai fait l’inspection avec mon assistant IA, qui a installé l’outil dans un espace isolé et m’a rapporté ce qu’il trouvait. C’est un témoignage de praticien, pas un banc d’essai de laboratoire.</p>
+<h2>La visite : une fiche qui impressionne</h2>
+<p>Ruflo, autrefois appelé Claude Flow, est une couche d’orchestration pour Claude Code, l’assistant de programmation d’Anthropic. Orchestrer, ici, veut dire répartir une tâche entre plusieurs agents spécialisés : un architecte, un codeur, un testeur, qui partagent une mémoire commune.</p>
+<p>La fiche du projet est spectaculaire. Plus de 300 outils, une quarantaine de commandes, une trentaine de plugins, une mémoire qui apprend de ses succès. Le logiciel est gratuit et open source.</p>
+<p>Gratuit ne veut pas dire sans frais. Chaque agent consomme des jetons, l’unité que facturent les fournisseurs d’IA. Trois agents qui travaillent en parallèle, c’est en gros trois factures qui tournent en même temps.</p>
+<h2>L’inspection : ce que la fiche ne dit pas</h2>
+<p>L’inspection a porté sur la version 3.88.0, installée sans clé API et sans lancer un seul agent. Elle n’a donc rien coûté. Quatre constats m’ont fait lever les sourcils.</p>
+<p><b>Les travaux débordent sur toute la maison.</b> Par défaut, Ruflo ajoute ses instructions dans le fichier de configuration global de Claude Code. Sur mon ordinateur, il aurait changé le comportement de l’assistant dans tous mes projets, pas seulement dans le test. Une option permet de l’éviter, mais rien ne vous en avertit.</p>
+<p><b>La maison est meublée pour quinze.</b> Le réglage par défaut prévoit jusqu’à 15 agents. Pour un premier essai, j’en voulais trois.</p>
+<p><b>Certaines portes sont déjà déverrouillées.</b> Les outils de Ruflo sont pré-approuvés : l’assistant peut les utiliser sans demander la permission. Quatre plugins externes sont aussi activés sans avoir été vérifiés.</p>
+<p><b>Le compteur tourne avant même d’ouvrir la lumière.</b> Le fichier d’instructions de Ruflo fait environ 10 Ko, soit près de 2 500 jetons relus par le modèle à chaque session. C’est mon calcul, à partir d’une moyenne d’environ quatre caractères par jeton.</p>
+<p>Rien de tout ça n’est malveillant. Ce sont des choix pensés pour des développeurs qui veulent la puissance maximale tout de suite. Le problème, c’est qu’un gestionnaire curieux qui suit un tutoriel les acceptera sans le savoir.</p>
+</div><figure><img src="img/ruflo-article-warning.jpg" alt="Avertissement de Claude Code au démarrage du test" loading="lazy"><figcaption>Au démarrage du test, Claude Code a lui-même confirmé l’inspection : le dossier contient des automatismes qui peuvent lancer des commandes sans demander.</figcaption></figure><div class="col">
+<h2>Les conditions de l’offre : une maison témoin</h2>
+<p>En immobilier, on met des conditions dans l’offre. J’ai fait la même chose avant de laisser entrer Ruflo.</p>
+<ol><li><b>Une maison témoin.</b> Le test tourne dans un GitHub Codespace, un ordinateur loué dans le nuage et ouvert dans le navigateur. Mon poste, mes fichiers et mon assistant habituel restent hors d’atteinte.</li><li><b>Un budget plafonné.</b> Une clé API créée pour ce test seulement, avec une limite de 20 $ US par mois et la recharge automatique coupée dans la console d’Anthropic. Au pire, je perds 20 $.</li><li><b>Les réglages prudents.</b> Trois agents au maximum, le modèle Sonnet plutôt qu’Opus, aucune modification globale, aucun plugin externe, aucune inscription ni télémétrie.</li><li><b>Des données fictives.</b> La tâche : un calculateur de puissance de chauffage pour une pièce. Rien de mes clients, rien de mes finances.</li><li><b>Une sortie prévue.</b> À la fin, je supprime la machine, je révoque la clé et j’efface le dépôt.</li></ol>
+<p>Un script vérifie les réglages avant le départ et affiche six « OK ». C’est l’équivalent du rapport d’inspection signé avant la remise des clés.</p>
+</div><figure><img src="img/ruflo-article-steps-fr.jpg" alt="Les cinq étapes du test" loading="lazy"><figcaption>Trois des cinq étapes ont eu lieu avant que le premier agent écrive une ligne de code.</figcaption></figure><div class="col">
+<h2>L’essai : trois agents contre un seul</h2>
+<p>J’ai donné la même demande deux fois : construire un petit calculateur de puissance de chauffage, avec trois tests. Une fois avec l’essaim de Ruflo, une fois avec Claude Code seul. Chiffres relevés par Claude Code, en dollars américains.</p>
+<table><thead><tr><th>Mesure</th><th>Ruflo, essaim de 3 agents</th><th>Claude Code seul</th></tr></thead><tbody><tr><td>Coût</td><td>0,51 $ US</td><td>0,09 $ US</td></tr><tr><td>Temps jusqu’au résultat</td><td>environ 7 minutes</td><td>environ 2 minutes</td></tr><tr><td>Tests réussis</td><td>3 sur 3</td><td>3 sur 3</td></tr><tr><td>Agents lancés</td><td>4, dont un inutile</td><td>1</td></tr></tbody></table>
+<p>Une réserve honnête : la version solo a profité du travail de l’essaim, dans la même session. C’est une mesure, pas une étude.</p>
+</div><figure><img src="img/ruflo-article-calculators-fr.jpg" alt="Les deux calculateurs côte à côte" loading="lazy"><figcaption>Même pièce, même réponse : 2 040 W. À gauche, l’essaim ; à droite, l’agent seul.</figcaption></figure><div class="col">
+<p>Ce qui m’a frappé, c’est que les agents ne travaillaient pas en parallèle. Ils se passaient le relais : l’architecte, puis le codeur, puis le testeur. L’essaim ressemblait moins à une équipe qu’à une chaîne de montage avec trois postes et un seul ouvrier à la fois.</p>
+</div><figure><img src="img/ruflo-article-relay.jpg" alt="Le codeur prend le relais après l’architecte" loading="lazy"><figcaption>L’architecte a terminé, le codeur commence. Un seul poste travaille à la fois.</figcaption></figure><div class="col">
+<p>Autre surprise : j’avais limité l’essaim à trois agents. Il en a lancé quatre, dont un qui a répondu « ok » et rien d’autre. Et au démarrage, Claude Code lui-même m’a averti que le dossier contenait des automatismes capables de lancer des commandes sans demander.</p>
+<p>Traduit en réalité : 0,42 $ d’écart sur une tâche, c’est négligeable. Sur 50 tâches par semaine pendant un an, c’est environ 1 100 $ pour le même résultat. C’est mon calcul, à partir de ce seul essai.</p>
+</div><figure><img src="img/ruflo-article-cost.jpg" alt="Le coût mesuré par Claude Code" loading="lazy"><figcaption>Le compteur de Claude Code à la fin des deux essais : 0,60 $ US au total, dont 0,51 $ pour l’essaim.</figcaption></figure><div class="col">
+<h2>Avant de signer : cinq questions pour tout outil d’agents</h2>
+<p>Ruflo n’est qu’un exemple. Chaque semaine, un nouvel outil promet une équipe d’agents autonomes. Voici les questions que je pose maintenant avant d’en laisser entrer un dans mon environnement.</p>
+<ol><li>Que modifie-t-il en dehors du projet où je l’installe ?</li><li>Quels sont ses réglages par défaut, et sont-ils les plus prudents ?</li><li>Qu’est-ce qu’il peut faire sans me demander la permission ?</li><li>Combien coûte une tâche typique, et qu’est-ce qui m’arrête si ça dérape ?</li><li>Un seul agent bien guidé ferait-il aussi bien ?</li></ol>
+<p>En vente, on dit qu’une bonne affaire résiste à l’inspection. Les outils d’IA aussi.</p>
+<p>Et vous, avant d’installer un outil d’agents dans votre entreprise, qui fait passer l’inspecteur ?</p>
+<p><span class="sig">Jerome Potvin (Jay)</span></p>
+<h2>Sources</h2>
+<ul class="sources"><li><a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">Dépôt GitHub de Ruflo (ruvnet/ruflo)</a></li><li><a href="https://raw.githubusercontent.com/ruvnet/ruflo/main/docs/STATUS.md" target="_blank" rel="noopener">Ruflo, état du projet (STATUS.md)</a></li><li><a href="https://www.scrapingbee.com/blog/ruflo-ai-agent-orchestration/" target="_blank" rel="noopener">ScrapingBee, « Ruflo: Multi-Agent AI Orchestration for Claude Code &amp; Codex », juillet 2026</a></li><li>Inspection de la version 3.88.0 et test menés le 18 décembre 2026 dans un espace isolé.</li></ul>
+</div></main>
+<footer><a href="articles.html">Tous les articles</a> · <a href="work.html#agent-swarm-test">Étude de cas</a> · <a href="https://www.linkedin.com/in/jeromepotvin/" target="_blank" rel="noopener">LinkedIn</a></footer>
+</body>
+</html>
