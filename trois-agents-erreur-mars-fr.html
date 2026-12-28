@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr-CA"><head><meta charset="utf-8"><title>Trois agents IA ont refait l’erreur qui a perdu une sonde près de Mars</title>
+<meta name="description" content="J'ai testé Ruflo, un outil qui fait travailler des agents IA en équipe. Voici mes observations, mes chiffres et ce que les tests n'ont pas vu.">
+<meta name="author" content="Jerome Potvin (JP)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Trois agents IA ont refait l'erreur qui a perdu une sonde près de Mars">
+<meta property="og:description" content="J'ai testé Ruflo, un outil qui fait travailler des agents IA en équipe. Voici mes observations, mes chiffres et ce que les tests n'ont pas vu.">
+<meta property="og:image" content="https://einsteindata.github.io/jeromepotvin/img/essaim-sonde-couverture-fr.jpg">
+<meta property="og:url" content="https://einsteindata.github.io/jeromepotvin/trois-agents-erreur-mars-fr.html">
+<link rel="canonical" href="https://einsteindata.github.io/jeromepotvin/trois-agents-erreur-mars-fr.html">
+<link rel="alternate" hreflang="en" href="https://einsteindata.github.io/jeromepotvin/three-agents-mars-mistake-en.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0e1e);--ink:light-dark(#26142a,#f8ebe6);--soft:light-dark(#6a5568,#c9b3c2);--rule:light-dark(#e6d9e0,#46304a);--mars:#c6432a;--marstxt:light-dark(#b23418,#ff9a7c);--space:#1b0e1e;--mute:light-dark(#cdbfc9,#6b5270);--panel:light-dark(#f7eff3,#2a182e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:22px}h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 1.05em;max-width:66ch}a{color:var(--marstxt);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(44px,7vw,92px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.big{font:700 clamp(24px,3.4vw,34px)/1.2 "Familjen Grotesk",sans-serif;max-width:24ch;margin-bottom:.7em}
+figure{margin:0}figcaption,.src{font-size:14px;color:var(--soft);margin-top:10px;max-width:70ch}
+:focus-visible{outline:3px solid #58c7cf;outline-offset:2px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.alt{position:sticky;top:0;z-index:5;background:var(--space);color:#f8ebe6;display:flex;align-items:center;gap:14px;padding:10px max(5vw,18px);font-size:14px}
+.alt b{font:700 19px "Familjen Grotesk",sans-serif;min-width:4.2em;font-variant-numeric:tabular-nums}
+.alt i{flex:1;height:6px;border-radius:3px;background:#4b3350;overflow:hidden}.alt i::before{content:"";display:block;height:100%;width:var(--w,100%);background:#ff7f5e}
+header{background:var(--space);color:#f8ebe6;padding-top:clamp(28px,5vw,64px);overflow:hidden}
+header .in{padding:0 max(5vw,18px);max-width:1220px}
+h1{font-size:clamp(34px,5.4vw,52px);max-width:19ch;font-weight:700}
+header p{margin:18px 0 0;font-size:18px;max-width:54ch;color:#e4cfd8}.by{font-size:15px!important}
+.sky{display:block;width:100%;max-height:560px;margin-top:8px}
+.sky text{font:700 21px "Familjen Grotesk",sans-serif}
+@media(max-width:600px){.sky text{font-size:33px}}
+</style>
+<style>.nv{background:var(--space);padding:6px max(5vw,18px);display:flex;justify-content:space-between;gap:12px;font-size:15px}.nv a{color:#f8ebe6;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.nv a:hover{text-decoration:underline}</style>
+<nav class="nv"><a href="articles.html">← Tous les articles</a><a href="three-agents-mars-mistake-en.html" hreflang="en">English</a></nav>
+<div class="alt" aria-hidden="true"><span id="lbl">Altitude du récit</span><b id="km">226 km</b><i id="bar"></i></div>
+<header><div class="in"><h1>Trois agents IA ont refait l’erreur qui a perdu une sonde près de Mars</h1>
+<p>J’ai testé Ruflo, un outil qui fait travailler des agents IA en équipe. Voici mes observations, mes chiffres et ce que les tests n’ont pas vu.</p>
+<p class="by">Jerome Potvin (JP) · 28 décembre 2026</p></div>
+<svg class="sky" viewBox="0 0 800 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Trajectoires de Mars Climate Orbiter : 226 km prévus, environ 57 km en réalité">
+<defs><radialGradient id="m" gradientUnits="userSpaceOnUse" cx="250" cy="330" r="620"><stop offset="0" stop-color="#e8704a"/><stop offset="1" stop-color="#8f2618"/></radialGradient><clipPath id="c"><circle cx="400" cy="1010" r="760"/></clipPath></defs>
+<g id="stars" fill="#fff"></g>
+<circle cx="400" cy="1010" r="786" fill="#ff9a7c" opacity=".16"/><circle cx="400" cy="1010" r="772" fill="#ff9a7c" opacity=".2"/>
+<circle cx="400" cy="1010" r="760" fill="url(#m)"/>
+<g clip-path="url(#c)"><path d="M-20 400Q180 325 330 352T620 338T830 390V420H-20Z" fill="#7d1f14" opacity=".45"/><ellipse cx="205" cy="318" rx="46" ry="9" fill="#7d1f14" opacity=".55"/><ellipse cx="209" cy="321" rx="40" ry="6" fill="#ef8a62" opacity=".5"/><ellipse cx="672" cy="352" rx="30" ry="6" fill="#7d1f14" opacity=".6"/></g>
+<path d="M-20 112Q400 286 820 112" fill="none" stroke="#d9c4d0" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M-20 150Q190 237 400 237" fill="none" stroke="#7fe3ea" stroke-width="4"/>
+<g fill="#7fe3ea"><circle cx="400" cy="237" r="7"/><path d="M418 232l9 3-7 5zM438 240l7-4 2 7zM458 236l5 2-4 4zM476 242l4-2 1 4z"/></g>
+<text x="425" y="160" fill="#f1e2ea">Prévu : 226 km</text><text x="425" y="296" fill="#fff">Réel : environ 57 km</text></svg></header>
+
+<section class="band"><div class="in two"><div><p class="big">Le 23 septembre 1999, le signal de la sonde Mars Climate Orbiter s’éteint.</p></div>
+<div><p>Elle devait passer à 226 km de Mars. Les calculs corrigés la placent à environ 57 km.</p>
+<p>La cause tient en une ligne. Un logiciel au sol travaillait en livres-force. Le reste du système attendait du métrique (<a href="https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf">NASA, 2009</a>).</p>
+<p>Vingt-sept ans plus tard, j’ai demandé à trois agents IA de construire un petit calculateur de chauffage. Ils ont mélangé les pieds et les mètres.</p>
+<p><strong>Leurs trois tests étaient réussis.</strong></p></div></div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in two"><h2>La mission</h2><div>
+<p>Ruflo est un outil gratuit et ouvert qui se greffe à Claude Code, l’assistant de programmation d’Anthropic. Il répartit une tâche entre des agents spécialisés : un architecte, un codeur, un testeur. On appelle cela un essaim.</p>
+<p>Je ne suis pas développeur. J’ai fait ce qu’on appelle du « vibe coding » : décrire en mots ce qu’on veut et laisser l’IA écrire le code. Le terme vient du chercheur Andrej Karpathy, en février 2025 (<a href="https://glossary.openssf.org/vibe-coding/">OpenSSF</a>).</p>
+<p>Ma demande était simple. On entre la superficie, le plafond, l’isolation et la ville; l’outil donne la puissance de chauffage. Je l’ai confiée à l’essaim, puis à Claude Code seul. Le tout dans un ordinateur jetable, avec un budget plafonné à 20 $ US et des données fictives.</p></div></div></section>
+
+<style>
+.relay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 0;margin:8px 0 34px}
+.relay div{padding:14px clamp(8px,2vw,20px);background:var(--mars);color:#fff;font-weight:700;border-radius:6px}
+.relay div:nth-child(1){grid-area:1/1}.relay div:nth-child(2){grid-area:2/2}.relay div:nth-child(3){grid-area:3/3}
+.relay span{display:block;font-weight:400;font-size:14px;line-height:1.35}
+.relay .ok{grid-area:4/1/5/2;background:none;border:2px dashed var(--mute);color:var(--ink)}
+</style>
+<section class="band"><div class="in"><h2>Première observation : les agents attendent leur tour</h2>
+<div class="relay" role="img" aria-label="Architecte, puis codeur, puis testeur, l'un après l'autre. Un quatrième agent inutile."><div>Architecte<span>écrit le plan</span></div><div>Codeur<span>écrit la page</span></div><div>Testeur<span>vérifie le calcul</span></div><div class="ok">4e agent<span>répond « ok »</span></div></div>
+<div class="two"><div><p>Ce qui m’a frappé, c’est que les trois agents ne travaillaient pas en même temps. J’ai vu une course à relais. L’architecte termine, le codeur commence, puis le testeur.</p>
+<p>J’avais fixé la limite à trois agents. Un quatrième est parti par erreur. Il a répondu « ok », et rien d’autre.</p><p class="src">Le schéma montre l’ordre de passage, pas les durées.</p></div>
+<figure><img src="img/ruflo-article-relay.jpg" width="960" height="522" loading="lazy" alt="Terminal pendant le test : l'architecte a terminé, le codeur commence"><figcaption>Mon écran pendant le test. L’architecte a remis sa spécification, le codeur prend le relais.</figcaption></figure></div></div></section>
+
+<style>
+.bars{display:grid;gap:16px;margin:6px 0 12px}.bars>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;align-items:center}
+.bars .t{display:flex;align-items:center;gap:12px}.bars .t i{height:38px;border-radius:0 5px 5px 0;background:var(--mute);flex:none}
+.bars .t b{font:700 26px "Familjen Grotesk",sans-serif;white-space:nowrap}.bars small{grid-column:2;font-size:14px;color:var(--soft);margin-top:-4px}
+.bars .hit i{background:var(--mars)}
+@media(max-width:600px){.bars>div{grid-template-columns:minmax(0,1fr)}.bars small{grid-column:1}}
+</style>
+<section class="band" style="background:var(--panel)"><div class="in"><h2>Deuxième observation : la facture monte, la réponse reste la même</h2>
+<div class="bars" id="ratio"></div><p class="src">Essaim Ruflo comparé à l’agent seul (agent seul = 1). Mon test du 18 décembre 2026, une seule mesure par version, relevée dans Claude Code.</p>
+<div class="two" style="margin-top:38px"><div><p>Pour une pièce de 200 pi² à Montréal, avec un plafond de 8 pi et une isolation moyenne, les deux outils arrivent à 2 040 W. L’essaim a coûté 5,7 fois le prix de l’agent seul.</p>
+<p>Une réserve s’impose. L’agent seul est passé en deuxième, dans la même session, et il a repris la méthode de l’essaim. Il partait avec un avantage. Il a aussi eu besoin d’une correction avant de réussir ses trois tests. C’est une mesure, pas une étude.</p>
+<p>Le sens de l’écart n’a toutefois rien d’étonnant. Anthropic écrit que ses propres systèmes à plusieurs agents consomment environ 15 fois plus de jetons qu’une conversation, contre 4 fois pour un agent. L’entreprise ajoute que la programmation se prête moins bien au travail en parallèle que la recherche (<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, 2025</a>).</p></div>
+<figure><img src="img/ruflo-article-calculators-fr.jpg" width="1200" height="720" loading="lazy" alt="Les deux calculateurs côte à côte, 2 040 W chacun"><figcaption>Les deux outils, une fois les bonnes valeurs entrées. À gauche, l’essaim. À droite, l’agent seul.</figcaption></figure></div></div></section>
+
+<style>
+#bug{background:var(--mars);color:#fff}#bug .src{color:#fff}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#fff;color:#26142a;border-radius:12px;overflow:hidden;margin:34px 0 12px}
+.lab form{padding:clamp(18px,3vw,34px)}.lab label{display:block;font-weight:600;margin:0 0 6px}
+.lab .f{display:flex;gap:8px;margin-bottom:18px}.lab input,.lab select{font:16px Figtree,sans-serif;height:46px;border:1.5px solid #9b8596;border-radius:6px;padding:0 12px;background:#fff;color:#26142a;width:100%}
+.lab .f span{align-self:center;font-size:14px;line-height:1.3;width:100%}
+.lab button{font:700 16px Figtree,sans-serif;min-height:46px;padding:8px 18px;border-radius:6px;border:0;background:#26142a;color:#fff;cursor:pointer}
+.lab button.g{background:none;color:#26142a;box-shadow:inset 0 0 0 1.5px #26142a}.lab .r{display:flex;gap:8px;flex-wrap:wrap}
+.out{font:700 clamp(44px,7vw,68px)/1 "Familjen Grotesk",sans-serif;margin:22px 0 6px}#msg{font-size:15px;min-height:3em;margin:0}
+.room{background:#f3dfe0;width:100%;height:100%;min-height:300px;display:block}.room text{font:700 15px Figtree,sans-serif}
+#ceil{transition:transform .5s}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bug"><div class="in"><h2>Troisième observation : le 2,4 que personne n’a vu</h2>
+<div class="two"><p>Sur la capture précédente, tout va bien, parce que le plafond indique 8. À l’ouverture de l’outil, ce n’est pas le cas.</p>
+<p>Le calculateur de l’essaim s’ouvre en pieds carrés. La case du plafond est déjà remplie : 2,4. Juste à côté, on lit « même unité que la superficie ». En mètres, 2,4 est un plafond normal. En pieds, il vous arrive sous la hanche.</p></div>
+<div class="lab"><form id="calc"><label for="sup">Superficie (pi²)</label><div class="f"><input id="sup" inputmode="decimal" value="200"></div>
+<label for="haut">Hauteur du plafond</label><div class="f"><input id="haut" inputmode="decimal" value="2,4"><span>même unité que la superficie</span></div>
+<div class="r"><button type="submit">Calculer</button><button type="button" class="g" id="fix">Corriger à 8 pi</button></div>
+<div class="out" id="out" aria-live="polite">610 W</div><p id="msg">Trois fois trop peu. Et l’outil ne vous avertit pas.</p></form>
+<svg class="room" viewBox="0 0 420 380" role="img" aria-label="Une personne debout et la hauteur du plafond selon la valeur entrée">
+<rect y="330" width="420" height="50" fill="#b98a86"/>
+<g fill="#26142a"><circle cx="150" cy="121" r="17"/><path d="M128 146q22-10 44 0l5 72h-11l-4-44v156h-10l-2-92-2 92h-10V174l-4 44h-11z"/></g>
+<text x="190" y="128" fill="#26142a">Personne de 1,70 m</text>
+<g id="ceil"><rect width="420" height="7" fill="#c6432a"/><text id="ct" x="404" y="-9" text-anchor="end" fill="#a32f18"></text></g></svg></div>
+<p class="src">Reconstitution interactive, faite avec la formule affichée par l’outil : volume × 45 W/m³ (isolation moyenne, Montréal), arrondi à 10 W. Ce n’est pas le fichier d’origine.</p>
+<div class="two" style="margin-top:34px"><p>Un utilisateur pressé tape 200, ne touche à rien d’autre et clique. J’ai refait le calcul : il obtiendrait 610 W au lieu de 2 040 W. À Montréal, en janvier, il le sentirait.</p>
+<p>L’architecte ne l’a pas relevé, le codeur non plus. Le testeur a vérifié le calcul, et le calcul était bon. Personne n’a vérifié ce que voit un humain en ouvrant la page.</p></div></div></section>
+
+<section class="band"><div class="in"><h2>Un quart de la cible près de Mars, moins du tiers dans mon calculateur</h2>
+<div class="bars" id="cible"></div><p class="src">Altitudes : NASA, août 2009. Puissances : mon test et le calcul ci-dessus.</p>
+<div class="two" style="margin-top:34px"><p>Les conséquences n’ont rien de comparable. Le mécanisme, oui : un nombre juste, dans la mauvaise unité, qui traverse toute la chaîne sans que personne ne l’arrête.</p>
+<p>L’outil de l’agent seul s’ouvrait en mètres et n’avait pas ce défaut. Un seul essai ne me permet pas de dire si c’est du talent ou de la chance.</p></div></div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in two"><div><h2>Ce que la NASA a compris</h2><p class="big">Chaque étape avait fait son travail. Il manquait quelqu’un pour essayer l’ensemble.</p></div><div>
+<p>La partie la plus utile de l’histoire de 1999 vient après la perte de la sonde. Edward Weiler, alors responsable des sciences spatiales à la NASA, a refusé de tout mettre sur le dos de l’erreur. Pour lui, le problème était le système de contrôle qui ne l’avait pas détectée (<a href="https://spectrum.ieee.org/why-the-mars-probe-went-off-course">IEEE Spectrum</a>).</p>
+<p>Les enquêteurs n’ont trouvé aucune preuve d’un test complet, de bout en bout, du logiciel en cause. J’ai vu la même absence, à ma petite échelle.</p>
+<p>Anthropic fait un constat proche avec ses agents : des personnes qui testent à la main trouvent des cas que les évaluations automatiques manquent. Une équipe d’agents ajoute des étapes. Elle n’ajoute pas forcément un regard neuf.</p></div></div></section>
+
+<style>
+#lecons{background:var(--space);color:#f8ebe6}.les{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid #5a3f5f}
+.les li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:10px clamp(18px,3vw,44px);padding:26px 0;border-bottom:1px solid #5a3f5f}
+.les p{margin:0;font-size:16px}.les p b{display:block;color:#7fe3ea;font-size:14px}.les h3{font-size:clamp(22px,2.6vw,28px);margin:0}
+@media(max-width:760px){.les li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lecons"><div class="in"><h2>Leçons apprises</h2><p>Elles valent pour tout outil construit par l’IA. Il faut une personne du métier, et aucune ligne de code.</p>
+<ol class="les">
+<li><h3>L’erreur se cache dans ce qui est déjà rempli.</h3><p><b>Ce que j’ai vu</b>Le 2,4 était inscrit avant même le premier clic.</p><p><b>À faire lundi</b>Ouvrez l’outil, ne changez rien. Les valeurs vont-elles ensemble?</p></li>
+<li><h3>Un nombre sans unité n’est pas une donnée.</h3><p><b>Ce que j’ai vu</b>2,4 est bon en mètres et absurde en pieds.</p><p><b>À faire lundi</b>Vérifiez les unités et les devises : pieds ou mètres, $ CA ou $ US.</p></li>
+<li><h3>Trois tests réussis ne couvrent que trois questions.</h3><p><b>Ce que j’ai vu</b>Les tests validaient le calcul, pas l’écran.</p><p><b>À faire lundi</b>Demandez ce que les tests ont vérifié, et ce qu’ils ont laissé de côté.</p></li>
+<li><h3>Le métier voit ce que le code ignore.</h3><p><b>Ce que j’ai vu</b>Aucun des trois agents n’a relevé l’incohérence.</p><p><b>À faire lundi</b>Refaites un cas dont vous connaissez la réponse. Si le résultat surprend, arrêtez-vous.</p></li>
+<li><h3>Un agent d’abord, une équipe ensuite.</h3><p><b>Ce que j’ai vu</b>5,7 fois le prix pour la même réponse.</p><p><b>À faire lundi</b>Ajoutez des agents si la tâche se divise en parties indépendantes. Je n’ai pas testé ce cas, et c’est là que l’essaim pourrait valoir son prix.</p></li>
+</ol></div></section>
+
+<section class="band" id="fin"><div class="in two"><div><h2>Retour sur Terre</h2><p class="big">Dans votre entreprise, qui demande « en pieds ou en mètres? » avant le lancement?</p></div><div>
+<p>Mon essaim a coûté 51 cents. À ce prix, l’erreur est un cadeau : elle m’a montré où regarder avant que l’enjeu soit réel.</p>
+<p>En 1999, les calculs ont suivi leur cours et personne n’a arrêté le mauvais chiffre à temps. En 2026, nos agents calculent plus vite. Il faut encore quelqu’un pour poser la question.</p>
+<p style="margin-top:2em"><strong>Jerome Potvin (JP)</strong><br>Stratégie commerciale, données &amp; IA<br>514-516-8461 | j_potvin@videotron.ca<br><a href="https://www.linkedin.com/in/jeromepotvin/">LinkedIn</a> | <a href="https://einsteindata.github.io/jeromepotvin/">Portfolio</a><br><em>Turn data into action.</em></p></div></div></section>
+
+<footer class="band" style="background:var(--panel);font-size:15px"><div class="in"><h2 style="font-size:28px">Sources et méthode</h2>
+<ul style="padding-left:1.2em;margin:0;display:grid;gap:10px;max-width:85ch">
+<li><strong>Mon test, 18 décembre 2026.</strong> Ruflo avec Claude Code et le modèle Sonnet 5.5, dans un GitHub Codespace. La version inspectée était la 3.88.0; la barre d’état affichait 3.32.8 pendant le test. Coûts et temps relevés dans Claude Code. Les graphiques ont été codés avec l’IA à partir de ces mesures.</li>
+<li><strong>Calcul du 610 W.</strong> 200 pi² × 2,4 pi = 480 pi³, soit 13,59 m³. À 45 W/m³ : 612 W, arrondi à 610 W.</li>
+<li>NASA, <a href="https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf">Lost in Translation: The Mars Climate Orbiter Mishap</a>, System Failure Case Studies, août 2009.</li>
+<li>IEEE Spectrum, <a href="https://spectrum.ieee.org/why-the-mars-probe-went-off-course">Why the Mars Probe Went Off Course</a>.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>, 13 juin 2025. Anthropic est aussi l’éditeur de Claude Code, utilisé dans ce test.</li>
+<li>OpenSSF, <a href="https://glossary.openssf.org/vibe-coding/">Vibe coding</a>, glossaire.</li>
+<li><a href="https://github.com/ruvnet/ruflo">Dépôt GitHub de Ruflo</a>.</li>
+<li>Mon premier article sur ce test, côté installation et sécurité : <a href="https://einsteindata.github.io/jeromepotvin/essaim-agents-test-fr.html">323 outils, 15 agents par défaut</a>.</li></ul><p style="margin:28px 0 0"><a href="articles.html">Tous les articles</a> · <a href="work.html#agent-swarm-test">Étude de cas</a> · <a href="https://www.linkedin.com/in/jeromepotvin/">LinkedIn</a></p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),f=v=>v.toLocaleString('fr-CA');
+let s=7,st='';for(let i=0;i<70;i++){s=s*16807%2147483647;const x=s%800;s=s*16807%2147483647;st+=`<circle cx="${x}" cy="${s%215}" r="${i%9?1:1.9}" opacity="${.35+i%5*.13}"/>`}$('stars').innerHTML=st;
+const R=[['Coût',.51,.09,'$ US'],['Calcul du modèle',134,33,'s'],['Durée (environ)',7,2,'min'],['Lignes produites',232,170,'lignes'],['Réponse obtenue',2040,2040,'W']];
+$('ratio').innerHTML=R.map(([n,a,b,u],i)=>`<div class="${i==4?'hit':''}"><strong>${n}</strong><div class="t"><i style="width:${a/b*12.5}%"></i><b>${(a/b).toFixed(1).replace('.',',')} ×</b></div><small>${f(a)} contre ${f(b)} ${u}</small></div>`).join('');
+$('cible').innerHTML=[['Sonde, prévu',226,226,'km'],['Sonde, réel',57,226,'km'],['Calculateur, prévu',2040,2040,'W'],['Calculateur, obtenu',610,2040,'W']].map(([n,a,b,u],i)=>`<div class="${i%2?'hit':''}"${i==2?' style="margin-top:18px"':''}><strong>${n}</strong><div class="t"><i style="width:${a/b*70}%"></i><b>${f(a)} ${u}</b></div>${i%2?`<small>${Math.round(a/b*100)} % de la cible</small>`:''}</div>`).join('');
+const num=i=>parseFloat($(i).value.replace(/\s/g,'').replace(',','.'));
+const go=()=>{const a=num('sup'),h=num('haut');if(!(a>0&&h>0)){$('out').textContent='? W';$('msg').textContent='Entrez deux nombres plus grands que zéro.';return}
+const w=Math.round(a*h*.0283168466*45/10)*10;$('out').textContent=f(w)+' W';
+$('msg').textContent=h<6?'Trop peu pour cette pièce. Et l’outil ne vous avertit pas.':'Le plafond a du sens : le résultat aussi.';
+$('ceil').style.transform=`translateY(${330-Math.min(h*.3048,2.46)*133}px)`;$('ct').setAttribute('y',h>7?27:-9);$('ct').textContent=`Plafond : ${f(h)} pi (${f(Math.round(h*30.48)/100)} m)`};
+$('calc').addEventListener('submit',e=>{e.preventDefault();go()});$('fix').addEventListener('click',()=>{$('haut').value='8';go()});go();
+const al=()=>{const y=scrollY,T=i=>$(i).offsetTop-120,b=T('bug'),l=T('lecons'),e=Math.min(T('fin'),document.documentElement.scrollHeight-innerHeight);
+const k=y<b?226-169*Math.max(0,y)/b:y<l?57:Math.min(226,57+169*(y-l)/Math.max(1,e-l));
+$('km').textContent=Math.round(k)+' km';$('bar').style.setProperty('--w',k/2.26+'%');$('lbl').textContent=y<b?'Altitude du récit':y<l?'Signal perdu':'On remonte'};
+addEventListener('scroll',al,{passive:true});al();
+}</script>
+</body></html>

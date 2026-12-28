@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><title>Three AI agents repeated the mistake that lost a spacecraft near Mars</title>
+<meta name="description" content="I tested Ruflo, a tool that puts AI agents to work as a team. Here's what I saw, what it cost and what the tests missed.">
+<meta name="author" content="Jerome Potvin (JP)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three AI agents repeated the mistake that lost a spacecraft near Mars">
+<meta property="og:description" content="I tested Ruflo, a tool that puts AI agents to work as a team. Here's what I saw, what it cost and what the tests missed.">
+<meta property="og:image" content="https://einsteindata.github.io/jeromepotvin/img/swarm-spacecraft-cover-en.jpg">
+<meta property="og:url" content="https://einsteindata.github.io/jeromepotvin/three-agents-mars-mistake-en.html">
+<link rel="canonical" href="https://einsteindata.github.io/jeromepotvin/three-agents-mars-mistake-en.html">
+<link rel="alternate" hreflang="fr" href="https://einsteindata.github.io/jeromepotvin/trois-agents-erreur-mars-fr.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0e1e);--ink:light-dark(#26142a,#f8ebe6);--soft:light-dark(#6a5568,#c9b3c2);--rule:light-dark(#e6d9e0,#46304a);--mars:#c6432a;--marstxt:light-dark(#b23418,#ff9a7c);--space:#1b0e1e;--mute:light-dark(#cdbfc9,#6b5270);--panel:light-dark(#f7eff3,#2a182e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:22px}h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 1.05em;max-width:66ch}a{color:var(--marstxt);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(44px,7vw,92px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.big{font:700 clamp(24px,3.4vw,34px)/1.2 "Familjen Grotesk",sans-serif;max-width:24ch;margin-bottom:.7em}
+figure{margin:0}figcaption,.src{font-size:14px;color:var(--soft);margin-top:10px;max-width:70ch}
+:focus-visible{outline:3px solid #58c7cf;outline-offset:2px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.alt{position:sticky;top:0;z-index:5;background:var(--space);color:#f8ebe6;display:flex;align-items:center;gap:14px;padding:10px max(5vw,18px);font-size:14px}
+.alt b{font:700 19px "Familjen Grotesk",sans-serif;min-width:4.2em;font-variant-numeric:tabular-nums}
+.alt i{flex:1;height:6px;border-radius:3px;background:#4b3350;overflow:hidden}.alt i::before{content:"";display:block;height:100%;width:var(--w,100%);background:#ff7f5e}
+header{background:var(--space);color:#f8ebe6;padding-top:clamp(28px,5vw,64px);overflow:hidden}
+header .in{padding:0 max(5vw,18px);max-width:1220px}
+h1{font-size:clamp(34px,5.4vw,52px);max-width:19ch;font-weight:700}
+header p{margin:18px 0 0;font-size:18px;max-width:54ch;color:#e4cfd8}.by{font-size:15px!important}
+.sky{display:block;width:100%;max-height:560px;margin-top:8px}
+.sky text{font:700 21px "Familjen Grotesk",sans-serif}
+@media(max-width:600px){.sky text{font-size:33px}}
+</style>
+<style>.nv{background:var(--space);padding:6px max(5vw,18px);display:flex;justify-content:space-between;gap:12px;font-size:15px}.nv a{color:#f8ebe6;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.nv a:hover{text-decoration:underline}</style>
+<nav class="nv"><a href="articles.html">← All articles</a><a href="trois-agents-erreur-mars-fr.html" hreflang="fr">Français</a></nav>
+<div class="alt" aria-hidden="true"><span id="lbl">Story altitude</span><b id="km">226 km</b><i id="bar"></i></div>
+<header><div class="in"><h1>Three AI agents repeated the mistake that lost a spacecraft near Mars</h1>
+<p>I tested Ruflo, a tool that puts AI agents to work as a team. Here’s what I saw, what it cost and what the tests missed.</p>
+<p class="by">Jerome Potvin (JP) · December 28, 2026</p></div>
+<svg class="sky" viewBox="0 0 800 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Mars Climate Orbiter's paths: 226 km planned, about 57 km in reality">
+<defs><radialGradient id="m" gradientUnits="userSpaceOnUse" cx="250" cy="330" r="620"><stop offset="0" stop-color="#e8704a"/><stop offset="1" stop-color="#8f2618"/></radialGradient><clipPath id="c"><circle cx="400" cy="1010" r="760"/></clipPath></defs>
+<g id="stars" fill="#fff"></g>
+<circle cx="400" cy="1010" r="786" fill="#ff9a7c" opacity=".16"/><circle cx="400" cy="1010" r="772" fill="#ff9a7c" opacity=".2"/>
+<circle cx="400" cy="1010" r="760" fill="url(#m)"/>
+<g clip-path="url(#c)"><path d="M-20 400Q180 325 330 352T620 338T830 390V420H-20Z" fill="#7d1f14" opacity=".45"/><ellipse cx="205" cy="318" rx="46" ry="9" fill="#7d1f14" opacity=".55"/><ellipse cx="209" cy="321" rx="40" ry="6" fill="#ef8a62" opacity=".5"/><ellipse cx="672" cy="352" rx="30" ry="6" fill="#7d1f14" opacity=".6"/></g>
+<path d="M-20 112Q400 286 820 112" fill="none" stroke="#d9c4d0" stroke-width="2.5" stroke-dasharray="7 7"/>
+<path d="M-20 150Q190 237 400 237" fill="none" stroke="#7fe3ea" stroke-width="4"/>
+<g fill="#7fe3ea"><circle cx="400" cy="237" r="7"/><path d="M418 232l9 3-7 5zM438 240l7-4 2 7zM458 236l5 2-4 4zM476 242l4-2 1 4z"/></g>
+<text x="425" y="160" fill="#f1e2ea">Planned: 226 km</text><text x="425" y="296" fill="#fff">Actual: about 57 km</text></svg></header>
+
+<section class="band"><div class="in two"><div><p class="big">On September 23, 1999, the signal from NASA’s Mars Climate Orbiter went silent.</p></div>
+<div><p>It was meant to pass 226 km above Mars. The corrected math put it at about 57 km.</p>
+<p>The cause fits on one line. A piece of ground software was working in pounds-force. Everything else expected metric (<a href="https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf">NASA, 2009</a>).</p>
+<p>Twenty-seven years later, I asked three AI agents to build a small heating calculator. They mixed up feet and metres.</p>
+<p><strong>All three of their tests passed.</strong></p></div></div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in two"><h2>The mission</h2><div>
+<p>Ruflo is a free, open-source tool that plugs into Claude Code, Anthropic’s coding assistant. It splits a job among specialized agents: an architect, a coder, a tester. That’s called a swarm.</p>
+<p>I’m not a developer. I did what people call “vibe coding”: you describe what you want in plain words and let the AI write the code. Researcher Andrej Karpathy coined the term in February 2025 (<a href="https://glossary.openssf.org/vibe-coding/">OpenSSF</a>).</p>
+<p>My request was simple. Enter the floor area, the ceiling height, the insulation and the city, and get the heating output you need. I gave it to the swarm, then to Claude Code on its own. It all ran on a disposable computer, with spending capped at US$20 and made-up data.</p></div></div></section>
+
+<style>
+.relay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 0;margin:8px 0 34px}
+.relay div{padding:14px clamp(8px,2vw,20px);background:var(--mars);color:#fff;font-weight:700;border-radius:6px}
+.relay div:nth-child(1){grid-area:1/1}.relay div:nth-child(2){grid-area:2/2}.relay div:nth-child(3){grid-area:3/3}
+.relay span{display:block;font-weight:400;font-size:14px;line-height:1.35}
+.relay .ok{grid-area:4/1/5/2;background:none;border:2px dashed var(--mute);color:var(--ink)}
+</style>
+<section class="band"><div class="in"><h2>First observation: the agents wait their turn</h2>
+<div class="relay" role="img" aria-label="Architect, then coder, then tester, one after the other. A fourth agent did nothing useful."><div>Architect<span>writes the plan</span></div><div>Coder<span>writes the page</span></div><div>Tester<span>checks the math</span></div><div class="ok">4th agent<span>answers “ok”</span></div></div>
+<div class="two"><div><p>What struck me is that the three agents weren’t working at the same time. I was watching a relay race. The architect finishes, the coder starts, then the tester.</p>
+<p>I’d set the limit at three agents. A fourth one launched by mistake. It answered “ok,” and nothing else.</p><p class="src">The diagram shows the order of work, not durations.</p></div>
+<figure><img src="img/ruflo-article-relay.jpg" width="960" height="522" loading="lazy" alt="Terminal during the test: the architect has finished, the coder starts"><figcaption>My screen during the test (in French). The architect has handed in its spec, and the coder takes over.</figcaption></figure></div></div></section>
+
+<style>
+.bars{display:grid;gap:16px;margin:6px 0 12px}.bars>div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;align-items:center}
+.bars .t{display:flex;align-items:center;gap:12px}.bars .t i{height:38px;border-radius:0 5px 5px 0;background:var(--mute);flex:none}
+.bars .t b{font:700 26px "Familjen Grotesk",sans-serif;white-space:nowrap}.bars small{grid-column:2;font-size:14px;color:var(--soft);margin-top:-4px}
+.bars .hit i{background:var(--mars)}
+@media(max-width:600px){.bars>div{grid-template-columns:minmax(0,1fr)}.bars small{grid-column:1}}
+</style>
+<section class="band" style="background:var(--panel)"><div class="in"><h2>Second observation: the bill goes up, the answer doesn’t change</h2>
+<div class="bars" id="ratio"></div><p class="src">Ruflo swarm compared with a single agent (single agent = 1). My test of December 18, 2026, one measurement each, read from Claude Code.</p>
+<div class="two" style="margin-top:38px"><div><p>For a 200-square-foot room in Montréal, with an 8-foot ceiling and average insulation, both tools land on 2,040 W. The swarm cost 5.7 times as much as the single agent.</p>
+<p>One caveat. The single agent went second, in the same session, and picked up the swarm’s method. It had a head start. It also needed one correction before it passed its three tests. This is one measurement, not a study.</p>
+<p>Still, the direction of that gap is no surprise. Anthropic reports that its own multi-agent systems use about 15 times as many tokens as a chat, against 4 times for a single agent. It adds that coding is harder to split into parallel work than research is (<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, 2025</a>).</p></div>
+<figure><img src="img/ruflo-article-calculators-en.jpg" width="1200" height="720" loading="lazy" alt="The two calculators side by side, 2,040 W each"><figcaption>Both tools (in French) with the right values entered. Swarm on the left, single agent on the right.</figcaption></figure></div></div></section>
+
+<style>
+#bug{background:var(--mars);color:#fff}#bug .src{color:#fff}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#fff;color:#26142a;border-radius:12px;overflow:hidden;margin:34px 0 12px}
+.lab form{padding:clamp(18px,3vw,34px)}.lab label{display:block;font-weight:600;margin:0 0 6px}
+.lab .f{display:flex;gap:8px;margin-bottom:18px}.lab input,.lab select{font:16px Figtree,sans-serif;height:46px;border:1.5px solid #9b8596;border-radius:6px;padding:0 12px;background:#fff;color:#26142a;width:100%}
+.lab .f span{align-self:center;font-size:14px;line-height:1.3;width:100%}
+.lab button{font:700 16px Figtree,sans-serif;min-height:46px;padding:8px 18px;border-radius:6px;border:0;background:#26142a;color:#fff;cursor:pointer}
+.lab button.g{background:none;color:#26142a;box-shadow:inset 0 0 0 1.5px #26142a}.lab .r{display:flex;gap:8px;flex-wrap:wrap}
+.out{font:700 clamp(44px,7vw,68px)/1 "Familjen Grotesk",sans-serif;margin:22px 0 6px}#msg{font-size:15px;min-height:3em;margin:0}
+.room{background:#f3dfe0;width:100%;height:100%;min-height:300px;display:block}.room text{font:700 15px Figtree,sans-serif}
+#ceil{transition:transform .5s}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bug"><div class="in"><h2>Third observation: the 2.4 nobody noticed</h2>
+<div class="two"><p>In the screenshot above, all is well, because the ceiling says 8. That’s not what you see when you open the tool.</p>
+<p>The swarm’s calculator opens in square feet. The ceiling box is already filled in: 2.4. Right beside it, a label says “same unit as the floor area.” In metres, 2.4 is a normal ceiling. In feet, it sits below your hip.</p></div>
+<div class="lab"><form id="calc"><label for="sup">Floor area (sq ft)</label><div class="f"><input id="sup" inputmode="decimal" value="200"></div>
+<label for="haut">Ceiling height</label><div class="f"><input id="haut" inputmode="decimal" value="2.4"><span>same unit as the floor area</span></div>
+<div class="r"><button type="submit">Calculate</button><button type="button" class="g" id="fix">Fix it: 8 ft</button></div>
+<div class="out" id="out" aria-live="polite">610 W</div><p id="msg">Too little for this room. And the tool doesn’t warn you.</p></form>
+<svg class="room" viewBox="0 0 420 380" role="img" aria-label="A standing person and the ceiling height for the value entered">
+<rect y="330" width="420" height="50" fill="#b98a86"/>
+<g fill="#26142a"><circle cx="150" cy="121" r="17"/><path d="M128 146q22-10 44 0l5 72h-11l-4-44v156h-10l-2-92-2 92h-10V174l-4 44h-11z"/></g>
+<text x="190" y="128" fill="#26142a">Person, 1.70 m (5 ft 7)</text>
+<g id="ceil"><rect width="420" height="7" fill="#c6432a"/><text id="ct" x="404" y="-9" text-anchor="end" fill="#a32f18"></text></g></svg></div>
+<p class="src">Interactive reconstruction using the formula the tool displays: volume × 45 W/m³ (average insulation, Montréal), rounded to 10 W. It isn’t the original file.</p>
+<div class="two" style="margin-top:34px"><p>Someone in a hurry types 200, leaves the rest and clicks. I redid the math: they’d get 610 W instead of 2,040 W. In Montréal, in January, they’d feel it.</p>
+<p>The architect didn’t catch it. Neither did the coder. The tester checked the math, and the math was right. Nobody checked what a person sees when they open the page.</p></div></div></section>
+
+<section class="band"><div class="in"><h2>A quarter of the target near Mars, less than a third in my calculator</h2>
+<div class="bars" id="cible"></div><p class="src">Altitudes: NASA, August 2009. Heating output: my test and the calculation above.</p>
+<div class="two" style="margin-top:34px"><p>The stakes don’t compare. The mechanism does: a correct number, in the wrong unit, travels down the whole line and nobody stops it.</p>
+<p>The single agent’s tool opened in metres and didn’t have this flaw. After one trial, I can’t tell you whether that was skill or luck.</p></div></div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in two"><div><h2>What NASA understood</h2><p class="big">Every step had done its job. Nobody had tried the whole thing.</p></div><div>
+<p>The most useful part of the 1999 story comes after the loss. Edward Weiler, then NASA’s head of space science, refused to blame it all on the error. To him, the problem was a system of checks that failed to catch it (<a href="https://spectrum.ieee.org/why-the-mars-probe-went-off-course">IEEE Spectrum</a>).</p>
+<p>Investigators found no evidence that the software in question had ever been fully tested end to end. I saw the same gap, on my own small scale.</p>
+<p>Anthropic has seen something similar with its agents: people testing by hand find cases that automated evaluations miss. A team of agents adds steps. It doesn’t always add a fresh pair of eyes.</p></div></div></section>
+
+<style>
+#lecons{background:var(--space);color:#f8ebe6}.les{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid #5a3f5f}
+.les li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:10px clamp(18px,3vw,44px);padding:26px 0;border-bottom:1px solid #5a3f5f}
+.les p{margin:0;font-size:16px}.les p b{display:block;color:#7fe3ea;font-size:14px}.les h3{font-size:clamp(22px,2.6vw,28px);margin:0}
+@media(max-width:760px){.les li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lecons"><div class="in"><h2>Lessons learned</h2><p>They apply to any tool built by AI. You need someone who knows the trade, and not one line of code.</p>
+<ol class="les">
+<li><h3>Mistakes hide in what’s already filled in.</h3><p><b>What I saw</b>The 2.4 was there before the first click.</p><p><b>Do this Monday</b>Open the tool and change nothing. Do the values belong together?</p></li>
+<li><h3>A number without a unit isn’t data.</h3><p><b>What I saw</b>2.4 is fine in metres and absurd in feet.</p><p><b>Do this Monday</b>Check units and currencies: feet or metres, C$ or US$.</p></li>
+<li><h3>Three passed tests answer three questions.</h3><p><b>What I saw</b>The tests covered the math, not the screen.</p><p><b>Do this Monday</b>Ask what the tests checked, and what they left out.</p></li>
+<li><h3>People who know the trade see what code can’t.</h3><p><b>What I saw</b>None of the three agents caught the mismatch.</p><p><b>Do this Monday</b>Run a case you already know the answer to. If the result surprises you, stop.</p></li>
+<li><h3>One agent first. A team later.</h3><p><b>What I saw</b>5.7 times the price for the same answer.</p><p><b>Do this Monday</b>Add agents when the job splits into independent parts. I haven’t tested that case, and it’s where a swarm could earn its price.</p></li>
+</ol></div></section>
+
+<section class="band" id="fin"><div class="in two"><div><h2>Back on Earth</h2><p class="big">In your company, who asks “feet or metres?” before launch?</p></div><div>
+<p>My swarm cost 51 cents. At that price, the mistake was a gift: it showed me where to look before the stakes were real.</p>
+<p>In 1999, nobody stopped the wrong number in time. In 2026, our agents do the math faster. Someone still has to ask the question.</p>
+<p style="margin-top:2em"><strong>Jerome Potvin (JP)</strong><br>Commercial strategy, data &amp; AI<br>514-516-8461 | j_potvin@videotron.ca<br><a href="https://www.linkedin.com/in/jeromepotvin/">LinkedIn</a> | <a href="https://einsteindata.github.io/jeromepotvin/">Portfolio</a><br><em>Turn data into action.</em></p></div></div></section>
+
+<footer class="band" style="background:var(--panel);font-size:15px"><div class="in"><h2 style="font-size:28px">Sources and method</h2>
+<ul style="padding-left:1.2em;margin:0;display:grid;gap:10px;max-width:85ch">
+<li><strong>My test, December 18, 2026.</strong> Ruflo with Claude Code and the Sonnet 5.5 model, in a GitHub Codespace. The version inspected was 3.88.0; the status bar showed 3.32.8 during the test. Costs and times read from Claude Code. Charts coded with AI from those measurements.</li>
+<li><strong>The 610 W figure.</strong> 200 sq ft × 2.4 ft = 480 cu ft, or 13.59 m³. At 45 W/m³, that’s 612 W, rounded to 610 W.</li>
+<li>NASA, <a href="https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf">Lost in Translation: The Mars Climate Orbiter Mishap</a>, System Failure Case Studies, August 2009.</li>
+<li>IEEE Spectrum, <a href="https://spectrum.ieee.org/why-the-mars-probe-went-off-course">Why the Mars Probe Went Off Course</a>.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>, June 13, 2025. Anthropic also makes Claude Code, the tool used in this test.</li>
+<li>OpenSSF, <a href="https://glossary.openssf.org/vibe-coding/">Vibe coding</a>, glossary.</li>
+<li><a href="https://github.com/ruvnet/ruflo">Ruflo GitHub repository</a>.</li>
+<li>My first article on this test, on installation and safety: <a href="https://einsteindata.github.io/jeromepotvin/agent-swarm-test-en.html">323 tools, 15 agents by default</a>.</li></ul><p style="margin:28px 0 0"><a href="articles.html">All articles</a> · <a href="work.html#agent-swarm-test">Case study</a> · <a href="https://www.linkedin.com/in/jeromepotvin/">LinkedIn</a></p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),f=v=>v.toLocaleString('en-CA');
+let s=7,st='';for(let i=0;i<70;i++){s=s*16807%2147483647;const x=s%800;s=s*16807%2147483647;st+=`<circle cx="${x}" cy="${s%215}" r="${i%9?1:1.9}" opacity="${.35+i%5*.13}"/>`}$('stars').innerHTML=st;
+const R=[['Cost (US$)',.51,.09,''],['Model compute time',134,33,'s'],['Total time (approx.)',7,2,'min'],['Lines produced',232,170,'lines'],['Answer',2040,2040,'W']];
+$('ratio').innerHTML=R.map(([n,a,b,u],i)=>`<div class="${i==4?'hit':''}"><strong>${n}</strong><div class="t"><i style="width:${a/b*12.5}%"></i><b>${(a/b).toFixed(1)} ×</b></div><small>${f(a)} vs. ${f(b)} ${u}</small></div>`).join('');
+$('cible').innerHTML=[['Spacecraft, planned',226,226,'km'],['Spacecraft, actual',57,226,'km'],['Calculator, expected',2040,2040,'W'],['Calculator, result',610,2040,'W']].map(([n,a,b,u],i)=>`<div class="${i%2?'hit':''}"${i==2?' style="margin-top:18px"':''}><strong>${n}</strong><div class="t"><i style="width:${a/b*70}%"></i><b>${f(a)} ${u}</b></div>${i%2?`<small>${Math.round(a/b*100)}% of the target</small>`:''}</div>`).join('');
+const num=i=>parseFloat($(i).value.replace(/\s/g,'').replace(',','.'));
+const go=()=>{const a=num('sup'),h=num('haut');if(!(a>0&&h>0)){$('out').textContent='? W';$('msg').textContent='Enter two numbers greater than zero.';return}
+const w=Math.round(a*h*.0283168466*45/10)*10;$('out').textContent=f(w)+' W';
+$('msg').textContent=h<6?'Too little for this room. And the tool doesn’t warn you.':'The ceiling makes sense, and so does the result.';
+$('ceil').style.transform=`translateY(${330-Math.min(h*.3048,2.46)*133}px)`;$('ct').setAttribute('y',h>7?27:-9);$('ct').textContent=`Ceiling: ${f(h)} ft (${f(Math.round(h*30.48)/100)} m)`};
+$('calc').addEventListener('submit',e=>{e.preventDefault();go()});$('fix').addEventListener('click',()=>{$('haut').value='8';go()});go();
+const al=()=>{const y=scrollY,T=i=>$(i).offsetTop-120,b=T('bug'),l=T('lecons'),e=Math.min(T('fin'),document.documentElement.scrollHeight-innerHeight);
+const k=y<b?226-169*Math.max(0,y)/b:y<l?57:Math.min(226,57+169*(y-l)/Math.max(1,e-l));
+$('km').textContent=Math.round(k)+' km';$('bar').style.setProperty('--w',k/2.26+'%');$('lbl').textContent=y<b?'Story altitude':y<l?'Signal lost':'Climbing back'};
+addEventListener('scroll',al,{passive:true});al();
+}</script>
+</body></html>
