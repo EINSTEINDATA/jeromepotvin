@@ -3,9 +3,9 @@
 **▶ Live portfolio: https://einsteindata.github.io/jeromepotvin/**
 
 I turn sales data into decisions — and build the AI tools that make them stick.
-25+ years leading sales and commercial strategy in B2B distribution; today I design and ship the tools myself, at a fixed price, in weeks.
+25+ years leading sales and commercial strategy in B2B distribution; today I design and ship the tools myself, in weeks.
 
-**Services (fixed price):** Train & drive adoption (from $900) · Diagnose & 90-day plan (from $1,600) · Build the tool (from $1,900) · AI strategy program ($3,200 to $14,000) — one rate, $160/h → [Sigma Analytics](https://einsteindata.github.io/jeromepotvin/sigma.html) · [book a free 30-min call](https://einsteindata.github.io/jeromepotvin/#contact)
+**Services:** Train & drive adoption · Diagnose & 90-day plan · Build the tool · AI strategy program → [Sigma Analytics](https://einsteindata.github.io/jeromepotvin/sigma.html) · [book a free 30-min call](https://einsteindata.github.io/jeromepotvin/#contact)
 
 ## Try the tools live (fictional data)
 
